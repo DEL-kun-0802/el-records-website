@@ -10,6 +10,7 @@
   <meta property="og:site_name" content="EL RECORDS">
   <meta name="description" content="EL Records — the independent world of DEL-kun. Explore albums, EPs and singles. The Abyss Rises.">
   <title>EL Records — DEL-kun</title>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
       --bg:#090709;--bg-soft:#110c10;--panel:#171015;--panel-2:#20131a;
@@ -124,6 +125,17 @@
     .artist-panel p,.downloads-panel p{max-width:760px;color:var(--muted)}
     .download-note{margin-top:20px;padding:15px 17px;border-left:3px solid var(--red-bright);background:rgba(0,0,0,.22);color:#d7cbd0;font-size:.88rem}
     .vault-status{margin:0 0 20px;padding:16px 18px;border:1px solid rgba(75,190,130,.45);border-left:3px solid #4fbd83;border-radius:10px;background:rgba(30,110,70,.13);color:#d9f5e5}
+    .vault-form{display:grid;gap:14px;max-width:560px;margin-top:24px}
+    .vault-form label{display:grid;gap:7px;color:#eadde2;font-size:.88rem;font-weight:700}
+    .vault-form input[type="email"]{width:100%;min-height:48px;padding:0 14px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#100b0f;color:#fff}
+    .vault-form input:focus{outline:2px solid var(--red-bright);outline-offset:2px}
+    .vault-consent{display:flex!important;grid-template-columns:auto 1fr;align-items:start;gap:10px!important;color:var(--muted)!important;font-weight:500!important}
+    .vault-consent input{margin-top:5px;accent-color:var(--red-bright)}
+    .vault-form button{width:max-content;cursor:pointer}
+    .vault-form button:disabled{opacity:.55;cursor:wait}
+    .vault-form-status{min-height:1.5em;color:#e8cbd3;font-size:.88rem}
+    .vault-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+    .vault-privacy{margin:0;color:#a99aa1;font-size:.78rem}
     footer{padding:34px 0 42px;border-top:1px solid var(--line);color:var(--muted)}
     .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
     .footer-inner p{margin:0;font-size:.78rem}
@@ -451,8 +463,24 @@
           <div class="eyebrow">Downloads</div>
           <h2>The Download Vault.</h2>
           <div class="vault-status hidden" id="vaultStatus" role="status" aria-live="polite"><strong>Email verified.</strong> Your email address is confirmed. The ALT WORLD promotional archive is still being prepared; no files are available yet.</div>
-          <p>The ALT WORLD promotional MP3 vault is being prepared. Free promotional MP3 access will be available here once the email signup and delivery system are fully configured.</p>
-          <div class="download-note">The catalogue remains available to explore and stream. The promotional download vault is temporarily offline while access and delivery are being secured.</div>
+          <p>Request free promotional MP3 access from the EL Records archive. Verify your email address to continue.</p>
+          <form class="vault-form" id="vaultForm">
+            <label for="vaultEmail">Email address
+              <input id="vaultEmail" name="email" type="email" autocomplete="email" placeholder="Enter your email address" maxlength="254" required>
+            </label>
+            <label class="vault-consent" for="vaultMarketing">
+              <input id="vaultMarketing" name="marketingOptIn" type="checkbox" value="true">
+              <span>I'd also like to receive occasional DEL-kun / EL Records news and release updates.</span>
+            </label>
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAGXPxXlHhsXku2TK" data-theme="dark"></div>
+            <label class="vault-honeypot" aria-hidden="true">Leave this field empty
+              <input name="website" type="text" tabindex="-1" autocomplete="off">
+            </label>
+            <button class="btn" id="vaultSubmit" type="submit">Request free MP3 access</button>
+            <p class="vault-privacy">No spam. Marketing updates are optional and can be unsubscribed from anytime. Your download request does not automatically subscribe you to updates.</p>
+            <p class="vault-form-status" id="vaultFormStatus" role="status" aria-live="polite"></p>
+          </form>
+          <div class="download-note">Promotional downloads are not yet available. Email verification and bot protection are being tested; the archive will open after the files and public email delivery are ready.</div>
         </div>
       </div>
     </section>
@@ -507,6 +535,45 @@
 
       searchInput.addEventListener("input", updateCatalogue);
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      const vaultForm = document.getElementById("vaultForm");
+      const vaultFormStatus = document.getElementById("vaultFormStatus");
+      const vaultSubmit = document.getElementById("vaultSubmit");
+      vaultForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        vaultFormStatus.textContent = "";
+        const formData = new FormData(vaultForm);
+        const turnstileToken = String(formData.get("cf-turnstile-response") || "");
+        if (!turnstileToken) {
+          vaultFormStatus.textContent = "Please complete the security check before continuing.";
+          return;
+        }
+        vaultSubmit.disabled = true;
+        vaultSubmit.textContent = "Sending request…";
+        try {
+          const response = await fetch("https://pcynurflfvwggvsqumus.supabase.co/functions/v1/vault-access", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: String(formData.get("email") || ""),
+              marketingOptIn: formData.get("marketingOptIn") === "true",
+              website: String(formData.get("website") || ""),
+              turnstileToken
+            })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.error || "We couldn't process your request. Please try again.");
+          vaultForm.reset();
+          if (window.turnstile) window.turnstile.reset();
+          vaultFormStatus.textContent = "If this address can receive a verification email, one will be sent shortly. Check your inbox and spam folder.";
+        } catch (error) {
+          vaultFormStatus.textContent = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+          if (window.turnstile) window.turnstile.reset();
+        } finally {
+          vaultSubmit.disabled = false;
+          vaultSubmit.textContent = "Request free MP3 access";
+        }
+      });
 
       const vaultStatus = document.getElementById("vaultStatus");
       if (new URLSearchParams(window.location.search).get("vault") === "verified") {
