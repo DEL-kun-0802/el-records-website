@@ -136,6 +136,13 @@
     .vault-form-status{min-height:1.5em;color:#e8cbd3;font-size:.88rem}
     .vault-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
     .vault-privacy{margin:0;color:#a99aa1;font-size:.78rem}
+    .vault-downloads{margin-top:26px;padding:22px;border:1px solid rgba(209,45,78,.38);border-radius:14px;background:rgba(0,0,0,.24)}
+    .vault-downloads h3{margin:0 0 8px;color:#fff;font-size:1.2rem}
+    .vault-downloads p{margin:0 0 14px;color:var(--muted);font-size:.88rem}
+    .vault-file-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .vault-file-list a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(209,45,78,.45);border-radius:9px;background:rgba(165,31,58,.12);color:#fff;text-decoration:none;font-weight:800;font-size:.86rem}
+    .vault-file-list a:hover{background:rgba(165,31,58,.28);border-color:var(--red-bright)}
+    .vault-file-list a span{color:#e88ba0;font-size:.72rem}
     footer{padding:34px 0 42px;border-top:1px solid var(--line);color:var(--muted)}
     .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
     .footer-inner p{margin:0;font-size:.78rem}
@@ -463,6 +470,11 @@
           <div class="eyebrow">Downloads</div>
           <h2>The Download Vault.</h2>
           <div class="vault-status hidden" id="vaultStatus" role="status" aria-live="polite"><strong>Email verified.</strong> Your email address is confirmed. The ALT WORLD promotional archive is still being prepared; no files are available yet.</div>
+          <div class="vault-downloads hidden" id="vaultDownloads" aria-live="polite">
+            <h3>Your ALT WORLD downloads are ready.</h3>
+            <p>Download every part of the ECHOLUMEN archive and keep all seven files together in the same folder. When they have finished downloading, open <strong>ECHOLUMEN.7z.001</strong> with an archive app such as ZArchiver to extract the complete archive. These private links expire after 15 minutes.</p>
+            <ul class="vault-file-list" id="vaultFileList"></ul>
+          </div>
           <p>Request free promotional MP3 access from the EL Records archive. Verify your email address to continue.</p>
           <form class="vault-form" id="vaultForm">
             <label for="vaultEmail">Email address
@@ -480,7 +492,7 @@
             <p class="vault-privacy">No spam. Marketing updates are optional and can be unsubscribed from anytime. Your download request does not automatically subscribe you to updates.</p>
             <p class="vault-form-status" id="vaultFormStatus" role="status" aria-live="polite"></p>
           </form>
-          <div class="download-note">Promotional downloads are not yet available. Email verification and bot protection are being tested; the archive will open after the files and public email delivery are ready.</div>
+          <div class="download-note" id="vaultPrepNote">Promotional downloads are not yet publicly launched. Email verification and bot protection are being tested; public email delivery and the archive will be checked before launch.</div>
         </div>
       </div>
     </section>
@@ -576,7 +588,46 @@
       });
 
       const vaultStatus = document.getElementById("vaultStatus");
-      if (new URLSearchParams(window.location.search).get("vault") === "verified") {
+      const vaultDownloads = document.getElementById("vaultDownloads");
+      const vaultFileList = document.getElementById("vaultFileList");
+      const vaultPrepNote = document.getElementById("vaultPrepNote");
+      const pageParams = new URLSearchParams(window.location.search);
+      const fragmentParams = new URLSearchParams(window.location.hash.slice(1));
+      const encodedVault = fragmentParams.get("vault");
+
+      if (pageParams.get("vault") === "ready" && encodedVault) {
+        try {
+          const base64 = encodedVault.replace(/-/g, "+").replace(/_/g, "/");
+          const binary = atob(base64);
+          const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+          const payload = JSON.parse(new TextDecoder().decode(bytes));
+          if (!Array.isArray(payload.files) || payload.files.length === 0) throw new Error("No download files were provided.");
+          payload.files.forEach((file) => {
+            const target = new URL(file.url);
+            if (target.origin !== "https://pcynurflfvwggvsqumus.supabase.co") throw new Error("A download link failed its security check.");
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = target.href;
+            link.rel = "noopener noreferrer";
+            link.textContent = file.name;
+            const hint = document.createElement("span");
+            hint.textContent = "DOWNLOAD ↓";
+            link.appendChild(hint);
+            item.appendChild(link);
+            vaultFileList.appendChild(item);
+          });
+          vaultDownloads.classList.remove("hidden");
+          vaultPrepNote.classList.add("hidden");
+          vaultStatus.classList.remove("hidden");
+          vaultStatus.innerHTML = "<strong>Email verified.</strong> Your email address is confirmed. Your temporary download links are ready.";
+          // Remove the signed URLs from the visible address bar and browser history.
+          history.replaceState(null, "", window.location.pathname + "?vault=ready");
+          document.getElementById("downloads").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+          vaultStatus.classList.remove("hidden");
+          vaultStatus.textContent = "Your email was verified, but the download page could not be prepared. Please request a fresh verification email.";
+        }
+      } else if (pageParams.get("vault") === "verified") {
         vaultStatus.classList.remove("hidden");
         document.getElementById("downloads").scrollIntoView({ behavior: "smooth", block: "start" });
       }
