@@ -86,7 +86,7 @@ def optimize(source: Path, destination: Path) -> None:
         new_offset = len(packed_binary)
         old_offset = view.get("byteOffset", 0)
         length = view["byteLength"]
-    packed_binary.extend(b"\0" * ((4 - len(packed_binary) % 4) % 4))
+        packed_binary.extend(binary[old_offset:old_offset + length])
         new_view = dict(view)
         new_view["buffer"] = 0
         new_view["byteOffset"] = new_offset
