@@ -247,46 +247,6 @@ export function createIntoxicationAdapter(container) {
   stage.className = "intoxication-stage";
   stage.style.cssText = "position:absolute;inset:0;overflow:hidden;background:#020806;";
   stage.innerHTML = sceneMarkup;
-  const characterMotion = document.createElement("style");
-  characterMotion.textContent = `
-    .intoxication-art .breathing,
-    .intoxication-art .gaze,
-    .intoxication-art .idle-legs,
-    .intoxication-art .explore-legs,
-    .intoxication-art .lingerie-detail,
-    .intoxication-art .throne-arms { opacity: 0 !important; }
-    .siren-character {
-      position:absolute; z-index:4; left:50%; bottom:1%;
-      height:88%; width:auto; max-width:30%; aspect-ratio:150 / 560;
-      overflow:hidden; transform:translateX(-50%);
-      filter:drop-shadow(0 0 18px rgba(38,211,139,.34));
-      pointer-events:none; animation:siren-idle 5.2s ease-in-out infinite;
-    }
-    .intoxication-stage.is-mobile .siren-character { height:78%; max-width:42%; }
-    .intoxication-stage.is-exploring .siren-character {
-      animation:siren-reveal 1.15s cubic-bezier(.2,.7,.2,1) both,
-                siren-idle 5.2s ease-in-out 1.15s infinite;
-      filter:drop-shadow(0 0 26px rgba(38,235,153,.62));
-    }
-    @keyframes siren-idle {
-      0%,100% { translate:0 0; }
-      50% { translate:0 -4px; }
-    }
-    @keyframes siren-reveal {
-      from { translate:0 8px; scale:.985; }
-      to { translate:0 0; scale:1; }
-    }
-    .intoxication-stage.is-reduced-motion .siren-character { animation:none!important; }
-    @media(prefers-reduced-motion:reduce) { .siren-character { animation:none!important; } }
-  `;
-  stage.append(characterMotion);
-  const character = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  character.setAttribute("class", "siren-character");
-  character.setAttribute("viewBox", "145 265 150 560");
-  character.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  character.setAttribute("aria-hidden", "true");
-  character.innerHTML = '<image href="./artwork/intoxication-succubus-character-sheet.svg" x="0" y="0" width="1600" height="1000" />';
-  stage.append(character);
   container.append(stage);
   let destroyed = false;
   return Object.freeze({
