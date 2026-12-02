@@ -1,0 +1,31 @@
+name: World session regression tests
+
+on:
+  pull_request:
+    paths:
+      - "worlds.js"
+      - "tests/world-session.test.mjs"
+      - ".github/workflows/world-session-tests.yml"
+  push:
+    branches:
+      - "fix/world-session-async-loads"
+      - "feat/rigged-character-animation-pipeline"
+    paths:
+      - "worlds.js"
+      - "tests/world-session.test.mjs"
+      - ".github/workflows/world-session-tests.yml"
+
+jobs:
+  world-session-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check worlds.js
+      - name: Run world session regression tests
+        run: node --test tests/world-session.test.mjs
