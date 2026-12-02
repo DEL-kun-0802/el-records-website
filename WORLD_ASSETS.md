@@ -4,20 +4,20 @@ The cinematic release viewer uses Three.js and loads individual GLB scenes only 
 
 | World / role | Asset | GLB |
 |---|---|---|
-| INTOXICATION, Licht n Schatten, In Darkness, Fractured Memory, ERA, skulls, mirror, eye | Vampire Crypt and Gothic Cathedral starter scene | https://cdn.3dassets.dev/assets/23058/v1/model.glb |
+| INTOXICATION, ERA, skulls, mirror, eye | Vampire Crypt and Gothic Cathedral starter scene | https://cdn.3dassets.dev/assets/23058/v1/model.glb |\n| Licht n Schatten, In Darkness, Fractured Memory, Moth To A Flame, Ray Of Hope, Lost Lovers, Tower of Power | Cathedral Close | https://cdn.3dassets.dev/assets/32798/v1/model.glb |
 | Lost Grave | West Door Graveyard | https://cdn.3dassets.dev/assets/23059/v1/model.glb |
 | Soul City | Nightclub and DJ Booth starter scene | https://cdn.3dassets.dev/assets/34142/v1/model.glb |
 | Tower of Power, Moth To A Flame, Ray Of Hope, Lost Lovers | Cathedral Close | https://cdn.3dassets.dev/assets/32798/v1/model.glb |
 | Closed Dreams | Pixel Modern City Street starter scene | https://cdn.3dassets.dev/assets/29075/v1/model.glb |
 | Night Waves, Final Message | City car model | https://cdn.3dassets.dev/assets/32487/v1/model.glb |
-| Hooded figure prop | Niche Statue | https://cdn.3dassets.dev/assets/22970/v1/model.glb |
+| Hooded figure prop | Niche Statue | https://cdn.3dassets.dev/assets/22970/v1/model.glb |\n| Vehicle prop | City car | https://cdn.3dassets.dev/assets/32487/v1/model.glb |
 
 ## Source pages and licences
 
 - Vampire Crypt and Gothic Cathedral: https://3dassets.dev/packs/vampire-crypt-and-gothic-cathedral
 - West Door Graveyard: https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-west-door-graveyard-3f6fdbc1
 - Nightclub and DJ Booth: https://3dassets.dev/packs/nightclub-and-dj-booth
-- Cathedral Close: https://3dassets.dev/assets/fantasy-mmo-city-and-townsfolk-cathedral-close-13f1136b
+- Cathedral Close: https://3dassets.dev/assets/fantasy-mmo-city-and-townsfolk-cathedral-close-13f1136b\n- City car: https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-city-car-033e3215
 - Pixel Modern City Street: https://3dassets.dev/packs/pixel-modern-city-street
 - City car: https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-city-car-033e3215
 - Niche Statue: https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-niche-statue-2872cb80
