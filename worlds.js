@@ -128,6 +128,17 @@ if(env){
   if(key==="succubus"){
     const emerald=new THREE.PointLight(0x26e88a,65,32);emerald.position.set(0,5,-8);scene.add(emerald);
     const rim=new THREE.PointLight(0x0b6b43,35,24);rim.position.set(7,3,-2);scene.add(rim);
+    const throne=new THREE.Group(),black=mat(0x101714,.42,.48),jade=mat(0x1e8c5c,.32,.55);
+    addBox(throne,0,1.05,-10.55,2.8,.34,2.1,black);
+    addBox(throne,0,2.75,-11.35,2.7,3.6,.42,black);
+    for(const x of [-1.18,1.18]){
+      const post=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,3.9,12),jade);post.position.set(x,2.55,-11.25);throne.add(post);
+      const finial=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),jade);finial.position.set(x,4.55,-11.25);throne.add(finial);
+      addBox(throne,x,.9,-9.65,.34,1.6,.34,black);
+    }
+    const crest=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,10,32),jade);crest.position.set(0,4.25,-11.05);throne.add(crest);
+    scene.add(throne);
+    const throneGlow=new THREE.PointLight(th.light,24,12);throneGlow.position.set(0,3.4,-10);scene.add(throneGlow);
   }
   if(key==="memory"||key==="abyss")scene.add(buildCross(th));
   if(key==="mirror")scene.add(buildMirror(th));
