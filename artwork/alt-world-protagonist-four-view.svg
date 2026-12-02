@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" role="img" aria-labelledby="title desc">
+<title id="title">ALT WORLD protagonist — four-view design reference</title>
+<desc id="desc">Front, side, three-quarter and rear costume studies of the same adult hooded man with warm latte-brown skin, trimmed beard, black coat with crimson lining and silver crucifix.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#17121a"/><stop offset="1" stop-color="#09070b"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#c99a72"/><stop offset="1" stop-color="#85563f"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#302a32"/><stop offset=".6" stop-color="#111016"/><stop offset="1" stop-color="#050507"/></linearGradient>
+ <linearGradient id="red"><stop stop-color="#42091b"/><stop offset=".5" stop-color="#a51b3a"/><stop offset="1" stop-color="#3c0717"/></linearGradient>
+ <linearGradient id="metal"><stop stop-color="#77717b"/><stop offset=".5" stop-color="#f5e9e1"/><stop offset="1" stop-color="#817984"/></linearGradient>
+ <style>
+ .label{font:18px Georgia,serif;letter-spacing:4px;fill:#eadde3}.small{font:11px system-ui,sans-serif;letter-spacing:2px;fill:#aa98a3}.outline{stroke:#574955;stroke-width:5;stroke-linejoin:round}.fine{stroke:#806b77;stroke-width:2;fill:none}
+ </style>
+</defs>
+<rect width="1440" height="980" fill="url(#bg)"/>
+<text x="48" y="54" class="small">EL RECORDS · ALT WORLD · CHARACTER DESIGN REFERENCE</text>
+<text x="48" y="104" fill="#f5edf2" font-family="Georgia,serif" font-size="40">THE ABYSS WALKER</text>
+<text x="1390" y="94" class="small" text-anchor="end">DESIGN PASS 01 · PROPORTION STUDY</text>
+<g opacity=".18" stroke="#9c7888" stroke-width="1"><path d="M360 140V900M720 140V900M1080 140V900"/></g>
+<!-- FRONT -->
+<g transform="translate(180 155)">
+ <text x="180" y="0" class="label" text-anchor="middle">01 · FRONT</text>
+ <ellipse cx="180" cy="700" rx="110" ry="12" fill="#000" opacity=".6"/>
+ <path d="M135 490L125 650L112 720L160 728L180 670L200 728L248 720L235 650L225 490Z" fill="#09090d" class="outline"/>
+ <path d="M128 490L154 500L145 682L117 696L102 670Z" fill="url(#red)"/><path d="M232 490L206 500L215 682L243 696L258 670Z" fill="url(#red)"/>
+ <path d="M115 250Q75 280 80 380L58 570Q78 590 102 576L132 390L150 300Z" fill="url(#coat)" class="outline"/>
+ <path d="M245 250Q285 280 280 380L302 570Q282 590 258 576L228 390L210 300Z" fill="url(#coat)" class="outline"/>
+ <path d="M135 245Q180 220 225 245L260 520Q180 550 100 520Z" fill="#0d0b11" class="outline"/>
+ <path d="M130 260L165 285L180 345L195 285L230 260L218 500L180 535L142 500Z" fill="url(#coat)" stroke="#6a5360" stroke-width="3"/>
+ <path d="M130 264L159 285L148 480L128 490Z M230 264L201 285L212 480L232 490Z" fill="url(#red)"/>
+ <path d="M150 195Q145 115 180 105Q215 115 210 195L202 250L158 250Z" fill="url(#skin)"/>
+ <path d="M128 200Q122 90 180 70Q238 90 232 200Q209 158 180 158Q151 158 128 200Z" fill="#050509" stroke="#51434d" stroke-width="6"/>
+ <path d="M145 207Q180 226 215 207L207 239Q180 267 153 239Z" fill="#21171a"/>
+ <path d="M158 185L170 185M190 185L202 185" stroke="#24191b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M180 188L174 205L184 208" fill="none" stroke="#704632" stroke-width="3"/>
+ <path d="M180 265V335M163 285H197" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M147 270L180 300L213 270" fill="none" stroke="#7b1a32" stroke-width="5"/>
+ <path d="M180 540V590M166 557H194" stroke="url(#metal)" stroke-width="5"/>
+ <path d="M155 355L205 355M155 355L150 490M205 355L210 490" class="fine"/>
+</g>
+<!-- PROFILE -->
+<g transform="translate(540 155)">
+ <text x="180" y="0" class="label" text-anchor="middle">02 · PROFILE</text>
+ <ellipse cx="180" cy="700" rx="105" ry="12" fill="#000" opacity=".6"/>
+ <path d="M150 490L145 650L125 720L170 728L190 665L215 728L255 720L220 640L220 490Z" fill="#09090d" class="outline"/>
+ <path d="M135 250Q105 275 112 380L90 570L130 580L165 385L185 290Z" fill="url(#coat)" class="outline"/>
+ <path d="M155 245Q190 220 225 250L255 520Q205 545 150 520Z" fill="url(#coat)" class="outline"/>
+ <path d="M160 260L194 290L180 500L154 490Z" fill="url(#red)"/>
+ <path d="M165 192Q160 115 200 110Q232 132 223 194L205 252L168 240Z" fill="url(#skin)"/>
+ <path d="M144 205Q130 95 200 72Q253 92 238 200Q225 163 196 153Q173 165 144 205Z" fill="#050509" stroke="#51434d" stroke-width="6"/>
+ <path d="M169 213Q191 230 216 211L205 244Q185 258 168 238Z" fill="#21171a"/>
+ <path d="M221 191L239 201L221 208" fill="url(#skin)" stroke="#704632" stroke-width="3"/>
+ <path d="M200 260L210 330L194 355" fill="none" stroke="#6f1b31" stroke-width="5"/>
+ <path d="M201 330V380M190 345H212" stroke="url(#metal)" stroke-width="5"/>
+ <path d="M150 540L230 540" stroke="#63515d" stroke-width="4"/>
+</g>
+<!-- THREE QUARTER -->
+<g transform="translate(900 155)">
+ <text x="180" y="0" class="label" text-anchor="middle">03 · THREE-QUARTER</text>
+ <ellipse cx="180" cy="700" rx="110" ry="12" fill="#000" opacity=".6"/>
+ <path d="M140 490L130 650L110 720L158 728L182 665L205 728L250 720L230 650L220 490Z" fill="#09090d" class="outline"/>
+ <path d="M120 260Q90 285 100 390L68 570L108 585L145 390L170 295Z" fill="url(#coat)" class="outline"/>
+ <path d="M218 255Q270 285 260 395L286 570L248 585L218 390L190 295Z" fill="url(#coat)" class="outline"/>
+ <path d="M135 245Q185 218 235 250L260 520Q185 550 110 520Z" fill="url(#coat)" class="outline"/>
+ <path d="M136 260L175 286L160 500L130 490Z M235 260L204 286L218 500L245 490Z" fill="url(#red)"/>
+ <path d="M150 190Q142 112 195 105Q245 126 230 205L212 250L158 244Z" fill="url(#skin)"/>
+ <path d="M125 205Q120 90 195 70Q260 90 246 205Q221 162 184 160Q151 174 125 205Z" fill="#050509" stroke="#51434d" stroke-width="6"/>
+ <path d="M151 210Q186 232 226 207L211 244Q182 270 153 239Z" fill="#21171a"/>
+ <path d="M158 184L174 184M198 185L215 188" stroke="#24191b" stroke-width="5" stroke-linecap="round"/>
+ <path d="M187 188L181 208L194 210" fill="none" stroke="#704632" stroke-width="3"/>
+ <path d="M186 265L192 345M174 290H206" stroke="url(#metal)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M144 355L220 355M144 355L135 490M220 355L228 490" class="fine"/>
+</g>
+<!-- REAR -->
+<g transform="translate(1260 155)">
+ <text x="0" y="0" class="label" text-anchor="middle">04 · REAR</text>
+ <ellipse cx="0" cy="700" rx="110" ry="12" fill="#000" opacity=".6"/>
+ <path d="M-40 490L-48 650L-65 720L-18 728L0 665L20 728L65 720L45 650L40 490Z" fill="#09090d" class="outline"/>
+ <path d="M-85 250Q-125 280-120 380L-142 570L-102 585L-68 390L-50 300Z" fill="url(#coat)" class="outline"/>
+ <path d="M85 250Q125 280 120 380L142 570L102 585L68 390L50 300Z" fill="url(#coat)" class="outline"/>
+ <path d="M-45 245Q0 220 45 245L80 520Q0 550-80 520Z" fill="url(#coat)" class="outline"/>
+ <path d="M-45 250Q0 280 45 250L58 390L0 445L-58 390Z" fill="#08080d" stroke="#5c4a57" stroke-width="4"/>
+ <path d="M-45 260L-18 280L-35 490L-62 490Z M45 260L18 280L35 490L62 490Z" fill="url(#red)"/>
+ <path d="M-55 202Q-65 90 0 70Q65 90 55 202Q30 170 0 170Q-30 170-55 202Z" fill="#050509" stroke="#51434d" stroke-width="6"/>
+ <path d="M-62 215Q0 250 62 215L42 295Q0 330-42 295Z" fill="#0b0a0f" stroke="#4e414d" stroke-width="4"/>
+ <path d="M-30 365L30 365M-28 385L28 385" stroke="#65515e" stroke-width="4"/>
+ <path d="M-65 540L65 540" stroke="#63515d" stroke-width="4"/>
+</g>
+<path d="M48 890H1392" stroke="#593043" stroke-width="1"/>
+<text x="48" y="925" class="small">LOCKED TRAITS: WARM LATTE-BROWN COMPLEXION · NEAT TRIMMED BEARD · BLACK HOOD · OXBLOOD LINING · SILVER CRUCIFIX</text>
+<text x="1390" y="950" class="small" text-anchor="end">DESIGN STUDY — NOT FINAL ORTHOGRAPHIC / RIG-READY ART</text>
+</svg>
