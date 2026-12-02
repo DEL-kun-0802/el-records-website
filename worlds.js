@@ -2,7 +2,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js";
 
 const descriptions = {
-  succubus:["INTOXICATION","The Emerald Temptation","An immense gothic chamber drowned in poisonous emerald light. Something beautiful is waiting at the far end of the hall."],
+  succubus:["INTOXICATION","The Emerald Temptation","A dangerous beauty waits on an elevated gothic throne, framed by hypnotic emerald club lights. Her inviting, confident pose is a warning disguised as a welcome."],
   blueflame:["LICHT N SCHATTEN · ALT WORLD","The Blue Passage","A hooded wanderer disappears into the blue fire of an endless cathedral corridor."],
   redflame:["LICHT N SCHATTEN · VOCAL REALMS","The Red Vigil","A lone figure stands motionless in a chamber of red fire. The flames do not seem to burn the stone."],
   darkflame:["IN DARKNESS","Consumed","The darkness has become fire. A figure remains at its centre."],
@@ -103,7 +103,7 @@ if(key==="thunder"){for(let i=0;i<4;i++){const bolt=new THREE.Mesh(new THREE.Box
 if(key==="hope"){const beam=new THREE.Mesh(new THREE.CylinderGeometry(.3,4,15,16,1,true),new THREE.MeshBasicMaterial({color:0xffe7b7,transparent:true,opacity:.12,side:THREE.DoubleSide}));beam.position.set(0,7,-8);g.add(beam)}
 return g}
 function init(){const mobile=matchMedia("(max-width: 720px)").matches;try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"high-performance"});}catch(error){console.warn("WebGL is unavailable for this release world.",error);renderer=null;return false;}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.15:1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,150);camera.position.set(0,3.4,15);clock=new THREE.Clock();scene.add(new THREE.HemisphereLight(0xb7c4d8,0x09070a,1.1));return true;}
-function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}});const orbit=yaw*.004;const radius=cameraHomeZ+zoom;
+function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}if(o.userData.clubLight){o.position.x=o.userData.baseX+Math.sin(t*o.userData.clubSpeed+o.userData.clubPhase)*o.userData.clubRange;o.position.z=o.userData.baseZ+Math.cos(t*o.userData.clubSpeed+o.userData.clubPhase)*o.userData.clubRange*.55;o.intensity=o.userData.clubPower*(.72+.28*Math.sin(t*2.1+o.userData.clubPhase))}});const orbit=yaw*.004;const radius=cameraHomeZ+zoom;
 camera.position.x+=(Math.sin(orbit)*radius*.12+Math.sin(t*.12)*.22-camera.position.x)*.035;
 camera.position.y+=(cameraHomeY+pitch*.045-camera.position.y)*.025;
 camera.position.z+=(radius-(1-Math.cos(orbit))*radius*.12-camera.position.z)*.035;
