@@ -68,6 +68,9 @@ try {
     const finalMessageStage = page.locator("#viewerFrame .final-message-stage");
     const eraStage = page.locator("#viewerFrame .era-stage");
     const lostGraveStage = page.locator("#viewerFrame .lost-grave-stage");
+    const intoxicationAlbumStage = page.locator("#viewerFrame .intoxication-stage");
+    const rayOfHopeStage = page.locator("#viewerFrame .ray-hope-stage");
+    const towerOfPowerStage = page.locator("#viewerFrame .tower-power-stage");
     if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
     if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     if (await blackStage.evaluate(el => el.hidden) !== (i !== 4)) throw new Error("In Darkness stage visibility mismatch");
@@ -81,6 +84,9 @@ try {
     if (await finalMessageStage.evaluate(el => el.hidden) !== (i !== 12)) throw new Error("Final Message stage visibility mismatch");
     if (await eraStage.evaluate(el => el.hidden) !== (i !== 13)) throw new Error("ERA stage visibility mismatch");
     if (await lostGraveStage.evaluate(el => el.hidden) !== (i !== 14)) throw new Error("Lost Grave stage visibility mismatch");
+    if (await rayOfHopeStage.evaluate(el => el.hidden) !== (i !== 15)) throw new Error("Ray Of Hope stage visibility mismatch");
+    if (await towerOfPowerStage.evaluate(el => el.hidden) !== (i !== 16)) throw new Error("Tower Of Power stage visibility mismatch");
+    if (await intoxicationAlbumStage.evaluate(el => el.hidden) !== (i !== 1)) throw new Error("INTOXICATION album stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
@@ -100,6 +106,9 @@ try {
     if (i === 12 && !(await finalMessageStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Final Message dimensional slash did not activate on Explore");
     if (i === 13 && !(await eraStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("ERA descent and crucifix illumination did not activate on Explore");
     if (i === 14 && !(await lostGraveStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Lost Grave demons did not retreat on Explore");
+    if (i === 15 && !(await rayOfHopeStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Ray Of Hope light did not radiate on Explore");
+    if (i === 16 && !(await towerOfPowerStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Tower Of Power lightning did not awaken on Explore");
+    if (i === 1 && !(await intoxicationAlbumStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION album predator reveal did not activate on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");

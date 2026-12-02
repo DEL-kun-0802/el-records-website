@@ -256,7 +256,8 @@ export function createIntoxicationAdapter(container) {
     pause() { if (!destroyed) stage.classList.add("is-paused"); },
     explore() { if (!destroyed) stage.classList.add("is-exploring"); },
     reset() { if (!destroyed) stage.classList.remove("is-exploring"); },
-    setReducedMotion(value) { stage.classList.toggle("is-reduced-motion", Boolean(value)); },
+    setReducedMotion(value) { if (!destroyed) stage.classList.toggle("is-reduced-motion", Boolean(value)); },
+    setVisible(value) { if (!destroyed) stage.hidden = !value; },
     isActive() { return false; },
     destroy() { if (!destroyed) { destroyed = true; stage.remove(); } }
   });

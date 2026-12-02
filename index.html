@@ -62,6 +62,9 @@ import { createImpersonationAdapter } from "./scripts/worlds/impersonation.mjs";
 import { createFinalMessageAdapter } from "./scripts/worlds/final-message.mjs";
 import { createEraAdapter } from "./scripts/worlds/era.mjs";
 import { createLostGraveAdapter } from "./scripts/worlds/lost-grave.mjs";
+import { createIntoxicationAdapter } from "./scripts/worlds/intoxication.mjs";
+import { createRayOfHopeAdapter } from "./scripts/worlds/ray-of-hope.mjs";
+import { createTowerOfPowerAdapter } from "./scripts/worlds/tower-of-power.mjs";
 const releases=[
 {id:"echolumen",name:"ECHOLUMEN",type:"Album",tag:"The watching Abyss",desc:"A hooded figure walks through the Abyss as millions of eyes open around him. On Explore, every eye bleeds into the dark.",scene:"eyes",action:"eyes"},
 {id:"intoxication-album",name:"INTOXICATION",type:"Album",tag:"Emerald temptation",desc:"An adult Asian succubus sits in an eerie emerald nightclub. On Explore, she shifts into a confident, provocative seated pose.",scene:"club",action:"seduce"},
@@ -255,7 +258,10 @@ const impersonationAdapter=createImpersonationAdapter(frame);
 const finalMessageAdapter=createFinalMessageAdapter(frame);
 const eraAdapter=createEraAdapter(frame);
 const lostGraveAdapter=createLostGraveAdapter(frame);
-const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter,"closed-dreams":closedDreamsAdapter,"lost-lovers":lostLoversAdapter,"fractured-memory":fracturedMemoryAdapter,"night-waves":nightWavesAdapter,"moth-cover":mothFlameAdapter,"intoxication-single":intoxicationSingleAdapter,"impersonation":impersonationAdapter,"final-message":finalMessageAdapter,"era":eraAdapter,"lost-grave":lostGraveAdapter};
+const intoxicationAlbumAdapter=createIntoxicationAdapter(frame);
+const rayOfHopeAdapter=createRayOfHopeAdapter(frame);
+const towerOfPowerAdapter=createTowerOfPowerAdapter(frame);
+const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter,"closed-dreams":closedDreamsAdapter,"lost-lovers":lostLoversAdapter,"fractured-memory":fracturedMemoryAdapter,"night-waves":nightWavesAdapter,"moth-cover":mothFlameAdapter,"intoxication-single":intoxicationSingleAdapter,"impersonation":impersonationAdapter,"final-message":finalMessageAdapter,"era":eraAdapter,"lost-grave":lostGraveAdapter,"intoxication-album":intoxicationAlbumAdapter,"ray-of-hope":rayOfHopeAdapter,"tower-of-power":towerOfPowerAdapter};
 Object.values(specialAdapters).forEach(adapter=>adapter.setVisible(false));
 const sharedHeroAdapter={
  resize(size){const special=specialAdapters[selected.id];if(special)special.resize(size);else if(selected.id==="echolumen")echolumenAdapter.resize(size);},
