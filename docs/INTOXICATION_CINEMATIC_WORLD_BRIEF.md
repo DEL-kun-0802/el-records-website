@@ -6,7 +6,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 ## Core scene
 - A clearly adult, fictional Asian succubus sits in a dim, eerie green club environment.
 - No horns. Her silhouette, styling and expression should feel confident, mysterious and deliberately composed.
-- Wardrobe is daring, revealing fashion: off-shoulder corset styling, a plunging but fully opaque neckline, exposed shoulders and upper chest, and a high slit revealing the legs, paired with visible opaque black high-cut briefs as a deliberate lingerie-fashion detail. Keep breasts and intimate areas fully covered; no nudity, exposed genitalia or sexual activity.
+- Wardrobe is daring high fashion: a fitted black-and-emerald corset gown, off-shoulder neckline, exposed shoulders and legs, and sheer mesh accents limited to outer shoulders and side panels. The bust, torso lining and intimate areas remain opaque and fully covered. Avoid nudity, exposed genitalia or sexual activity.
 - The club is atmospheric rather than crowded: restrained green practical lights, soft haze, deep shadows, reflective floor accents and distant abstract silhouettes.
 - Keep the character as the focal point; avoid clutter and avoid making the scene resemble a generic nightclub stock image.
 
@@ -19,7 +19,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 ## Character continuity
 - This is a separate character design, not the ALT WORLD hooded protagonist.
 - No horns, no forced resemblance to the protagonist, and no identity crossover.
-- Keep adult facial proportions and a mature, self-possessed expression.\n- Hair direction: long, straight, glossy black hair with a clean centre part and controlled face-framing strands. Use broad styling cues only; do not reproduce the face or identifiable likeness of a real person.
+- Keep adult facial proportions and a mature, self-possessed expression.\n- Hair direction: long, straight, glossy black hair with a clean centre part and controlled face-framing strands. Facial styling may use broad editorial glamour cues—soft oval proportions, refined brows, almond-shaped eyes and polished makeup—without reproducing any real person’s identifiable likeness.
 - Establish a character sheet before animating: front, three-quarter, profile, costume details and neutral seated pose.
 
 ## Camera and composition
@@ -51,6 +51,6 @@ An initial character-sheet vector study now accompanies the isolated scene study
 - `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
 - `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
 
-The concept depicts a clearly adult fictional woman with long, straight, glossy black hair with a clean centre part, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers. The Explore reveal now adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop.
+The concept depicts a clearly adult fictional woman with long, straight, glossy black hair with a clean centre part, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus opaque black-and-emerald costume detailing. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers. The Explore reveal now adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop.
 
 This is still a concept study, not approved production character artwork. The front, three-quarter, profile and costume-detail views now exist as a preliminary vector sheet, but they are not yet approved production artwork; facial likeness, anatomy, costume tailoring and mobile-safe crops still require review. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.

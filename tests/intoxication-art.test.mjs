@@ -14,3 +14,10 @@ test("INTOXICATION reveal respects reduced motion", async () => {
   const source = await readFile(new URL("../scripts/worlds/intoxication.mjs", import.meta.url), "utf8");
   assert.match(source, /\.is-reduced-motion \.predator-reveal,[\s\S]*?transition:none!important/);
 });
+
+test("INTOXICATION costume mesh stays limited to non-intimate accents", async () => {
+  const source = await readFile(new URL("../scripts/worlds/intoxication.mjs", import.meta.url), "utf8");
+  assert.match(source, /into-mesh/);
+  assert.match(source, /Tailored sheer-mesh accents: translucent only over non-intimate shoulder\/side areas/);
+  assert.match(source, /corset lining remains opaque/);
+});
