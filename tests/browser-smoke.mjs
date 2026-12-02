@@ -120,6 +120,7 @@ try {
     if (dimensions.scrollWidth > dimensions.width + 1) throw new Error(`INTOXICATION scene overflows at ${width}px`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#reset").evaluate(el => el.blur());
   await page.keyboard.press("Tab");
   if (await page.evaluate(() => document.activeElement?.id) !== "explore") throw new Error("INTOXICATION Explore control is not first in keyboard order");
   const focusOutline = await page.locator("#explore").evaluate(el => getComputedStyle(el).outlineWidth);
