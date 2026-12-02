@@ -66,7 +66,7 @@ const environmentAssets={
   thunder:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
   hope:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
   lover:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  collapse:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  collapse:{url:"https://cdn.3dassets.dev/assets/29075/v1/model.glb",z:36,y:3.5},
   road:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5},
   synth:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5}
 };
@@ -99,17 +99,26 @@ const env=environmentAssets[key];
 if(env){
   cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
   loadSceneAsset(env.url,environment=>{if(key==="road"||key==="synth"){environment.position.set(0,0,-2);environment.scale.setScalar(1.25);scene.add(environment)}else{environment.position.set(0,0,-4);scene.add(environment)}},()=>{scene.add(buildGeneric(key,th))});
-  if(["blueflame","redflame","darkflame"].includes(key)){
+  if(["blueflame","redflame","darkflame","thunder","tower"].includes(key)){
     loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
   }
   if(key==="succubus"){
     const emerald=new THREE.PointLight(0x26e88a,65,32);emerald.position.set(0,5,-8);scene.add(emerald);
     const rim=new THREE.PointLight(0x0b6b43,35,24);rim.position.set(7,3,-2);scene.add(rim);
   }
-  if(key==="tower")scene.add(buildTower(th));
   if(key==="memory"||key==="abyss")scene.add(buildCross(th));
   if(key==="mirror")scene.add(buildMirror(th));
   if(key==="eye")scene.add(buildEye(th));
+  if(key==="thunder"){
+    for(let i=0;i<5;i++){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.035,.08,12,6),new THREE.MeshBasicMaterial({color:0xd5e4ff}));bolt.position.set((i-2)*6,12,-12-Math.random()*5);bolt.rotation.z=(Math.random()-.5)*.35;scene.add(bolt)}
+    const flash=new THREE.PointLight(0xd7e5ff,80,45);flash.position.set(0,15,-14);scene.add(flash);
+  }
+  if(key==="collapse"){
+    for(let i=0;i<42;i++){const debris=new THREE.Mesh(new THREE.BoxGeometry(.35+Math.random()*1.8,.25+Math.random()*1.3,.25+Math.random()*.8),mat(i%2?0x27364c:0x111a29));debris.position.set((Math.random()-.5)*24,Math.random()*8-1,-Math.random()*24);debris.rotation.set(Math.random(),Math.random(),Math.random());scene.add(debris)}
+  }
+  if(key==="hope"){
+    const beam=new THREE.SpotLight(0xffe7b6,90,65,Math.PI/7,.45,1.2);beam.position.set(0,23,-5);beam.target.position.set(0,0,-5);scene.add(beam,beam.target);
+  }
   if(key==="road"||key==="synth"){
     addBox(scene,0,-.18,-3,13,.3,42,mat(0x15171d,.9,.1));
     for(let z=-20;z<18;z+=4)addBox(scene,0,.0,z,.12,.04,1.7,mat(key==="synth"?0xffb36d:0xb4b8c4));
