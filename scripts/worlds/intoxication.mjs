@@ -29,7 +29,7 @@ const sceneMarkup = `
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">An adult fictional woman with long dark hair sits fully clothed on an ornate emerald throne in a dim green-lit club. She has no horns. The Explore transition changes her confident seated pose.</desc>
+<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs without nudity. Explore shifts her confident seated pose.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -38,7 +38,7 @@ const sceneMarkup = `
  <linearGradient id="into-skin" x2="0" y2="1"><stop stop-color="#e3b18f"/><stop offset="1" stop-color="#a96f57"/></linearGradient>
  <linearGradient id="into-hair" x2="1" y2="1"><stop stop-color="#29232b"/><stop offset=".35" stop-color="#08090d"/><stop offset="1" stop-color="#020306"/></linearGradient>
  <linearGradient id="into-dress" x2="1" y2="1"><stop stop-color="#263a35"/><stop offset=".5" stop-color="#090e10"/><stop offset="1" stop-color="#020406"/></linearGradient>
- <linearGradient id="into-stockings" x2="0" y2="1"><stop stop-color="#11191a"/><stop offset="1" stop-color="#030506"/></linearGradient>
+ <linearGradient id="into-stockings" x2="0" y2="1"><stop stop-color="#e3b18f"/><stop offset="1" stop-color="#a96f57"/></linearGradient>
  <filter id="into-blur"><feGaussianBlur stdDeviation="24"/></filter>
  <filter id="into-glow"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
@@ -97,8 +97,9 @@ const sceneMarkup = `
  </g>
  <!-- Neck and modest, opaque dress bodice. -->
  <path d="M580 285L578 310Q600 328 622 310L620 285Z" fill="url(#into-skin)"/>
- <path d="M545 302Q565 292 580 300Q600 322 620 300Q640 292 655 302L690 430Q650 466 600 465Q550 466 510 430Z" fill="url(#into-dress)" stroke="#294c40" stroke-width="5"/>
- <path d="M578 302Q600 323 622 302L635 337H565Z" fill="#111a19" stroke="#a1b49a" stroke-width="2"/>
+ <path d="M545 302Q566 315 580 307Q600 338 620 307Q634 315 655 302L690 430Q650 466 600 465Q550 466 510 430Z" fill="url(#into-dress)" stroke="#294c40" stroke-width="5"/>
+ <path d="M578 307Q600 339 622 307L635 337H565Z" fill="#111a19" stroke="#a1b49a" stroke-width="2"/>
+ <path d="M545 303Q530 294 520 306L512 322M655 303Q670 294 680 306L688 322" stroke="#d3a181" stroke-width="10" fill="none" stroke-linecap="round"/>
  <path d="M600 327L600 443" stroke="#78947f" stroke-width="2" opacity=".45"/>
  <!-- Arms rest on the throne; no suggestive gesture. -->
  <path d="M550 315Q525 335 500 380L470 407Q460 419 475 428Q490 435 505 416L570 365Z" fill="url(#into-skin)" stroke="#8d5e4d" stroke-width="3"/>
@@ -108,7 +109,7 @@ const sceneMarkup = `
  <path d="M510 425Q600 455 690 425L675 486H525Z" fill="#070b0c" stroke="#294c40" stroke-width="4"/>
  <path d="M530 443Q600 464 670 443" stroke="#a0b99e" stroke-width="2" opacity=".4" fill="none"/>
 </g>
-<!-- Two controlled seated-pose variants. Both legs remain covered by opaque tights and boots. -->
+<!-- Two seated-pose variants: bare legs visible through the high slit; opaque dark boots preserve the fashion silhouette. -->
 <g class="idle-legs">
  <path d="M535 460Q555 450 580 458L610 520Q585 548 552 540L510 510Z" fill="url(#into-stockings)" stroke="#34423e" stroke-width="4"/>
  <path d="M610 460Q645 455 665 475L685 530Q660 554 630 540L590 505Z" fill="url(#into-stockings)" stroke="#34423e" stroke-width="4"/>
