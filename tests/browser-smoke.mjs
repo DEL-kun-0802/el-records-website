@@ -119,7 +119,7 @@ try {
         };
         return {
           breathingFigure: visible(".breathing"),
-          idleSeatedPose: visible(".idle-legs"),
+          seatedExplorePose: visible(".explore-legs"),
           throneArms: visible(".throne-arms"),
           hair: visible(".hair-sway"),
           originalArtwork: Boolean(stage.querySelector(".intoxication-art"))
