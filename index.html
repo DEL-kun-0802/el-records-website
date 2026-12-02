@@ -453,6 +453,22 @@
     @media(max-width:620px){.scene-caption{font-size:.42rem;letter-spacing:.16em}.scene-figure{width:42%}}
     @media(prefers-reduced-motion:reduce){.scene-art *,.scene-art::before,.scene-art::after{animation:none!important}}
 
+  
+    /* Artwork-first correction: keep official release covers visible instead of masking them with CSS silhouettes. */
+    .cover-wrap.has-scene>img{
+      opacity:1!important;
+      filter:none!important;
+      transform:none!important;
+      object-fit:cover;
+    }
+    .cover-wrap.has-scene .scene-art,
+    .cover-wrap.has-scene .scene-portal-ring{
+      display:none!important;
+    }
+    .cover-wrap.has-scene{
+      background:#080709;
+    }
+
   </style>
 </head>
 <body>
