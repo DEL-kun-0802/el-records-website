@@ -1,0 +1,49 @@
+# INTOXICATION — Cinematic World Interaction Brief
+
+## Purpose
+Define the visual and interaction direction for the INTOXICATION album world before production artwork or portal integration begins.
+
+## Core scene
+- A clearly adult, fictional Asian succubus sits in a dim, eerie green club environment.
+- No horns. Her silhouette, styling and expression should feel confident, mysterious and deliberately composed.
+- Wardrobe is provocative fashion styling, but remains fully non-explicit: opaque coverage of breasts and intimate areas, no nudity, no exposed genitalia and no sexual activity.
+- The club is atmospheric rather than crowded: restrained green practical lights, soft haze, deep shadows, reflective floor accents and distant abstract silhouettes.
+- Keep the character as the focal point; avoid clutter and avoid making the scene resemble a generic nightclub stock image.
+
+## Interaction beats
+1. **Initial state:** seated pose, relaxed confidence, subtle breathing and a slow lighting pulse.
+2. **Hover/focus:** the environment responds with a restrained green light ripple; do not trigger major character movement.
+3. **Explore the World:** transition to a second confident seated pose. The movement is a controlled shift in posture and gaze, not an explicit leg-spread or sexual-action animation.
+4. **Return/reset:** restore the initial composition without a hard flash or layout jump.
+
+## Character continuity
+- This is a separate character design, not the ALT WORLD hooded protagonist.
+- No horns, no forced resemblance to the protagonist, and no identity crossover.
+- Keep adult facial proportions and a mature, self-possessed expression.
+- Establish a character sheet before animating: front, three-quarter, profile, costume details and neutral seated pose.
+
+## Camera and composition
+- Compose for 16:9 desktop and crop safely to narrow mobile portrait view.
+- Keep the face and essential silhouette inside the central safe area.
+- Use a locked camera; any push-in should be subtle and must not crop the character on mobile.
+- Preserve text and interaction controls in a separate UI layer with visible focus states.
+
+## Motion and performance
+- Prefer layered 2D artwork with small, deliberate loops: breathing, hair movement, fabric response, light flicker and haze drift.
+- Avoid continuous full-body motion when the scene is idle.
+- Pause animation when the document is hidden; resume without duplicating animation loops.
+- Support prefers-reduced-motion with a composed static frame.
+- Keep effects lightweight and responsive; do not use large video backgrounds as a prerequisite.
+
+## Production acceptance gate
+- [ ] Adult character design approved and clearly distinct from the hooded protagonist.
+- [ ] No horns; wardrobe remains non-explicit in every frame and crop.
+- [ ] Initial and Explore poses are both reviewed at desktop and mobile sizes.
+- [ ] No unintended cropping, visual clipping or overlap with controls.
+- [ ] Keyboard focus and reduced-motion states work.
+- [ ] Hidden-tab pause/resume does not create duplicate loops.
+- [ ] Scene tested on small phone, standard phone, tablet and desktop widths.
+- [ ] Final artwork and animation layers approved before portal integration.
+
+## Status
+This document is a production brief only. It does not claim that final character artwork, animation, or a live portal scene has been completed.
