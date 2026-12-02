@@ -60,7 +60,7 @@ header{background:color-mix(in srgb,var(--world-deep) 88%,transparent);border-co
 
 
 /* The Black Hole is a true first screen: the catalogue is not rendered into view until the visitor crosses the portal. */
-body.portal-gate{overflow:hidden}body.portal-gate>header,body.portal-gate>footer,body.portal-gate>main>section:not(.portal){visibility:hidden;pointer-events:none}body.portal-gate .portal{position:fixed;inset:0;z-index:20;width:100%;min-height:100svh;height:100svh;margin:0}body.portal-gate .portal[hidden]{display:none!important}body.portal-gate .portal.is-opening .portal-content{animation:portal-exit .75s ease-in both}@keyframes portal-exit{to{opacity:0;transform:scale(1.08);filter:blur(12px)}}
+body.portal-gate{overflow:hidden}body.portal-gate>header,body.portal-gate>footer,body.portal-gate>main>section:not(.portal){visibility:hidden;pointer-events:none}body.portal-gate .portal{position:fixed;inset:0;z-index:20;width:100%;min-height:100svh;height:100svh;margin:0}.portal[hidden]{display:none!important}body.portal-gate .portal.is-opening .portal-content{animation:portal-exit .75s ease-in both}@keyframes portal-exit{to{opacity:0;transform:scale(1.08);filter:blur(12px)}}
 </style>
 </head>
 <body class="portal-gate">
