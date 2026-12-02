@@ -77,8 +77,15 @@ try {
   if (dimensions.document > dimensions.viewport + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
   if (!(await mobileCards.first().isVisible())) throw new Error("First release card is not visible on mobile");
   await mobileCards.first().click();
-  await page.locator("#enterWorld").click();
-  await page.locator("#exploreWorld").click();
+  await page.locator("#enterWorld").focus();
+  await page.keyboard.press("Enter");
+  if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Enter World did not activate from the keyboard");
+  await page.keyboard.press("Tab");
+  if (await page.evaluate(() => document.activeElement?.id) !== "exploreWorld") throw new Error("Explore World is missing from the next keyboard stop");
+  const portalFocusOutline = await page.locator("#exploreWorld").evaluate(el => getComputedStyle(el).outlineWidth);
+  if (portalFocusOutline === "0px") throw new Error("Portal Explore keyboard focus indicator is missing");
+  await page.keyboard.press("Enter");
+  if (!(await page.locator("#viewerHint").innerText()).includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error("Portal Explore did not activate from the keyboard");
   await page.screenshot({ path: "artifacts/portal-mobile.png", fullPage: true });
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
