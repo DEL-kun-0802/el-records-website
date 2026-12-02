@@ -1,7 +1,7 @@
 /**
  * EL Records shared 2D scene lifecycle controller.
- * This module is intentionally framework-agnostic and does not mount into the
- * live portal until a world adapter is explicitly integrated and reviewed.
+ * This framework-agnostic controller is used by the homepage's world adapters.
+ * Feature-branch changes remain gated by pull-request review and deployment approval.
  */
 const noop = () => {};
 
