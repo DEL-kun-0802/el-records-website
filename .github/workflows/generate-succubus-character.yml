@@ -7,6 +7,7 @@ on:
       - .github/workflows/generate-succubus-character.yml
       - character-generation/emerald-throne.params.json
       - scripts/optimize_character_glb.py
+      - tests/test_optimize_character_glb.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -43,6 +44,8 @@ jobs:
         working-directory: .tools/ara3dgen
         run: |
           pnpm run export -- --params ../../character-generation/emerald-throne.params.json --formats glb --detail medium --out ../../out
+      - name: Test GLB optimizer
+        run: python -m unittest tests/test_optimize_character_glb.py
       - name: Optimize character for the website
         run: |
           SOURCE="$(find out -maxdepth 1 -name '*.glb' -print -quit)"
