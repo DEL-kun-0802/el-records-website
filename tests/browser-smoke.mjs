@@ -236,6 +236,24 @@ try {
   if (!(await page.locator("#intoxicationScene .intoxication-stage").evaluate(el => el.classList.contains("is-reduced-motion")))) throw new Error("INTOXICATION adapter did not receive reduced-motion preference");
   console.log("INTOXICATION_STUDY_INTERACTIONS_COMPLETE");
 
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.setViewportSize({ width: 390, height: 844 });
+  const throttledSession = await page.context().newCDPSession(page);
+  await throttledSession.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  for (let i = 0; i < cardCount; i++) {
+    await page.locator("#releaseGrid .release").nth(i).click();
+    await page.locator("#enterWorld").click();
+    await page.locator("#exploreWorld").click();
+    const hint = await page.locator("#viewerHint").innerText();
+    if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) {
+      throw new Error(`World ${i + 1} failed its Enter/Explore interaction under 4x CPU throttling`);
+    }
+  }
+  await throttledSession.detach();
+  console.log("FOUR_X_CPU_THROTTLED_MOBILE_INTERACTIONS_COMPLETE");
+
   if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
 
   console.log(JSON.stringify({
