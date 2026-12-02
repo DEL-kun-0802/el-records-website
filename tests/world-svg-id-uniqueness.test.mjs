@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readdir,readFile} from "node:fs/promises";
-import {join} from "node:path";
 
 test("all inline SVG IDs are unique across every world adapter",async()=>{
  const directory=new URL("../scripts/worlds/",import.meta.url);
