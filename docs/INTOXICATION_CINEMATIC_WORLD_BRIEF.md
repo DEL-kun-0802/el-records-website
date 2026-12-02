@@ -6,7 +6,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 ## Core scene
 - A clearly adult, fictional Asian succubus sits in a dim, eerie green club environment.
 - No horns. Her silhouette, styling and expression should feel confident, mysterious and deliberately composed.
-- Wardrobe is daring, revealing fashion: off-shoulder corset styling, a plunging but fully opaque neckline, exposed shoulders and upper chest, and a high slit revealing the legs. Keep breasts and intimate areas fully covered; no nudity, exposed genitalia or sexual activity.
+- Wardrobe is daring, revealing fashion: off-shoulder corset styling, a plunging but fully opaque neckline, exposed shoulders and upper chest, and a high slit revealing the legs, paired with visible opaque black high-cut briefs as a deliberate lingerie-fashion detail. Keep breasts and intimate areas fully covered; no nudity, exposed genitalia or sexual activity.
 - The club is atmospheric rather than crowded: restrained green practical lights, soft haze, deep shadows, reflective floor accents and distant abstract silhouettes.
 - Keep the character as the focal point; avoid clutter and avoid making the scene resemble a generic nightclub stock image.
 
@@ -37,7 +37,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 
 ## Production acceptance gate
 - [ ] Adult character design approved and clearly distinct from the hooded protagonist.
-- [ ] No horns; wardrobe remains non-explicit in every frame and crop.
+- [ ] No horns; wardrobe and visible briefs remain non-explicit in every frame and crop.
 - [ ] Initial and Explore poses are both reviewed at desktop and mobile sizes.
 - [ ] No unintended cropping, visual clipping or overlap with controls.
 - [ ] Keyboard focus and reduced-motion states work.
@@ -51,6 +51,6 @@ A first isolated vector scene study now exists:
 - `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
 - `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
 
-The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs. The Explore beat changes the seated leg pose and gaze without explicit movement. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers.
+The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes the seated leg pose and gaze without explicit movement. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers.
 
 This is still a concept study, not approved production character artwork. The required front, three-quarter, profile and costume-detail character sheet has not yet been approved. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.

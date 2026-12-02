@@ -29,7 +29,7 @@ const sceneMarkup = `
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs without nudity. Explore shifts her confident seated pose.</desc>
+<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. Explore shifts her confident seated pose.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -109,7 +109,7 @@ const sceneMarkup = `
  <path d="M510 425Q600 455 690 425L675 486H525Z" fill="#070b0c" stroke="#294c40" stroke-width="4"/>
  <path d="M530 443Q600 464 670 443" stroke="#a0b99e" stroke-width="2" opacity=".4" fill="none"/>
 </g>
-<!-- Two seated-pose variants: bare legs visible through the high slit; opaque dark boots preserve the fashion silhouette. -->
+<!-- Two seated-pose variants: bare legs visible through the high slit; opaque dark boots preserve the fashion silhouette. The coordinated briefs remain visible as part of the costume. -->
 <g class="idle-legs">
  <path d="M535 460Q555 450 580 458L610 520Q585 548 552 540L510 510Z" fill="url(#into-stockings)" stroke="#34423e" stroke-width="4"/>
  <path d="M610 460Q645 455 665 475L685 530Q660 554 630 540L590 505Z" fill="url(#into-stockings)" stroke="#34423e" stroke-width="4"/>
@@ -123,6 +123,13 @@ const sceneMarkup = `
  <path d="M520 520Q550 545 590 540L600 565Q570 585 535 570L500 548Z" fill="#030507" stroke="#46514b" stroke-width="4"/>
  <path d="M675 552Q710 550 738 575L728 594Q690 600 660 580L645 565Z" fill="#030507" stroke="#46514b" stroke-width="4"/>
  <path d="M510 550L585 565M675 580L730 580" stroke="#a4b19f" stroke-width="3" opacity=".4"/>
+</g>
+<!-- Visible coordinated high-cut briefs: opaque black satin with emerald piping and a fine gold center detail. -->
+<g class="lingerie-detail" aria-label="Black high-cut briefs with emerald trim">
+ <path d="M548 455Q570 449 590 458L600 472L610 458Q630 449 652 455L640 490Q625 503 600 505Q575 503 560 490Z" fill="#080d0c" stroke="#4ac18a" stroke-width="3"/>
+ <path d="M552 458Q600 472 648 458" fill="none" stroke="#c4a56b" stroke-width="3"/>
+ <path d="M568 468Q600 480 632 468" fill="none" stroke="#1e6549" stroke-width="2"/>
+ <path d="M600 476L605 483L600 490L595 483Z" fill="#c8a86c"/>
 </g>
 <!-- restrained green light ripple, never a strobe -->
 <circle class="light-ripple" cx="600" cy="350" r="210" fill="none" stroke="#66e0a4" stroke-width="3" opacity=".6"/>
