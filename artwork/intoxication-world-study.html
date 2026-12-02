@@ -49,7 +49,7 @@ const controller=createSceneController(container,adapter,{pixelRatioCap:1.5});
 const status=document.querySelector("#status");
 document.querySelector("#explore").addEventListener("click",()=>{
  if(controller.reducedMotion){status.textContent="REDUCED-MOTION MODE · STATIC COMPOSITION";return;}
- if(controller.explore())status.textContent="THE EMERALD ROOM RESPONDS · POSTURE AND GAZE SHIFT";
+ if(controller.explore())status.textContent="THE ROOM BENDS TO HER WILL · EMERALD LIGHTS CONVERGE";
 });
 document.querySelector("#reset").addEventListener("click",()=>{
  controller.reset();
