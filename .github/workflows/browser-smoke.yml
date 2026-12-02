@@ -25,7 +25,6 @@ jobs:
           node-version: 22
       - name: Install Playwright
         run: |
-          npm init -y
           npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Serve the static website

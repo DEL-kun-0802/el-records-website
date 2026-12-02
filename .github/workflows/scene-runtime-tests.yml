@@ -32,9 +32,6 @@ jobs:
           node-version: 22
       - name: Check every world module
         run: |
-          node --check scripts/scene-runtime.mjs
-          for file in scripts/worlds/*.mjs; do
-            node --check "$file"
-          done
+          npm run check
       - name: Run all unit and art-direction tests
-        run: node --test tests/*.test.mjs
+        run: npm test
