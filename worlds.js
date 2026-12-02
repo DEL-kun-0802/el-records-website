@@ -235,7 +235,7 @@ function openWorld(key,card){activeKey=key;activeCard=card;exploreStartedAt=null
  addSceneStory(scene,key,th);
  const env=environmentAssets[key];
  if(env){
-  cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
+  cameraHomeZ=key==="succubus"?15:env.z;cameraHomeY=key==="succubus"?3.4:Math.max(3,env.y+1.4);cameraTargetY=key==="succubus"?2:env.y;
   const fallbackScene=buildGeneric(key==="succubus"?"club":key,th);scene.add(fallbackScene);activeVehicle=fallbackScene.getObjectByName("portal-vehicle")||null;
   if(key!=="succubus")loadSceneAsset(env.url,environment=>{
    if(activeKey!==key)return;
