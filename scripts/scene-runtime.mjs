@@ -67,7 +67,7 @@ export function createSceneController(container, adapter, options = {}) {
     lastTime = time;
     adapter.update?.({ time, delta, width, height, pixelRatio, state });
     adapter.render({ time, delta, width, height, pixelRatio, reducedMotion, state });
-    if (adapter.isActive?.() !== false) frameId = raf(tick);
+    if (adapter.isActive?.() !== false) frameId = raf(tick);\n    else if (state === "exploring") state = "idle";
   }
 
   function schedule() {
