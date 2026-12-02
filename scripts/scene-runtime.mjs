@@ -68,7 +68,6 @@ export function createSceneController(container, adapter, options = {}) {
     adapter.update?.({ time, delta, width, height, pixelRatio, state });
     adapter.render({ time, delta, width, height, pixelRatio, reducedMotion, state });
     if (adapter.isActive?.() !== false) frameId = raf(tick);
-    else if (state === "exploring") state = "idle";
   }
 
   function schedule() {
@@ -92,7 +91,6 @@ export function createSceneController(container, adapter, options = {}) {
   function onMotionChange(event) {
     reducedMotion = Boolean(event.matches);
     if (reducedMotion) {
-      state = "idle";
       stopFrame();
       adapter.pause?.();
       renderStatic();
