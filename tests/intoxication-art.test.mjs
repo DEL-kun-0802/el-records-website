@@ -37,3 +37,14 @@ test("INTOXICATION chamber has layered architecture and animated floor reflectio
   assert.match(source, /class="throne-crown"/);
   assert.match(source, /\.intoxication-stage\.is-exploring \.architecture-glow/);
 });
+
+
+test("INTOXICATION character motion stays subtle and reduced-motion safe", async () => {
+  const source = await readFile(new URL("../scripts/worlds/intoxication.mjs", import.meta.url), "utf8");
+  assert.match(source, /class="hair-strands"/);
+  assert.match(source, /@keyframes into-strands/);
+  assert.match(source, /class="fabric-folds"/);
+  assert.match(source, /@keyframes into-fabric/);
+  assert.match(source, /\.intoxication-stage\.is-exploring \.gaze\{transform:rotate\(2deg\) translateY\(-2px\) scaleY\(\.97\)\}/);
+  assert.match(source, /\.intoxication-stage\.is-reduced-motion \.intoxication-art \*\{[\s\S]*?animation:none!important;transition:none!important/);
+});
