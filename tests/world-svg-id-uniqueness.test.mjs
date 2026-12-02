@@ -9,10 +9,18 @@ test("all inline SVG IDs are unique across every world adapter",async()=>{
  const duplicates=[];
  for(const file of files){
   const source=await readFile(new URL(file,directory),"utf8");
-  const ids=[...source.matchAll(/ id=["']([^"']+)["']/g)].map(match=>match[1]);
-  for(const id of ids){
-   if(seen.has(id))duplicates.push({id,first:seen.get(id),duplicate:file});
-   else seen.set(id,file);
+  let cursor=0;
+  while((cursor=source.indexOf('id="',cursor))!==-1){
+   const previous=source[cursor-1];
+   const isAttributeStart=previous===" "||previous==="\n"||previous==="\t";
+   const valueStart=cursor+4;
+   const valueEnd=source.indexOf('"',valueStart);
+   if(isAttributeStart&&valueEnd!==-1){
+    const id=source.slice(valueStart,valueEnd);
+    if(seen.has(id))duplicates.push({id,first:seen.get(id),duplicate:file});
+    else seen.set(id,file);
+   }
+   cursor=valueStart;
   }
  }
  assert.deepEqual(duplicates,[]);
