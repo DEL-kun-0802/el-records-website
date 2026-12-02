@@ -79,3 +79,13 @@ test("Lost Lovers approaches as a separate non-graphic shadow figure", async () 
   assert.match(source, /protagonist-idle-study\.svg/);
   assert.match(source, /setVisible\(value\)/);
 });
+
+test("Fractured Memory shines its holy cross on Explore", async () => {
+  const source = await readFile(new URL("../scripts/worlds/fractured-memory.mjs", import.meta.url), "utf8");
+  assert.match(source, /class="holy-cross"/);
+  assert.match(source, /class="cross-glow"/);
+  assert.match(source, /is-exploring \.holy-cross/);
+  assert.match(source, /is-exploring \.cross-glow/);
+  assert.match(source, /protagonist-idle-study\.svg/);
+  assert.match(source, /setVisible\(value\)/);
+});
