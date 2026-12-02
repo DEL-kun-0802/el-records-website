@@ -9,13 +9,28 @@
 <footer class="foot"><span>Concept prototype · Procedural eye field · No audio</span><span>Not yet integrated into the live portal</span></footer></main>
 <script>
 const canvas=document.getElementById('abyss'),ctx=canvas.getContext('2d'),scene=document.querySelector('.scene'),status=document.getElementById('status');
-let eyes=[],opened=false,blood=false,raf=0,started=performance.now();
-function seedEyes(){eyes=[];let seed=1708;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<190;i++){eyes.push({x:rand(),y:rand(),s:.25+rand()*.9,phase:rand()*Math.PI*2,delay:rand()*2600,open:0,drop:0})}}
-function resize(){let r=scene.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw(performance.now())}
-function eye(e,t,w,h){let x=e.x*w,y=e.y*h,rx=(8+e.s*15),ry=(4+e.s*8)*e.open;if(ry<.4)return;ctx.save();ctx.translate(x,y);ctx.fillStyle='#050307';ctx.beginPath();ctx.ellipse(0,0,rx+2,ry+2,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b9a7ad';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8d152f';ctx.beginPath();ctx.ellipse(0,0,Math.max(2,ry*.65),Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#09060b';ctx.beginPath();ctx.ellipse(0,0,Math.max(1.5,ry*.3),Math.max(2,ry*.52),0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#2b101a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-rx,0);ctx.quadraticCurveTo(0,-ry*1.7,rx,0);ctx.stroke();if(blood&&e.drop>0){ctx.strokeStyle='#a40b2c';ctx.lineWidth=1.6+e.s;ctx.beginPath();ctx.moveTo(0,ry);ctx.bezierCurveTo(-3,ry+10,3,ry+e.drop*.45,0,ry+e.drop);ctx.stroke();ctx.fillStyle='#a40b2c';ctx.beginPath();ctx.ellipse(0,ry+e.drop,1.8+e.s,3+e.s,0,0,Math.PI*2);ctx.fill()}ctx.restore()}
-function draw(t){let w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);let grad=ctx.createRadialGradient(w*.5,h*.48,5,w*.5,h*.5,w*.7);grad.addColorStop(0,'rgba(85,9,30,.16)');grad.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);for(const e of eyes){let p=Math.max(0,Math.min(1,(t-started-e.delay)/1800));e.open=opened?Math.min(1,p):0;if(opened&&!blood)e.open=Math.max(e.open,.02);if(blood)e.drop=Math.min(52,Math.max(0,(t-started-1500-e.delay)*.055));eye(e,t,w,h)}if(opened&&!blood&&eyes.every(e=>e.open>.98)){status.textContent='MILLIONS OF EYES HAVE OPENED';}if(blood){status.textContent='THE ABYSS BLEEDS';}raf=requestAnimationFrame(draw)}
-function awaken(){opened=true;blood=false;started=performance.now();status.textContent='SOMETHING IS WATCHING';}
-function explore(){if(!opened)awaken();blood=true;started=performance.now();status.textContent='THE ABYSS BLEEDS';}
-function reset(){opened=false;blood=false;started=performance.now();status.textContent='THE EYES ARE STILL CLOSED';eyes.forEach(e=>{e.open=0;e.drop=0})}
-document.getElementById('open').addEventListener('click',awaken);document.getElementById('explore').addEventListener('click',explore);document.getElementById('reset').addEventListener('click',reset);window.addEventListener('resize',resize);seedEyes();resize();raf=requestAnimationFrame(draw);
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let eyes=[],opened=false,blood=false,openStarted=0,bloodStarted=0,raf=0;
+function seedEyes(){eyes=[];let seed=1708;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<190;i++)eyes.push({x:rand(),y:rand(),s:.25+rand()*.9,delay:rand()*2600,open:0,drop:0})}
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);paint(performance.now())}
+function eye(e,w,h){const x=e.x*w,y=e.y*h,rx=8+e.s*15,ry=(4+e.s*8)*e.open;if(ry<.4)return;ctx.save();ctx.translate(x,y);ctx.fillStyle='#050307';ctx.beginPath();ctx.ellipse(0,0,rx+2,ry+2,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b9a7ad';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8d152f';ctx.beginPath();ctx.ellipse(0,0,Math.max(2,ry*.65),Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#09060b';ctx.beginPath();ctx.ellipse(0,0,Math.max(1.5,ry*.3),Math.max(2,ry*.52),0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#2b101a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-rx,0);ctx.quadraticCurveTo(0,-ry*1.7,rx,0);ctx.stroke();if(blood&&e.drop>0){ctx.strokeStyle='#a40b2c';ctx.lineWidth=1.6+e.s;ctx.beginPath();ctx.moveTo(0,ry);ctx.bezierCurveTo(-3,ry+10,3,ry+e.drop*.45,0,ry+e.drop);ctx.stroke();ctx.fillStyle='#a40b2c';ctx.beginPath();ctx.ellipse(0,ry+e.drop,1.8+e.s,3+e.s,0,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function paint(t){const w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);const grad=ctx.createRadialGradient(w*.5,h*.48,5,w*.5,h*.5,w*.7);grad.addColorStop(0,'rgba(85,9,30,.16)');grad.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+let openingDone=true,bloodDone=true;
+for(const e of eyes){const p=opened?(reduceMotion.matches?1:Math.max(0,Math.min(1,(t-openStarted-e.delay)/1800))):0;e.open=p;if(opened&&p<1)openingDone=false;const drop=blood?(reduceMotion.matches?52:Math.max(0,Math.min(52,(t-bloodStarted-e.delay)*.055))):0;e.drop=drop;if(blood&&drop<52)bloodDone=false;eye(e,w,h)}
+if(opened&&openingDone&&!blood)status.textContent='THE EYES HAVE OPENED';
+if(blood)status.textContent='THE ABYSS BLEEDS';
+return !(openingDone&&bloodDone);
+}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+function tick(t){raf=0;const active=paint(t);if(active&&!reduceMotion.matches)raf=requestAnimationFrame(tick)}
+function render(){stop();if(reduceMotion.matches)paint(performance.now());else tick(performance.now())}
+function awaken(){opened=true;blood=false;openStarted=performance.now();bloodStarted=0;status.textContent='SOMETHING IS WATCHING';render()}
+function explore(){if(!opened){opened=true;openStarted=performance.now()}blood=true;bloodStarted=performance.now();status.textContent='THE ABYSS BLEEDS';render()}
+function reset(){opened=false;blood=false;openStarted=0;bloodStarted=0;status.textContent='THE EYES ARE STILL CLOSED';render()}
+document.getElementById('open').addEventListener('click',awaken);
+document.getElementById('explore').addEventListener('click',explore);
+document.getElementById('reset').addEventListener('click',reset);
+window.addEventListener('resize',resize);
+reduceMotion.addEventListener?.('change',render);
+seedEyes();resize();render();
 </script></body></html>
