@@ -37,7 +37,7 @@ try {
   await page.waitForFunction(() => {
     const image = document.querySelector("#viewerFrame .echolumen-figure");
     return image && image.complete && image.naturalWidth > 0;
-  }, { timeout: 10000 });
+  }, null, { timeout: 10000 });
   if (await protagonist.evaluate(el => el.hidden)) throw new Error("ECHOLUMEN protagonist layer should be visible in its own world");
 
   await page.locator("#enterPortal").click();
