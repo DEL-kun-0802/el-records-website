@@ -93,14 +93,19 @@ if(key==="thunder"){for(let i=0;i<4;i++){const bolt=new THREE.Mesh(new THREE.Box
 if(key==="hope"){const beam=new THREE.Mesh(new THREE.CylinderGeometry(.3,4,15,16,1,true),new THREE.MeshBasicMaterial({color:0xffe7b7,transparent:true,opacity:.12,side:THREE.DoubleSide}));beam.position.set(0,7,-8);g.add(beam)}
 return g}
 function init(){renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,150);camera.position.set(0,3.4,15);clock=new THREE.Clock();scene.add(new THREE.HemisphereLight(0xb7c4d8,0x09070a,1.1));}
-function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}});camera.position.x+=(Math.sin(t*.12)*.4+yaw*.035-camera.position.x)*.018;camera.position.y+=(cameraHomeY+pitch*.02-camera.position.y)*.02;camera.position.z+=(cameraHomeZ+zoom-camera.position.z)*.025;camera.lookAt(0,cameraTargetY,-4);renderer.render(scene,camera)}}
+function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}});const orbit=yaw*.004;const radius=cameraHomeZ+zoom;
+camera.position.x+=(Math.sin(orbit)*radius*.12+Math.sin(t*.12)*.22-camera.position.x)*.035;
+camera.position.y+=(cameraHomeY+pitch*.045-camera.position.y)*.025;
+camera.position.z+=(radius-(1-Math.cos(orbit))*radius*.12-camera.position.z)*.035;
+const vehicle=scene.getObjectByName("portal-vehicle");if(vehicle)vehicle.position.z=4-((t*1.25)%28);
+camera.lookAt(0,cameraTargetY,-4);renderer.render(scene,camera)}}
 function openWorld(key,card){activeKey=key;const d=descriptions[key]||["ALT WORLD","Unknown World","A new world is waiting."];document.getElementById("worldEyebrow").textContent=d[0];document.getElementById("worldHeading").textContent=d[1];document.getElementById("worldDescription").textContent=d[2];const spotify=card?.querySelector('.card-links a[href*="open.spotify.com/"]');document.getElementById("worldListen").href=spotify?.href||"https://open.spotify.com/artist/5to7";modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";loaderEl.classList.remove("is-hidden");if(!renderer)init();if(raf)cancelAnimationFrame(raf);scene=new THREE.Scene();const th=themes[key]||themes.succubus;scene.background=new THREE.Color(0x030405);scene.fog=new THREE.FogExp2(th.fog,.026);scene.add(new THREE.HemisphereLight(0xbac6dc,th.ground,1.15));const keyLight=new THREE.DirectionalLight(th.light,3.2);keyLight.position.set(-7,12,6);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(th.light,32,38);glow.position.set(0,6,-9);scene.add(glow);const fill=new THREE.PointLight(th.accent,18,30);fill.position.set(8,3,-4);scene.add(fill);
 const env=environmentAssets[key];
 if(env){
   cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
   loadSceneAsset(env.url,environment=>{
     if(activeKey!==key)return;
-    if(key==="road"||key==="synth"){environment.position.set(0,0,-2);environment.scale.setScalar(1.25);scene.add(environment)}
+    if(key==="road"||key==="synth"){environment.position.set(0,0,4);environment.scale.setScalar(1.25);environment.name="portal-vehicle";scene.add(environment)}
     else{environment.position.set(0,0,-4);scene.add(environment)}
     loaderEl.classList.add("is-hidden");
   },()=>{if(activeKey!==key)return;scene.add(buildGeneric(key,th));loaderEl.classList.add("is-hidden")});
