@@ -103,3 +103,39 @@ These studies demonstrate timing and atmosphere, not a final production rig. The
 4. Add a dedicated Explore transition with controlled timing and blood-flow direction.
 5. Test the final layered art on narrow mobile and desktop viewports, including reduced-motion mode.
 6. Only then integrate the approved assets into the live portal.
+
+
+## Portal-world animation direction matrix
+
+The protagonist's base model stays unchanged. Only pose, lighting, environment and scene effects vary. The portal's 17 worlds retain their existing order and distinct visual identities.
+
+| World | Character / focal action | Animation beat |
+|---|---|---|
+| ECHOLUMEN album | Hooded protagonist in the Abyss | Slow forward walk; many eyes open in depth; Explore causes crimson tears to run into darkness. |
+| INTOXICATION album | Adult Asian succubus; no horns | Seated in eerie green club light; Explore changes to a more confident, provocative but non-explicit seated pose. This is a separate character, not the protagonist. |
+| Licht n SCHATTEN (Alt World) | Hooded protagonist in dark alley | Slow walk while blue flames consume the surrounding alley. |
+| Licht n SCHATTEN Vocals Realms EP | Hooded protagonist | Spiral of red fire curls upward around the figure. |
+| In Darkness EP | Hooded protagonist | Black flames climb around the silhouette; a subtle scene-specific smirk. |
+| Closed Dreams EP | Hooded protagonist / husk | Idle with restrained glitch cuts and short frame displacement. |
+| Lost Lovers EP | Hooded protagonist and female shadow | Shadow approaches from behind; neck-bite horror beat is stylized, non-graphic and brief. |
+| Fractured Memory EP | Holy cross as focal symbol | Cross flickers with a controlled holy glitch, then shines on Explore. |
+| Night Waves EP | Synthwave car | Car advances toward the sun; protagonist not required. |
+| Moth To A Flame cover | Hooded protagonist | Fixed stare; face illumination blooms into flame on Explore. |
+| INTOXICATION single | Red and green kissing skulls | Glitching skull pair; protagonist not required. |
+| Impersonation single | Hooded protagonist and mirror double | Reflection desynchronizes, mirror fractures, hostile double resolves behind the cracks. |
+| Final Message single | Hooded protagonist on a hill | Composed stance; one decisive high-speed Judgement-Cut-inspired slash beat, with no copied character design. |
+| ERA single | Hooded protagonist falling into the Abyss | Slow fall; crucifix catches a narrow silver highlight. |
+| Lost Grave single | Hooded protagonist in graveyard | Measured walk; distant demonic silhouettes withdraw from his path. |
+| Ray Of Hope single | Female figure in holy light | Gentle light expansion; protagonist not required. |
+| Tower Of Power single | Hooded protagonist atop cathedral | Strong still silhouette; giant cross and dark lightning frame the pose. |
+
+### Common motion rules
+
+- Keep the face, complexion, beard line, hood silhouette, coat construction and crucifix consistent in every world where the protagonist appears.
+- Keep motion readable at phone size: one primary action per scene, with secondary particles and lighting kept behind the character.
+- Avoid constant rapid shaking, excessive particle density, strobing, or uncontrolled full-screen flashes.
+- Use slow, deliberate motion for the protagonist; reserve fast cuts for explicitly described supernatural beats.
+- Explore actions should be short, intentional sequences that return to a stable loop or hold state.
+- Keep all essential scene meaning available without motion; respect reduced-motion settings.
+- Never use the protagonist model as a substitute for the separate succubus, female shadow or holy-light figure.
+
