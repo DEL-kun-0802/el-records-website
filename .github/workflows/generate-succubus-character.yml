@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feat/generate-emerald-throne-character
+      - integration/emerald-throne-runtime
     paths:
       - .github/workflows/generate-succubus-character.yml
       - character-generation/emerald-throne.params.json
