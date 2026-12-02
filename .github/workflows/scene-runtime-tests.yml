@@ -1,0 +1,37 @@
+name: Shared 2D scene runtime and world tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/scene-runtime.mjs"
+      - "scripts/worlds/**"
+      - "tests/**"
+      - "index.html"
+      - ".github/workflows/scene-runtime-tests.yml"
+  push:
+    branches:
+      - "feat/alt-world-protagonist-character-bible"
+    paths:
+      - "scripts/scene-runtime.mjs"
+      - "scripts/worlds/**"
+      - "tests/**"
+      - "index.html"
+      - ".github/workflows/scene-runtime-tests.yml"
+
+concurrency:
+  group: scene-runtime-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scene-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every world module
+        run: |
+          npm run check
+      - name: Run all unit and art-direction tests
+        run: npm test

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080609"><title>ECHOLUMEN — Abyss Sequence Study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050407;color:#f6edf1;font:14px/1.55 system-ui,sans-serif}.wrap{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:22px;gap:16px}.head,.foot{width:min(100%,1100px);margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{font-size:10px;letter-spacing:.25em;color:#d47d91;text-transform:uppercase}h1{font:clamp(32px,6vw,64px)/.95 Georgia,serif;letter-spacing:.1em;margin:6px 0}.head p,.foot{color:#a99ba5;font-size:11px}.scene{width:min(100%,1100px);height:min(70svh,720px);min-height:440px;margin:auto;position:relative;overflow:hidden;border:1px solid #672038;background:radial-gradient(ellipse at 50% 55%,#280914,#09060b 68%,#020203)}canvas{position:absolute;inset:0;width:100%;height:100%}.walker{position:absolute;height:88%;width:auto;max-width:65%;left:50%;bottom:-1%;transform:translateX(-50%);mix-blend-mode:screen;opacity:.88;pointer-events:none}.shade{position:absolute;inset:0;background:linear-gradient(0deg,#03020488,transparent 30%,#03020466);pointer-events:none}.controls{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px;z-index:2}.controls button{background:#130910;border:1px solid #a91431;color:#fff;padding:13px 19px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}.controls button:hover{background:#a91431}.controls button:focus-visible{outline:2px solid white;outline-offset:3px}.status{position:absolute;top:18px;left:20px;z-index:2;font-size:9px;letter-spacing:.2em;color:#d7a6b2;text-transform:uppercase}.foot{padding:4px 0}.foot span:last-child{text-align:right}
+@media(max-width:600px){.wrap{padding:14px}.scene{min-height:500px;height:70svh}.walker{height:78%;max-width:88%}.head{align-items:flex-start;flex-direction:column}.controls{bottom:14px}.controls button{padding:12px 13px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><main class="wrap"><header class="head"><div><div class="eyebrow">EL RECORDS · CINEMATIC WORLD STUDY</div><h1>ECHOLUMEN</h1><p>THE ABYSS IS AWAKE. THE FIGURE KEEPS WALKING.</p></div><div class="eyebrow">Sequence 01 · The watching dark</div></header>
+<section class="scene" aria-label="Interactive ECHOLUMEN animation study"><canvas id="abyss" aria-hidden="true"></canvas><img class="walker" src="./protagonist-walk-cycle.svg" alt="Hooded protagonist walking through the Abyss"><div class="shade"></div><div class="status" id="status" aria-live="polite">THE EYES ARE STILL CLOSED</div><div class="controls"><button id="open">Replay awakening</button><button id="explore">Explore · Bleed the Abyss</button><button id="reset">Reset scene</button></div></section>
+<footer class="foot"><span>Concept prototype · Procedural eye field · No audio</span><span>Not yet integrated into the live portal</span></footer></main>
+<script>
+const canvas=document.getElementById('abyss'),ctx=canvas.getContext('2d'),scene=document.querySelector('.scene'),status=document.getElementById('status');
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let eyes=[],opened=false,blood=false,openStarted=0,bloodStarted=0,raf=0;
+function seedEyes(){eyes=[];let seed=1708;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<190;i++)eyes.push({x:rand(),y:rand(),s:.25+rand()*.9,delay:rand()*2600,open:0,drop:0})}
+function resize(){const r=scene.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);paint(performance.now())}
+function eye(e,w,h){const x=e.x*w,y=e.y*h,rx=8+e.s*15,ry=(4+e.s*8)*e.open;if(ry<.4)return;ctx.save();ctx.translate(x,y);ctx.fillStyle='#050307';ctx.beginPath();ctx.ellipse(0,0,rx+2,ry+2,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b9a7ad';ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8d152f';ctx.beginPath();ctx.ellipse(0,0,Math.max(2,ry*.65),Math.max(2,ry*.75),0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#09060b';ctx.beginPath();ctx.ellipse(0,0,Math.max(1.5,ry*.3),Math.max(2,ry*.52),0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#2b101a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-rx,0);ctx.quadraticCurveTo(0,-ry*1.7,rx,0);ctx.stroke();if(blood&&e.drop>0){ctx.strokeStyle='#a40b2c';ctx.lineWidth=1.6+e.s;ctx.beginPath();ctx.moveTo(0,ry);ctx.bezierCurveTo(-3,ry+10,3,ry+e.drop*.45,0,ry+e.drop);ctx.stroke();ctx.fillStyle='#a40b2c';ctx.beginPath();ctx.ellipse(0,ry+e.drop,1.8+e.s,3+e.s,0,0,Math.PI*2);ctx.fill()}ctx.restore()}
+function paint(t){const w=scene.clientWidth,h=scene.clientHeight;ctx.clearRect(0,0,w,h);const grad=ctx.createRadialGradient(w*.5,h*.48,5,w*.5,h*.5,w*.7);grad.addColorStop(0,'rgba(85,9,30,.16)');grad.addColorStop(1,'rgba(0,0,0,.2)');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+let openingDone=true,bloodDone=true;
+for(const e of eyes){const p=opened?(reduceMotion.matches?1:Math.max(0,Math.min(1,(t-openStarted-e.delay)/1800))):0;e.open=p;if(opened&&p<1)openingDone=false;const drop=blood?(reduceMotion.matches?52:Math.max(0,Math.min(52,(t-bloodStarted-e.delay)*.055))):0;e.drop=drop;if(blood&&drop<52)bloodDone=false;eye(e,w,h)}
+if(opened&&openingDone&&!blood)status.textContent='THE EYES HAVE OPENED';
+if(blood)status.textContent='THE ABYSS BLEEDS';
+return !(openingDone&&bloodDone);
+}
+function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+function tick(t){raf=0;if(document.hidden)return;const active=paint(t);if(active&&!reduceMotion.matches)raf=requestAnimationFrame(tick)}
+function render(){stop();if(document.hidden)return;if(reduceMotion.matches)paint(performance.now());else tick(performance.now())}
+function awaken(){opened=true;blood=false;openStarted=performance.now();bloodStarted=0;status.textContent='SOMETHING IS WATCHING';render()}
+function explore(){if(!opened){opened=true;openStarted=performance.now()}blood=true;bloodStarted=performance.now();status.textContent='THE ABYSS BLEEDS';render()}
+function reset(){opened=false;blood=false;openStarted=0;bloodStarted=0;status.textContent='THE EYES ARE STILL CLOSED';render()}
+document.getElementById('open').addEventListener('click',awaken);
+document.getElementById('explore').addEventListener('click',explore);
+document.getElementById('reset').addEventListener('click',reset);
+const resizeObserver=('ResizeObserver' in window)?new ResizeObserver(resize):null;
+if(resizeObserver)resizeObserver.observe(scene);else window.addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else render()});
+reduceMotion.addEventListener?.('change',render);
+seedEyes();resize();awaken();
+</script></body></html>
