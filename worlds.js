@@ -54,7 +54,7 @@ function loadSceneAsset(url,onLoad,onError){
   if(!task){task=new Promise((resolve,reject)=>loader.load(url,gltf=>resolve(gltf),undefined,reject));assetCache.set(url,task)}
   task.then(gltf=>{if(session!==worldSession)return;onLoad(cloneSkeleton(gltf.scene),gltf.animations||[])}).catch(error=>{assetCache.delete(url);if(session===worldSession&&onError)onError(error)});
 }
-function loadRiggedCharacter(url,parent,{position=[0,0,0],scale=1,clips={idle:/^Sit idle$/i,beckon:/^Wave$/i}}={},onReady){
+function loadRiggedCharacter(url,parent,{position=[0,0,0],scale=1,clips={idle:/^Sit idle/i,beckon:/^Wave$/i}}={},onReady){
   loadSceneAsset(url,(model,animations)=>{
     if(activeKey!=="succubus"||!parent||parent!==scene)return;
     model.position.set(...position);model.scale.setScalar(scale);model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true}});parent.add(model);
@@ -267,7 +267,7 @@ function openWorld(key,card){worldSession++;characterMixers.length=0;activeKey=k
    const throne=new THREE.Group(),black=mat(0x101714,.42,.48),jade=mat(0x1e8c5c,.32,.55);
    addBox(throne,0,1.05,-10.55,2.8,.34,2.1,black);addBox(throne,0,2.75,-11.35,2.7,3.6,.42,black);
    for(const x of [-1.18,1.18]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.16,.22,3.9,12),jade);post.position.set(x,2.55,-11.25);throne.add(post);const finial=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),jade);finial.position.set(x,4.55,-11.25);throne.add(finial);addBox(throne,x,.9,-9.65,.34,1.6,.34,black)}
-   const crest=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,10,32),jade);crest.position.set(0,4.25,-11.05);throne.add(crest);scene.add(throne);activeCharacter=buildSuccubus(scene);loadRiggedCharacter(new URL("assets/characters/succubus.glb",document.baseURI).href,scene,{position:[0,0,-10],scale:1,clips:{idle:/^Sit idle$/i,beckon:/^Wave$/i}},(model,animations,actions)=>{if(!actions.idle||!actions.beckon){model.parent?.remove(model);return}if(activeCharacter?.parent)activeCharacter.parent.remove(activeCharacter);activeCharacter=model});
+   const crest=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,10,32),jade);crest.position.set(0,4.25,-11.05);throne.add(crest);scene.add(throne);activeCharacter=buildSuccubus(scene);loadRiggedCharacter(new URL("assets/characters/succubus.glb",document.baseURI).href,scene,{position:[0,0,-10],scale:1,clips:{idle:/^Sit idle/i,beckon:/^Wave$/i}},(model,animations,actions)=>{if(!actions.idle||!actions.beckon){model.parent?.remove(model);return}if(activeCharacter?.parent)activeCharacter.parent.remove(activeCharacter);activeCharacter=model});
    const throneGlow=new THREE.PointLight(th.light,24,12);throneGlow.position.set(0,3.4,-10);scene.add(throneGlow);
    for(let i=0;i<6;i++){const color=i%3===0?0xff285f:(i%2?0x22e69b:0x087a55),head=new THREE.SpotLight(color,i%3===0?95:125,38,Math.PI/8,.7,1.1);head.position.set(i%2?-9:9,7+(i%3),-3-i*1.4);head.target.position.set(0,2.2,-11);head.userData={clubLight:true,baseX:head.position.x,baseZ:head.position.z,clubSpeed:.28+i*.035,clubPhase:i*1.047,clubRange:4.2,clubPower:i%3===0?95:125};scene.add(head,head.target)}
    const floorGlow=new THREE.PointLight(0x14b879,52,24);floorGlow.position.set(0,.5,-7);scene.add(floorGlow);
