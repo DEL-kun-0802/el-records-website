@@ -43,6 +43,33 @@ const themes = {
 };
 const modal=document.getElementById("worldExperience"),canvas=document.getElementById("worldCanvas"),loaderEl=document.getElementById("worldLoader");
 let renderer,scene,camera,clock,raf,activeKey=null,dragging=false,lastX=0,lastY=0,yaw=0,pitch=0,zoom=0,listenUrl="#";
+let cameraHomeZ=15,cameraHomeY=3.4,cameraTargetY=2;
+const assetCache=new Map();
+function loadSceneAsset(url,onLoad,onError){
+  let task=assetCache.get(url);
+  if(!task){task=new Promise((resolve,reject)=>loader.load(url,gltf=>resolve(gltf.scene),undefined,reject));assetCache.set(url,task)}
+  task.then(model=>onLoad(model.clone(true))).catch(error=>{assetCache.delete(url);if(onError)onError(error)});
+}
+const environmentAssets={
+  succubus:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  blueflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  redflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  darkflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  memory:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  abyss:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  skulls:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  mirror:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  eye:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  grave:{url:"https://cdn.3dassets.dev/assets/23059/v1/model.glb",z:25,y:3.3},
+  club:{url:"https://cdn.3dassets.dev/assets/34142/v1/model.glb",z:23,y:2.1},
+  tower:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  thunder:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  hope:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  lover:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  collapse:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  road:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5},
+  synth:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5}
+};
 const loader=new GLTFLoader();
 const mat=(color,roughness=.85,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function addBox(parent,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);parent.add(m);return m}
@@ -66,38 +93,34 @@ if(key==="thunder"){for(let i=0;i<4;i++){const bolt=new THREE.Mesh(new THREE.Box
 if(key==="hope"){const beam=new THREE.Mesh(new THREE.CylinderGeometry(.3,4,15,16,1,true),new THREE.MeshBasicMaterial({color:0xffe7b7,transparent:true,opacity:.12,side:THREE.DoubleSide}));beam.position.set(0,7,-8);g.add(beam)}
 return g}
 function init(){renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,150);camera.position.set(0,3.4,15);clock=new THREE.Clock();scene.add(new THREE.HemisphereLight(0xb7c4d8,0x09070a,1.1));}
-function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}});camera.position.x+=(Math.sin(t*.12)*.4+yaw*.035-camera.position.x)*.018;camera.position.y+=(3.4+pitch*.02-camera.position.y)*.02;camera.position.z+=(15+zoom-camera.position.z)*.025;camera.lookAt(0,activeKey==="grave"?6:8,-4);renderer.render(scene,camera)}}
-function openWorld(key,card){activeKey=key;const d=descriptions[key]||["ALT WORLD","Unknown World","A new world is waiting."];document.getElementById("worldEyebrow").textContent=d[0];document.getElementById("worldHeading").textContent=d[1];document.getElementById("worldDescription").textContent=d[2];const spotify=card?.querySelector('.card-links a[href*="open.spotify.com/"]');document.getElementById("worldListen").href=spotify?.href||"https://open.spotify.com/artist/5to7";modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";loaderEl.classList.remove("is-hidden");if(!renderer)init();if(raf)cancelAnimationFrame(raf);scene=new THREE.Scene();const th=themes[key]||themes.succubus;scene.background=new THREE.Color(0x030405);scene.fog=new THREE.FogExp2(th.fog,.026);scene.add(new THREE.HemisphereLight(0xbac6dc,th.ground,1.15));const keyLight=new THREE.DirectionalLight(th.light,3.2);keyLight.position.set(-7,12,6);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(th.light,32,38);glow.position.set(0,6,-9);scene.add(glow);const fill=new THREE.PointLight(th.accent,18,30);fill.position.set(8,3,-4);scene.add(fill);const assetBacked=["succubus","blueflame","redflame","darkflame","thunder","memory","abyss","tower","mirror","collapse"].includes(key)||key==="grave";
-if(assetBacked){
-  const environmentUrl=key==="grave"?"https://cdn.3dassets.dev/assets/23059/v1/model.glb":"https://cdn.3dassets.dev/assets/23058/v1/model.glb";
-  loader.load(environmentUrl,gltf=>{
-    const environment=gltf.scene;
-    environment.position.set(0,0,-4);
-    scene.add(environment);
-    if(key==="succubus"){
-      loader.load("https://cdn.3dassets.dev/assets/23024/v1/model.glb",chair=>{
-        chair.scene.position.set(0,3.1,-8.5);
-        chair.scene.scale.setScalar(1.35);
-        scene.add(chair.scene);
-        const emerald=new THREE.PointLight(0x26e88a,55,22);emerald.position.set(0,5,-8);scene.add(emerald);
-      });
-    } else if(["blueflame","redflame","darkflame","tower","thunder"].includes(key)){
-      loader.load("https://cdn.3dassets.dev/assets/22970/v1/model.glb",statue=>{
-        statue.scene.position.set(0,0,-8);
-        statue.scene.scale.setScalar(1.15);
-        scene.add(statue.scene);
-      });
-    }
-    if(key==="memory"||key==="abyss")scene.add(buildCross(th));
-    if(key==="tower")scene.add(buildTower(th));
-    if(key==="mirror")scene.add(buildMirror(th));
-    if(key==="collapse")for(let i=0;i<28;i++){const shard=new THREE.Mesh(new THREE.BoxGeometry(.5+Math.random()*1.8,.3+Math.random()*1.4,.3),mat(i%2?0x253653:0x141e30));shard.position.set((Math.random()-.5)*16,Math.random()*7-1,-Math.random()*18);shard.rotation.set(Math.random(),Math.random(),Math.random());scene.add(shard)}
-  },undefined,()=>{scene.add(buildGeneric(key,th))});
-  camera.position.set(0,key==="grave"?10:9,26);
-} else {
-  const world=buildGeneric(key,th);scene.add(world);
+function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float){o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14}});camera.position.x+=(Math.sin(t*.12)*.4+yaw*.035-camera.position.x)*.018;camera.position.y+=(cameraHomeY+pitch*.02-camera.position.y)*.02;camera.position.z+=(cameraHomeZ+zoom-camera.position.z)*.025;camera.lookAt(0,cameraTargetY,-4);renderer.render(scene,camera)}}
+function openWorld(key,card){activeKey=key;const d=descriptions[key]||["ALT WORLD","Unknown World","A new world is waiting."];document.getElementById("worldEyebrow").textContent=d[0];document.getElementById("worldHeading").textContent=d[1];document.getElementById("worldDescription").textContent=d[2];const spotify=card?.querySelector('.card-links a[href*="open.spotify.com/"]');document.getElementById("worldListen").href=spotify?.href||"https://open.spotify.com/artist/5to7";modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";loaderEl.classList.remove("is-hidden");if(!renderer)init();if(raf)cancelAnimationFrame(raf);scene=new THREE.Scene();const th=themes[key]||themes.succubus;scene.background=new THREE.Color(0x030405);scene.fog=new THREE.FogExp2(th.fog,.026);scene.add(new THREE.HemisphereLight(0xbac6dc,th.ground,1.15));const keyLight=new THREE.DirectionalLight(th.light,3.2);keyLight.position.set(-7,12,6);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(th.light,32,38);glow.position.set(0,6,-9);scene.add(glow);const fill=new THREE.PointLight(th.accent,18,30);fill.position.set(8,3,-4);scene.add(fill);
+const env=environmentAssets[key];
+if(env){
+  cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
+  loadSceneAsset(env.url,environment=>{environment.position.set(0,0,-4);scene.add(environment)},()=>{scene.add(buildGeneric(key,th))});
+  if(["blueflame","redflame","darkflame"].includes(key)){
+    loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
+  }
+  if(key==="succubus"){
+    const emerald=new THREE.PointLight(0x26e88a,65,32);emerald.position.set(0,5,-8);scene.add(emerald);
+    const rim=new THREE.PointLight(0x0b6b43,35,24);rim.position.set(7,3,-2);scene.add(rim);
+  }
+  if(key==="tower")scene.add(buildTower(th));
+  if(key==="memory"||key==="abyss")scene.add(buildCross(th));
+  if(key==="mirror")scene.add(buildMirror(th));
+  if(key==="eye")scene.add(buildEye(th));
+  if(key==="road"||key==="synth"){
+    loadSceneAsset(env.url,car=>{car.position.set(0,0,-2);car.scale.setScalar(1.25);scene.add(car)});
+    addBox(scene,0,-.18,-3,13,.3,42,mat(0x15171d,.9,.1));
+    for(let z=-20;z<18;z+=4)addBox(scene,0,.0,z,.12,.04,1.7,mat(key==="synth"?0xffb36d:0xb4b8c4));
+    if(key==="synth"){const sun=new THREE.Mesh(new THREE.SphereGeometry(7,40,24),new THREE.MeshBasicMaterial({color:0xff8a4b}));sun.position.set(0,10,-25);scene.add(sun);scene.fog.color.set(0x271022)}
+  }
+}else{
+  cameraHomeZ=15;cameraHomeY=3.4;cameraTargetY=2;
+  scene.add(buildGeneric(key,th));
 }
-for(let i=0;i<140;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,5,5),new THREE.MeshBasicMaterial({color:th.light,transparent:true,opacity:.55}));p.position.set((Math.random()-.5)*24,Math.random()*9-1,-Math.random()*30);p.userData={float:true,baseY:p.position.y,speed:.3+Math.random(),phase:Math.random()*6};scene.add(p)}camera.position.set(0,key==="grave"?10:9,26);yaw=0;pitch=0;zoom=0;clock.start();animate();setTimeout(()=>loaderEl.classList.add("is-hidden"),650);}
+for(let i=0;i<140;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,5,5),new THREE.MeshBasicMaterial({color:th.light,transparent:true,opacity:.55}));p.position.set((Math.random()-.5)*24,Math.random()*9-1,-Math.random()*30);p.userData={float:true,baseY:p.position.y,speed:.3+Math.random(),phase:Math.random()*6};scene.add(p)}camera.position.set(0,cameraHomeY,cameraHomeZ);yaw=0;pitch=0;zoom=0;clock.start();animate();setTimeout(()=>loaderEl.classList.add("is-hidden"),650);}
 function closeWorld(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(raf)cancelAnimationFrame(raf);activeKey=null}
 document.getElementById("worldClose").addEventListener("click",closeWorld);document.getElementById("worldExplore").addEventListener("click",()=>{zoom=Math.max(-8,zoom-3);});
 canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener("pointermove",e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.18;pitch=Math.max(-20,Math.min(20,pitch+(e.clientY-lastY)*.15));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);canvas.addEventListener("wheel",e=>{zoom=Math.max(-8,Math.min(5,zoom+e.deltaY*.012))},{passive:true});
