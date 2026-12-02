@@ -39,3 +39,12 @@ jobs:
           exit 1
       - name: Test desktop and mobile website
         run: node tests/browser-smoke.mjs
+
+      - name: Upload visual smoke-test previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el-records-browser-previews
+          path: artifacts/*.png
+          if-no-files-found: ignore
+          retention-days: 7
