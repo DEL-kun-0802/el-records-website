@@ -22,6 +22,17 @@ const sceneMarkup = `
 .intoxication-stage.is-exploring .predator-eyes{opacity:1}
 .intoxication-art .predator-smile{opacity:0;transition:opacity .5s ease .35s}
 .intoxication-stage.is-exploring .predator-smile{opacity:1}
+.intoxication-art .room-awakening{opacity:0;transition:opacity 1.1s ease .25s}
+.intoxication-stage.is-exploring .room-awakening{opacity:1}
+.intoxication-art .room-beam{transform-origin:600px 70px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.intoxication-stage.is-exploring .room-beam.left{transform:rotate(13deg) scaleX(1.18)}
+.intoxication-stage.is-exploring .room-beam.right{transform:rotate(-13deg) scaleX(1.18)}
+.intoxication-art .room-floor-ring{transform-origin:600px 555px;opacity:.25;transition:opacity 1s ease,transform 1.4s ease}
+.intoxication-stage.is-exploring .room-floor-ring{opacity:.9;transform:scale(1.08)}
+.intoxication-stage.is-exploring .light-pulse{opacity:.22}
+.intoxication-stage.is-reduced-motion .room-awakening,
+.intoxication-stage.is-reduced-motion .room-beam,
+.intoxication-stage.is-reduced-motion .room-floor-ring{transition:none!important}
 .intoxication-stage.is-reduced-motion .predator-reveal,
 .intoxication-stage.is-reduced-motion .predator-eyes,
 .intoxication-stage.is-reduced-motion .predator-smile{transition:none!important}
@@ -39,7 +50,7 @@ const sceneMarkup = `
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory and shadow tendrils emerge behind her. The reveal is supernatural horror, not sexual activity.</desc>
+<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory, shadow tendrils emerge, converging emerald beams frame the throne and luminous rings awaken beneath it. The room itself appears to answer her. The reveal is supernatural horror, not sexual activity.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -77,6 +88,21 @@ const sceneMarkup = `
 <path d="M0 610Q600 545 1200 610" stroke="#0e573d" stroke-width="2" opacity=".3" fill="none"/>
 <g class="light-pulse" opacity=".3">
  <path d="M600 490L340 675H470L600 490L730 675H860Z" fill="#0c8c5b"/>
+</g>
+<!-- The room answers her reveal: converging emerald beams and a waking floor sigil. -->
+<g class="room-awakening" pointer-events="none">
+ <g fill="#36d995" opacity=".13">
+  <path class="room-beam left" d="M165 0L470 0L625 520L510 520Z"/>
+  <path class="room-beam right" d="M1035 0L730 0L575 520L690 520Z"/>
+ </g>
+ <g class="room-floor-ring" fill="none" stroke="#43e5a0" stroke-width="3">
+  <ellipse cx="600" cy="555" rx="190" ry="35" opacity=".7"/>
+  <ellipse cx="600" cy="555" rx="245" ry="48" stroke-dasharray="8 14" opacity=".55"/>
+  <path d="M600 505L615 535L650 540L625 560L630 590L600 575L570 590L575 560L550 540L585 535Z" opacity=".65"/>
+ </g>
+ <g fill="#9affce" opacity=".75" filter="url(#into-glow)">
+  <circle cx="600" cy="535" r="7"/><circle cx="430" cy="555" r="4"/><circle cx="770" cy="555" r="4"/>
+ </g>
 </g>
 <!-- Throne: a separate silhouette behind the character. -->
 <g>
