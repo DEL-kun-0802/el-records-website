@@ -22,3 +22,10 @@ The current pass uses original procedural 2D canvas illustration and animation: 
 - Check desktop/mobile layout, canvas performance and reduced-motion behavior in real browsers/devices.
 - Connect verified cover art, Spotify URLs, official video URLs and release-day activation settings.
 - Verify the exact final copy and any omitted catalogue items before making this the public root experience.
+
+
+## Existing Download Vault preservation
+
+The cinematic homepage retains the existing promotional MP3 Download Vault. Its email verification flow uses the established Cloudflare Turnstile challenge and Supabase `vault-access` function, with optional marketing consent unchecked by default. Verified download payloads are restricted to the existing Supabase project origin; temporary signed links are not hardcoded into the page.
+
+The browser smoke suite now targets the portal's actual 17-world interaction model and also checks the ECHOLUMEN 30-track list, mobile overflow, reduced-motion preference, and presence of the Vault form and consent controls. The email verification transaction itself requires a real Turnstile token and is not submitted by CI.
