@@ -37,7 +37,7 @@ The other 16 world previews still use the existing renderer dispatch. They will 
 
 ## Verification
 
-Latest verified browser smoke run: [GitHub Actions run](https://github.com/DEL-kun-0802/el-records-website/actions/runs/46880315442)
+Latest verified browser smoke run: [GitHub Actions run](https://github.com/DEL-kun-0802/el-records-website/actions/runs/46882939089)
 
 The run passed:
 - 17 release cards and selection states.
@@ -45,7 +45,9 @@ The run passed:
 - Enter World and Explore interactions.
 - 30-track ECHOLUMEN listing.
 - Download Vault presence and optional marketing consent default.
-- Desktop and 390px mobile layout, including no horizontal overflow.
+- Responsive checks at 320, 360, 390, 768, 1024 and 1440 CSS pixels, including no horizontal overflow and protagonist safe-area containment.
+- Keyboard Enter/Explore controls and visible focus indicators.
+- INTOXICATION isolated study pose reset, six-width overflow and keyboard focus.
 - Reduced-motion mode.
 
 The shared lifecycle unit suite also passed on the same tested revision.
