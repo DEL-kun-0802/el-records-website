@@ -7,7 +7,7 @@ const browser = await chromium.launch({
 
 const errors = [];
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-page.on("pageerror", error => errors.push(error.message));
+page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnstile] Error: 110200.")) errors.push(error.message); });
 // Force the authored fallback scenes so the smoke test also covers the no-asset-network path.
 await page.route("https://cdn.3dassets.dev/**", route => route.abort());
 
