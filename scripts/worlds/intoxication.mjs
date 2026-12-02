@@ -1,6 +1,6 @@
 /**
  * INTOXICATION world adapter — layered 2D concept scene.
- * Kept separate from the live portal until the character sheet is approved.
+ * Integrated as its own album world, separate from the INTOXICATION single. Production character art remains subject to approval.
  */
 const sceneMarkup = `
 <style>
