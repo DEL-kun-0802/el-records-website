@@ -149,3 +149,25 @@ The interactive scene now uses separate eye-opening and blood-trail timelines. A
 ### ECHOLUMEN entry behaviour
 
 On entering the study, the eye field now begins opening automatically around the continuously walking figure. The “Replay awakening” control restarts that reveal; “Explore · Bleed the Abyss” triggers the crimson tear effect without restarting the eye-opening clock. Reduced-motion users receive the completed static reveal immediately.
+
+
+## Four-view proportion study and review gate
+
+A first four-view vector proportion study is now available at `artwork/alt-world-protagonist-four-view.svg`. It lays out front, profile, three-quarter and rear views on a shared visual baseline and repeats the locked identity traits: warm latte-brown complexion, neatly trimmed beard, deep black hood, oxblood coat lining and silver crucifix.
+
+A combined review page is available at `artwork/protagonist-motion-review.html`, pairing the animated walking study with the four-view reference.
+
+These are consistency and proportion guides, not final orthographic drawings. The side and rear views are design interpretations and must be reconciled against the approved front/three-quarter face before a production model is commissioned or rigged.
+
+### Four-view approval checklist
+
+- [ ] Same head scale and hood opening in all views.
+- [ ] Same beard length, cheek line, moustache connection and jaw silhouette.
+- [ ] Same coat length, shoulder width, lapel/hood construction and crimson lining placement.
+- [ ] Crucifix is a physical pendant on a chain, visible in front-facing views and naturally hidden from the rear.
+- [ ] Sleeve, glove, belt and boot details remain consistent.
+- [ ] Profile nose, chin and forehead silhouette match the three-quarter view.
+- [ ] Rear hood and coat seams are structurally plausible.
+- [ ] Final production sheet is clean orthographic artwork with no perspective drift, labels overlapping the character, or decorative lighting obscuring the silhouette.
+
+Do not treat this concept pass as approved model-sheet artwork until the checklist has been reviewed.
