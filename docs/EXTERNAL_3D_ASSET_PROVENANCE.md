@@ -1,28 +1,28 @@
 # External 3D Asset Provenance Register
 
-This register records externally hosted 3D assets currently referenced by the public-branch world implementation. It is intentionally conservative: a working URL is not proof of ownership, redistribution permission, commercial-use permission or attribution compliance.
+This register records externally hosted 3D assets referenced by `worlds.js`. The source pages and licences below were checked on 2 December 2026. The listings identify these assets as CC0 1.0 Universal. This is a licence/source audit; it is not a visual inspection of every model in the running website.
 
 ## Current references found in worlds.js
 
-| Asset URL | Current use | Provenance status | Required action before production |
+| CDN asset | Listed asset / source page | Current use in worlds.js | Licence and technical notes |
 |---|---|---|---|
-| https://cdn.3dassets.dev/assets/23058/v1/model.glb | Emerald/club environment path for the Succubus world (currently bypassed by the authored throne-room scene) | Creator, source page and licence not recorded in repository | Identify original asset page, author, licence and attribution terms; otherwise replace with a documented asset |
-| https://cdn.3dassets.dev/assets/23059/v1/model.glb | Graveyard environment | Creator, source page and licence not recorded in repository | Verify source and commercial/redistribution rights; record attribution or replace |
-| https://cdn.3dassets.dev/assets/34142/v1/model.glb | Soul City environment | Creator, source page and licence not recorded in repository | Verify source and commercial/redistribution rights; record attribution or replace |
-| https://cdn.3dassets.dev/assets/29075/v1/model.glb | Closed Dreams environment | Creator, source page and licence not recorded in repository | Verify source and commercial/redistribution rights; record attribution or replace |
-| https://cdn.3dassets.dev/assets/32487/v1/model.glb | Road and Night Waves environment path | Creator, source page and licence not recorded in repository; same file is referenced by two different concepts | Verify licence and inspect actual contents. Build or source distinct environment assets for the road and synthwave worlds if the same model does not genuinely serve both concepts |
-| https://cdn.3dassets.dev/assets/22970/v1/model.glb | Shared hooded figure in Blue Flame, Red Flame, In Darkness, Moth to a Flame and Tower of Power | Creator, source page and licence not recorded in repository; shared subject may not suit every narrative | Verify licence and inspect the model. Confirm each world needs this same figure; replace with distinct subject/pose/animation where the creative brief requires it |
+| `23058/v1/model.glb` | [Cathedral Nave and Crypt — Vampire Crypt and Gothic Cathedral](https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-cathe-1cf3c5bb-starter-scene) | Configured for the Emerald Throne world, but the current authored throne scene bypasses this external environment load | CC0 1.0 Universal. Static cathedral/crypt starter scene; no animation. |
+| `23059/v1/model.glb` | [West Door Graveyard — Vampire Crypt and Gothic Cathedral](https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-west-door-graveyard-3f6fdbc1) | Graveyard environment | CC0 1.0 Universal. Static graveyard layout; no animation. |
+| `34142/v1/model.glb` | [Nightclub and DJ Booth](https://3dassets.dev/packs/nightclub-and-dj-booth) | Soul City environment | CC0 1.0 Universal. Starter scene from a 56-model nightclub/DJ pack. |
+| `29075/v1/model.glb` | [Pixel Modern City Street](https://3dassets.dev/packs/pixel-modern-city-street) | Closed Dreams environment path | CC0 1.0 Universal. Starter scene from a 91-model pixel-art city-street pack. Confirm visual style is intentional for the Closed Dreams world. |
+| `32487/v1/model.glb` | [City car — Car Park and Road Vehicle Fleet](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-city-car-033e3215) | Vehicle reference used by both The Final Message and Night Waves | CC0 1.0 Universal. This is a city-car model, not a complete road environment. It includes rigid animation clips for doors, bonnet, boot, steering and wheel roll. Reuse of the same vehicle is acceptable only if it suits both worlds; the surrounding authored environments must remain distinct. |
+| `22970/v1/model.glb` | [Niche Statue — Vampire Crypt and Gothic Cathedral](https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-niche-statue-2872cb80) | Shared hooded figure reference in Blue Flame, Red Flame, In Darkness, Moth to a Flame and Tower of Power | CC0 1.0 Universal. Static posed statue; explicitly has no rig or animation. It may serve as a decorative statue, but it is not a substitute for a living/animated character where the world concept calls for one. |
 
-## Release gate
+## Licence and production rules
 
-- Do not treat these assets as cleared for commercial distribution until the source page and licence are verified.
-- Record the asset title, author/creator, original source URL, licence name/version, required attribution, retrieval date and local file path.
-- Confirm that the licence permits the intended commercial use, modification, hosting and redistribution as part of the website.
-- Prefer storing approved assets in the repository or a controlled asset bucket rather than relying on undocumented third-party hotlinks.
-- If the licence cannot be established, replace the asset with an original or clearly licensed alternative.
+- The referenced 3DAssets.dev listings state CC0 1.0 Universal, allowing commercial use, modification and redistribution without required attribution. Keep the source page and licence link recorded here for provenance.
 - A shared asset is acceptable only when it genuinely fits each world. Reuse of code and technical rigs is encouraged; visual sameness between distinct releases is not.
-- The Emerald Throne generated character has its own separate source/parameter/licence documentation in character-generation/README.md and remains a review candidate until the exported file is inspected.
+- Static props and statues must not be described or presented as rigged, animated characters.
+- Prefer storing approved, production-critical assets in the repository or a controlled asset bucket rather than relying entirely on third-party hotlinks. If hotlinks remain, provide a graceful local fallback.
+- The generated Emerald Throne character has separate generator, recipe and licence documentation in `character-generation/README.md`. Its actual rendered appearance and throne alignment still require visual review before production.
 
 ## Audit scope
 
-This is a source-code reference audit, not a claim that the external URLs were downloaded, inspected, or licence-cleared. Re-audit this register whenever worlds.js adds, removes or changes external model references.
+This is a source-code and licence-page audit, not a claim that every external model was downloaded, visually inspected or tested on a physical device. Re-audit this register whenever `worlds.js` adds, removes or changes external model references.
+
+Licence: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
