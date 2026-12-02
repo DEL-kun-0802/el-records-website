@@ -1,0 +1,43 @@
+name: Generate Emerald Throne character
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out EL Records website
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check out pinned Ara 3D Gen source
+        uses: actions/checkout@v4
+        with:
+          repository: olatunde85/3d-gen
+          ref: 7c9659bab056642ccb79c5bdf5be09067ecb4803
+          path: .tools/ara3dgen
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.19.0 --activate
+      - name: Install Ara dependencies
+        working-directory: .tools/ara3dgen
+        run: pnpm install --frozen-lockfile
+      - name: Build CC0 character assets
+        working-directory: .tools/ara3dgen
+        run: pnpm exec tsx scripts/setup-assets.ts
+      - name: Export rigged animated GLB
+        working-directory: .tools/ara3dgen
+        run: |
+          pnpm run export -- --params ../../character-generation/emerald-throne.params.json --formats glb --detail medium --out ../../out
+      - name: Upload generated character
+        uses: actions/upload-artifact@v4
+        with:
+          name: el-records-emerald-throne-character
+          path: out/*.glb
+          if-no-files-found: error
+          retention-days: 14
