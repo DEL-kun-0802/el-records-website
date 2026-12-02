@@ -38,12 +38,14 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
     if (i === 0) {
       await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterAsset === "succubus", null, { timeout: 20000 });
-  const mobileReviewShot = await page.screenshot({ type: "jpeg", quality: 62 });
+  const mobileReviewShot = await page.locator("#worldCanvas").screenshot({ type: "jpeg", quality: 58, timeout: 10000 });
   console.log("SUCCUBUS_MOBILE_REVIEW:" + mobileReviewShot.toString("base64"));
+  console.log("MOBILE_CHARACTER_SCREENSHOT_CAPTURED");
       const clips = await page.locator("#worldCanvas").evaluate(el => ({ idle: el.dataset.characterIdleClip, greeting: el.dataset.characterGreetingClip }));
       if (clips.idle !== "Sit idle (chair)" || clips.greeting !== "Wave") throw new Error(`Unexpected Succubus clips: ${JSON.stringify(clips)}`);
-      const reviewShot = await page.screenshot({ type: "jpeg", quality: 62 });
+      const reviewShot = await page.locator("#worldCanvas").screenshot({ type: "jpeg", quality: 58, timeout: 10000 });
       console.log("SUCCUBUS_DESKTOP_REVIEW:" + reviewShot.toString("base64"));
+      console.log("DESKTOP_CHARACTER_SCREENSHOT_CAPTURED");
     }
     const canvas = await page.locator("#worldCanvas").boundingBox();
     if (!canvas || canvas.width < 100 || canvas.height < 100) throw new Error(`World ${i + 1} did not create a visible 3D canvas`);
@@ -58,6 +60,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
   }
 
+  console.log("DESKTOP_ALL_WORLDS_COMPLETE");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector(".release-card", { timeout: 15000 });
@@ -71,6 +74,7 @@ try {
   await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterActiveClip === "Wave", null, { timeout: 3000 });
   const mobileCanvas = await page.locator("#worldCanvas").boundingBox();
   if (!mobileCanvas || mobileCanvas.width < 300) throw new Error("Succubus world canvas did not fit the mobile viewport");
+  console.log("MOBILE_CHARACTER_GREETING_COMPLETE");
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
 
