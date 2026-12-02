@@ -61,6 +61,10 @@ try {
     const player = await page.locator("#worldMediaPlayer iframe").count();
     if (!trackItems || !player) throw new Error(`World ${i + 1} did not reveal its tracklist and Spotify player`);
     await page.locator("#worldMediaClose").click();
+    if (i === 0) {
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: "artifacts/succubus-desktop-revealed-world.png" });
+    }
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
   }
@@ -98,6 +102,10 @@ try {
     }
     await page.waitForFunction(() => document.querySelector("#worldMediaPanel")?.classList.contains("is-visible"), null, { timeout: 3000 });
     await page.locator("#worldMediaClose").click();
+    if (i === 0) {
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: "artifacts/succubus-desktop-revealed-world.png" });
+    }
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
   }
