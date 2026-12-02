@@ -26,16 +26,18 @@ The following 3DAssets.dev sources were identified as CC0 1.0 Universal on their
 - [City car](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-city-car-033e3215)
 - [Niche Statue](https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-niche-statue-2872cb80)
 
-## INTOXICATION character — approved, integration pending
+## INTOXICATION character — alternative source identified, integration pending
 
-- **Model:** [Alina Ip, realistic Asian woman (Animated)](https://sketchfab.com/3d-models/alina-ip-realistic-asian-woman-animated-600d4d4aa71c4181b2567a3605ce8c57)
-- **Creator:** Jungle Jim
-- **Licence:** Creative Commons Attribution 4.0 (CC BY 4.0), as identified on the model page.
-- **Required credit:** “Alina Ip, realistic Asian woman (Animated)” by Jungle Jim, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Model:** [1930s Shanghai Lady Animated 3D Model](https://aizity.com/assets/free-3d-model-download/1930s-shanghai-lady-animated-3d-model)
+- **Original creator:** aribb (Sketchfab)
+- **Original model:** “Shang Hai Style Lady in glasses”
+- **Licence:** Creative Commons Attribution 4.0 (CC BY 4.0), as shown on the AiZity asset page.
+- **Required credit:** “Shang Hai Style Lady in glasses” by aribb, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Available formats:** GLB, FBX, OBJ, Blender, USDZ. AiZity lists the embedded-texture GLB at about 46 MB.
 
-The user approved this model and its attribution. The throne room is prepared, but the model file has **not** been downloaded or integrated. Do not replace it with a primitive human-shaped placeholder. Once an authorized model archive is obtained, optimize it and place the resulting GLB at `assets/worlds/alina-ip.glb`, then test its scale, rig, animation, materials, and seated pose. Add the creator credit to the live site's credits area only after integration.
+The model is rigged and animated and is described as a seated woman in a thoughtful pose. This is a promising no-cost alternative to the previous Sketchfab candidate, but its current pose and 1930s outfit do not automatically meet the intended seductive, legs-apart throne pose. Do not claim that pose is achieved until the rig is inspected and adjusted appropriately. The authorized download still needs to be obtained, then optimized and tested in the browser. Add the creator credit to the website's credits area only if this model is ultimately used.
 
-Sketchfab's official download process requires an authenticated account and an authorized download. No direct model-file URL has been assumed or fabricated.
+Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/1930s-shanghai-lady-animated-3d-model). AiZity's terms state that the asset remains under the original creator's licence; do not redistribute the raw model as a standalone file.
 
 ## Implementation
 
