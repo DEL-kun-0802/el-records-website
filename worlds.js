@@ -169,7 +169,7 @@ function buildGeneric(key,t){
  if(key==="blueflame"){
   // Frozen alien wilderness: ice spires, glaciers and aurora ribbons.
   for(let i=0;i<15;i++){const x=(i-7)*2,z=-7-(i%4)*5,h=4+Math.random()*5,m=new THREE.Mesh(new THREE.ConeGeometry(.7+Math.random()*.6,h,5),mat(i%2?0x17425b:0x9bcbdc,.22,.5));m.position.set(x,h/2,z);m.rotation.z=(Math.random()-.5)*.2;g.add(m)}
-  for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(7+i*1.2,.04,5,80),new THREE.MeshBasicMaterial({color:0x329fff,transparent:true,opacity:.4}));r.position.set(0,8+i*.4,-18);r.rotation.x=1.05;g.add(r)}
+  for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(7+i*1.2,.04,5,80),new THREE.MeshBasicMaterial({color:0x329fff,transparent:true,opacity:.4}));r.position.set(0,8+i*.4,-18);r.rotation.x=1.05;g.add(r)}for(const x of [-7,7])for(const z of [-5,-12,-19])addFlame(g,x,z,0x319dff,1.35);
  }else if(key==="redflame"){
   // Performance theatre: stage, velvet drapes, lighting truss and theatrical spots.
   const velvet=mat(0x65152c,.95,.02);addBox(g,0,.12,-9,18,.45,9,mat(0x241018,.5,.4));addBox(g,0,7,-14,22,.3,.35,mat(0x35313a));
@@ -192,7 +192,7 @@ function buildGeneric(key,t){
  }else if(key==="thunder"){
   // Exposed mountain ridge under a violent storm; no buildings or arches.
   for(let i=0;i<13;i++){const x=(i-6)*3.6,h=6+Math.random()*10,m=new THREE.Mesh(new THREE.ConeGeometry(2.5,h,5),mat(i%2?0x182033:0x30394c));m.position.set(x,h*.38,-18-Math.random()*10);g.add(m)}
-  const cloud=new THREE.Mesh(new THREE.SphereGeometry(11,24,14),new THREE.MeshBasicMaterial({color:0x111a2d,transparent:true,opacity:.55}));cloud.scale.set(1.8,.35,1);cloud.position.set(0,12,-20);g.add(cloud);
+  const cloud=new THREE.Mesh(new THREE.SphereGeometry(11,24,14),new THREE.MeshBasicMaterial({color:0x111a2d,transparent:true,opacity:.55}));cloud.scale.set(1.8,.35,1);cloud.position.set(0,12,-20);g.add(cloud);for(let i=0;i<6;i++){const bolt=new THREE.Mesh(new THREE.CylinderGeometry(.035,.09,12,5),new THREE.MeshBasicMaterial({color:0xd5e4ff}));bolt.position.set((i-2.5)*5,10,-10-i%3*3);bolt.rotation.z=(Math.random()-.5)*.4;g.add(bolt)}const flash=new THREE.PointLight(0xd7e5ff,65,44);flash.position.set(0,15,-14);flash.userData={lightning:true,baseIntensity:65,phase:Math.random()*6};g.add(flash);
  }else if(key==="abyss"){
   // Vertical void with descending rings and drifting rock shelves.
   for(let i=0;i<20;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(3+i*.48,.035,5,64),new THREE.MeshBasicMaterial({color:i%3?0x625b51:0xf4dfb6,transparent:true,opacity:.38}));ring.position.set(0,7-i*.65,-10-i*.4);ring.rotation.x=Math.PI/2;ring.userData.spin=.012+i*.002;g.add(ring)}
