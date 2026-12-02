@@ -230,7 +230,7 @@ function drawScene(canvas,r,now,full,explore=false){
 const echolumenAdapter=createEcholumenAdapter(hero,{container:frame});
 const sharedHeroAdapter={
  resize(size){if(selected.id==="echolumen")echolumenAdapter.resize(size);},
- render(frameState){if(selected.id==="echolumen")echolumenAdapter.render(frameState);else drawScene(hero,selected,frameState.time||performance.now(),revealed,explored);},
+ render(frameState){echolumenAdapter.setVisible(selected.id==="echolumen");if(selected.id==="echolumen")echolumenAdapter.render(frameState);else drawScene(hero,selected,frameState.time||performance.now(),revealed,explored);},
  play(){if(selected.id==="echolumen"&&revealed)echolumenAdapter.play();},
  pause(){if(selected.id==="echolumen")echolumenAdapter.pause();},
  explore(){if(selected.id==="echolumen")echolumenAdapter.explore();else{explored=true;start=performance.now();}},
