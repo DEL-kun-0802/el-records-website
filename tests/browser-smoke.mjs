@@ -33,6 +33,12 @@ try {
   const frame = page.locator("#viewerFrame");
   if (!(await explore.isDisabled())) throw new Error("Explore must be locked before entering a world");
   if (await frame.evaluate(el => el.classList.contains("revealed"))) throw new Error("Initial preview should remain veiled");
+  const protagonist = page.locator("#viewerFrame .echolumen-figure");
+  await page.waitForFunction(() => {
+    const image = document.querySelector("#viewerFrame .echolumen-figure");
+    return image && image.complete && image.naturalWidth > 0;
+  }, { timeout: 10000 });
+  if (await protagonist.evaluate(el => el.hidden)) throw new Error("ECHOLUMEN protagonist layer should be visible in its own world");
 
   await page.locator("#enterPortal").click();
   await cards.first().click();
@@ -47,6 +53,8 @@ try {
     const title = (await page.locator("#viewerHeading").innerText()).trim();
     if (name !== title) throw new Error(`World selection mismatch at ${i + 1}: ${name} / ${title}`);
     if (!(await explore.isDisabled())) throw new Error(`Explore unlocked too early for world ${i + 1}`);
+    const figureHidden = await protagonist.evaluate(el => el.hidden);
+    if (figureHidden !== (i !== 0)) throw new Error(`Protagonist layer leaked across worlds at world ${i + 1}`);
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
