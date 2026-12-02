@@ -14,8 +14,8 @@ const markup=`
 .final-message-stage.is-reduced-motion.is-exploring .slash-line,.final-message-stage.is-reduced-motion.is-exploring .slash-core{stroke-dasharray:1200 0;opacity:1}
 @keyframes hill-embers{to{transform:translateY(-70px);opacity:0}}
 </style>
-<svg class="final-message-art" viewBox="0 0 1200 675" role="img" aria-labelledby="fm-title fm-desc" preserveAspectRatio="xMidYMid slice">
-<title id="fm-title">Final Message — The Last Cut</title><desc id="fm-desc">The hooded figure stands alone on a dark hill. Explore triggers one decisive, original dimensional slash that splits the distant horizon.</desc>
+<svg class="final-message-art" viewBox="0 0 1200 675" role="img" aria-labelledby="final-message-title final-message-desc" preserveAspectRatio="xMidYMid slice">
+<title id="final-message-title">Final Message — The Last Cut</title><desc id="final-message-desc">The hooded figure stands alone on a dark hill. Explore triggers one decisive, original dimensional slash that splits the distant horizon.</desc>
 <defs><linearGradient id="fm-sky" x2="0" y2="1"><stop stop-color="#090912"/><stop offset=".65" stop-color="#260b19"/><stop offset="1" stop-color="#08060c"/></linearGradient><linearGradient id="fm-blade"><stop stop-color="#f6e8f4" stop-opacity="0"/><stop offset=".48" stop-color="#fff" /><stop offset=".54" stop-color="#ff9db4"/><stop offset="1" stop-color="#e72c50" stop-opacity="0"/></linearGradient><filter id="fm-glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
 <rect width="1200" height="675" fill="url(#fm-sky)"/>
 <circle cx="860" cy="190" r="130" fill="#a20e32" opacity=".13" filter="url(#fm-glow)"/>

@@ -109,6 +109,22 @@ try {
     if (i === 15 && !(await rayOfHopeStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Ray Of Hope light did not radiate on Explore");
     if (i === 16 && !(await towerOfPowerStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Tower Of Power lightning did not awaken on Explore");
     if (i === 1 && !(await intoxicationAlbumStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION album predator reveal did not activate on Explore");
+    const worldId = await card.getAttribute("data-id");
+    const worldPreviewPath = `artifacts/world-${String(i + 1).padStart(2, "0")}-${worldId}.png`;
+    await page.locator("#viewerFrame").screenshot({ path: worldPreviewPath });
+    const imageChecks = await page.evaluate(async () => {
+      const activeImages = [...document.querySelectorAll('#viewerFrame [class$="-stage"]:not([hidden]) svg image[href]')];
+      return Promise.all(activeImages.map(async image => {
+        const href = image.getAttribute("href");
+        const response = await fetch(href, { method: "HEAD" });
+        return { href, ok: response.ok, status: response.status };
+      }));
+    });
+    const failedImages = imageChecks.filter(image => !image.ok);
+    if (failedImages.length) throw new Error(`Missing artwork for ${worldId}: ${JSON.stringify(failedImages)}`);
+    const activeSceneImage = page.locator('#viewerFrame [class$="-stage"]:not([hidden]) svg[role="img"]');
+    if (i !== 0 && await activeSceneImage.count() !== 1) throw new Error(`World ${worldId} is missing its accessible scene image`);
+
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");
