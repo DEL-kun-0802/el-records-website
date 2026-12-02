@@ -26,6 +26,13 @@ The following 3DAssets.dev sources were identified as CC0 1.0 Universal on their
 - [City car](https://3dassets.dev/assets/car-park-and-road-vehicle-fleet-city-car-033e3215)
 - [Niche Statue](https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-niche-statue-2872cb80)
 
+## Original INTOXICATION throne character
+
+- A custom procedural 3D character is now built directly in Three.js; no external character download is required.
+- Design: adult woman with stylized elegant facial proportions, long dark hair, glowing emerald eyes, a black-and-jade gothic outfit, gold accents, and a confident seated pose with legs apart in a non-explicit presentation.
+- Procedural animation: subtle breathing, head movement, hair sway, and periodic eye blinks. The camera frames the throne and makes a slow approach.
+- This is a geometry-built stylized character, not a photorealistic sculpt or motion-capture rig. Browser rendering, proportions, lighting, and mobile performance still require visual QA.
+
 ## INTOXICATION character — alternative source identified, integration pending
 
 - **Model:** [1930s Shanghai Lady Animated 3D Model](https://aizity.com/assets/free-3d-model-download/1930s-shanghai-lady-animated-3d-model)
