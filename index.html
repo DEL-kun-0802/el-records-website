@@ -477,6 +477,33 @@
     @media(prefers-reduced-motion:reduce){.scene-illustration,.scene-art::before,.scene-art::after{animation:none!important}.scene-art{clip-path:none!important;animation:none!important}}
 
 
+  
+/* CINEMATIC 3D WORLD EXPERIENCE */
+.world-open{position:absolute;inset:0;z-index:8;display:grid;place-items:end center;padding:14px;background:linear-gradient(transparent 55%,rgba(0,0,0,.75));opacity:0;transition:opacity .25s}
+.cover-wrap:hover .world-open,.cover-wrap:focus-within .world-open{opacity:1}
+.world-open button{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;background:rgba(7,8,10,.82);color:#fff;font-weight:850;letter-spacing:.1em;font-size:.68rem;cursor:pointer;backdrop-filter:blur(12px)}
+.world-open button:hover{background:#a51f3a;border-color:#ef6682}
+#worldExperience{position:fixed;inset:0;z-index:2000;display:none;background:#030405;color:#fff}
+#worldExperience.is-open{display:block}
+#worldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.world-ui{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vw,48px)}
+.world-top,.world-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.world-brand{font-size:.7rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:#f3e9ec;text-shadow:0 2px 22px #000}
+.world-close{pointer-events:auto;border:1px solid rgba(255,255,255,.35);border-radius:50%;width:46px;height:46px;background:rgba(0,0,0,.42);color:#fff;font-size:1.4rem;cursor:pointer;backdrop-filter:blur(10px)}
+.world-close:hover{background:#a51f3a}
+.world-title{max-width:760px;text-shadow:0 4px 36px #000;pointer-events:none}
+.world-title .eyebrow{color:#e9b0be}
+.world-title h2{font:clamp(2.4rem,7vw,6.4rem)/.92 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.world-title p{max-width:540px;color:#e1d6da;margin:0;font-size:clamp(.9rem,1.5vw,1.05rem)}
+.world-actions{display:flex;gap:10px;pointer-events:auto;flex-wrap:wrap}
+.world-actions a,.world-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.42);background:rgba(0,0,0,.5);color:#fff;text-decoration:none;font-size:.72rem;font-weight:900;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(12px)}
+.world-actions a:first-child{background:#a51f3a;border-color:#d12d4e}
+.world-hint{font-size:.65rem;letter-spacing:.14em;color:rgba(255,255,255,.64);text-transform:uppercase;text-align:right}
+.world-loader{position:absolute;inset:0;display:grid;place-items:center;background:#030405;z-index:5;color:#d7c7ce;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;transition:opacity .6s}
+.world-loader.is-hidden{opacity:0;pointer-events:none}
+@media(max-width:620px){.world-ui{padding:16px}.world-bottom{align-items:flex-end;flex-direction:column}.world-title{align-self:flex-start}.world-hint{display:none}.world-open{opacity:1}.world-open button{font-size:.58rem;padding:8px 11px}}
+@media(prefers-reduced-motion:reduce){.world-open{transition:none}}
+
   </style>
 </head>
 <body>
@@ -1206,5 +1233,19 @@
       });
     })();
   </script>
+
+<div id="worldExperience" aria-hidden="true">
+  <canvas id="worldCanvas"></canvas>
+  <div class="world-loader" id="worldLoader">Opening the world…</div>
+  <div class="world-ui">
+    <div class="world-top"><div class="world-brand">EL RECORDS · THE ABYSS RISES</div><button class="world-close" id="worldClose" aria-label="Close world">×</button></div>
+    <div class="world-bottom">
+      <div class="world-title"><div class="eyebrow" id="worldEyebrow">ENTER THE ALT WORLD</div><h2 id="worldHeading">A WORLD AWAITS</h2><p id="worldDescription">Step beyond the threshold.</p></div>
+      <div><div class="world-actions"><a id="worldListen" href="#" target="_blank" rel="noopener noreferrer">LISTEN TO THE RELEASE ↗</a><button id="worldExplore" type="button">EXPLORE THE WORLD</button></div><div class="world-hint">Drag to look around · Scroll to move closer</div></div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="worlds.js"></script>
 </body>
 </html>
