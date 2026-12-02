@@ -10,6 +10,7 @@ on:
     branches:
       - "fix/world-session-async-loads"
       - "feat/rigged-character-animation-pipeline"
+      - "integration/emerald-throne-runtime"
     paths:
       - "worlds.js"
       - "tests/world-session.test.mjs"
