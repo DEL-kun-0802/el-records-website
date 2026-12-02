@@ -98,9 +98,14 @@ function openWorld(key,card){activeKey=key;const d=descriptions[key]||["ALT WORL
 const env=environmentAssets[key];
 if(env){
   cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
-  loadSceneAsset(env.url,environment=>{if(key==="road"||key==="synth"){environment.position.set(0,0,-2);environment.scale.setScalar(1.25);scene.add(environment)}else{environment.position.set(0,0,-4);scene.add(environment)}},()=>{scene.add(buildGeneric(key,th))});
+  loadSceneAsset(env.url,environment=>{
+    if(activeKey!==key)return;
+    if(key==="road"||key==="synth"){environment.position.set(0,0,-2);environment.scale.setScalar(1.25);scene.add(environment)}
+    else{environment.position.set(0,0,-4);scene.add(environment)}
+    loaderEl.classList.add("is-hidden");
+  },()=>{if(activeKey!==key)return;scene.add(buildGeneric(key,th));loaderEl.classList.add("is-hidden")});
   if(["blueflame","redflame","darkflame","thunder","tower"].includes(key)){
-    loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
+    loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{if(activeKey!==key)return;figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
   }
   if(key==="succubus"){
     const emerald=new THREE.PointLight(0x26e88a,65,32);emerald.position.set(0,5,-8);scene.add(emerald);
@@ -126,9 +131,9 @@ if(env){
   }
 }else{
   cameraHomeZ=15;cameraHomeY=3.4;cameraTargetY=2;
-  scene.add(buildGeneric(key,th));
+  scene.add(buildGeneric(key,th));loaderEl.classList.add("is-hidden");
 }
-for(let i=0;i<140;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,5,5),new THREE.MeshBasicMaterial({color:th.light,transparent:true,opacity:.55}));p.position.set((Math.random()-.5)*24,Math.random()*9-1,-Math.random()*30);p.userData={float:true,baseY:p.position.y,speed:.3+Math.random(),phase:Math.random()*6};scene.add(p)}camera.position.set(0,cameraHomeY,cameraHomeZ);yaw=0;pitch=0;zoom=0;clock.start();animate();setTimeout(()=>loaderEl.classList.add("is-hidden"),650);}
+for(let i=0;i<140;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.025+Math.random()*.035,5,5),new THREE.MeshBasicMaterial({color:th.light,transparent:true,opacity:.55}));p.position.set((Math.random()-.5)*24,Math.random()*9-1,-Math.random()*30);p.userData={float:true,baseY:p.position.y,speed:.3+Math.random(),phase:Math.random()*6};scene.add(p)}camera.position.set(0,cameraHomeY,cameraHomeZ);yaw=0;pitch=0;zoom=0;clock.start();animate();}
 function closeWorld(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(raf)cancelAnimationFrame(raf);activeKey=null}
 document.getElementById("worldClose").addEventListener("click",closeWorld);document.getElementById("worldExplore").addEventListener("click",()=>{zoom=Math.max(-8,zoom-3);});
 canvas.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener("pointermove",e=>{if(!dragging)return;yaw+=(e.clientX-lastX)*.18;pitch=Math.max(-20,Math.min(20,pitch+(e.clientY-lastY)*.15));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener("pointerup",()=>dragging=false);canvas.addEventListener("pointercancel",()=>dragging=false);canvas.addEventListener("wheel",e=>{zoom=Math.max(-8,Math.min(5,zoom+e.deltaY*.012))},{passive:true});
