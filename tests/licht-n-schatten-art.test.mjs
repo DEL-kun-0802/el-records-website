@@ -68,3 +68,14 @@ test("Closed Dreams keeps the protagonist still and intensifies glitch cuts on E
   assert.match(source, /setReducedMotion\(value\)/);
   assert.match(source, /setVisible\(value\)/);
 });
+
+test("Lost Lovers approaches as a separate non-graphic shadow figure", async () => {
+  const source = await readFile(new URL("../scripts/worlds/lost-lovers.mjs", import.meta.url), "utf8");
+  assert.match(source, /class="shadow-figure"/);
+  assert.match(source, /class="tendril"/);
+  assert.match(source, /class="neck-aura"/);
+  assert.match(source, /is-exploring \.shadow-figure/);
+  assert.match(source, /No graphic injury is shown/);
+  assert.match(source, /protagonist-idle-study\.svg/);
+  assert.match(source, /setVisible\(value\)/);
+});
