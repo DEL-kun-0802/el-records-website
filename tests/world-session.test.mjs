@@ -28,7 +28,7 @@ test("Explore switches a loaded character to its beckon animation", () => {
   assert.match(source, /function setCharacterAnimation\(name\)/);
   assert.match(source, /setCharacterAnimation\("beckon"\)/);
   assert.match(source, /idle:\/\^Sit idle\$\/i/);
-  assert.match(source, /beckon:\/beckon\|wave\|gesture\/i/);
+  assert.match(source, /beckon:\/\^Wave\$\/i/);
 });
 
 test("INTOXICATION prefers the seated rigged character and maps its greeting clip", () => {
