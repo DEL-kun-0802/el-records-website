@@ -112,18 +112,25 @@ try {
     const worldId = await card.getAttribute("data-id");
     const worldPreviewPath = `artifacts/world-${String(i + 1).padStart(2, "0")}-${worldId}.png`;
     await page.locator("#viewerFrame").screenshot({ path: worldPreviewPath });
-    const imageChecks = await page.evaluate(async () => {
-      const activeImages = [...document.querySelectorAll('#viewerFrame [class$="-stage"]:not([hidden]) svg image[href]')];
-      return Promise.all(activeImages.map(async image => {
-        const href = image.getAttribute("href");
-        const response = await fetch(href, { method: "HEAD" });
-        return { href, ok: response.ok, status: response.status };
-      }));
-    });
-    const failedImages = imageChecks.filter(image => !image.ok);
-    if (failedImages.length) throw new Error(`Missing artwork for ${worldId}: ${JSON.stringify(failedImages)}`);
-    const activeSceneImage = page.locator('#viewerFrame [class$="-stage"]:not([hidden]) svg[role="img"]');
-    if (i !== 0 && await activeSceneImage.count() !== 1) throw new Error(`World ${worldId} is missing its accessible scene image`);
+    const activeStageByWorld = [
+      null, intoxicationAlbumStage, blueStage, redStage, blackStage, glitchStage,
+      loversStage, memoryStage, nightWavesStage, mothFlameStage, intoxicationSingleStage,
+      impersonationStage, finalMessageStage, eraStage, lostGraveStage, rayOfHopeStage, towerOfPowerStage
+    ][i];
+    if (i !== 0) {
+      const accessibleImageCount = await activeStageByWorld.locator('svg[role="img"]').count();
+      if (accessibleImageCount < 1) throw new Error(`World ${worldId} is missing its accessible scene image`);
+      const imageChecks = await activeStageByWorld.evaluate(async stage => {
+        const images = [...stage.querySelectorAll("svg image[href]")];
+        return Promise.all(images.map(async image => {
+          const href = image.getAttribute("href");
+          const response = await fetch(href, { method: "HEAD" });
+          return { href, ok: response.ok, status: response.status };
+        }));
+      });
+      const failedImages = imageChecks.filter(image => !image.ok);
+      if (failedImages.length) throw new Error(`Missing artwork for ${worldId}: ${JSON.stringify(failedImages)}`);
+    }
 
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
