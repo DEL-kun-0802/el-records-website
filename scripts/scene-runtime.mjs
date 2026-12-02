@@ -91,7 +91,9 @@ export function createSceneController(container, adapter, options = {}) {
 
   function onMotionChange(event) {
     reducedMotion = Boolean(event.matches);
+    adapter.setReducedMotion?.(reducedMotion);
     if (reducedMotion) {
+      state = "idle";
       stopFrame();
       adapter.pause?.();
       renderStatic();
