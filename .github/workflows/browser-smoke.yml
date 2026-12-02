@@ -37,6 +37,8 @@ jobs:
           done
           cat /tmp/el-records-http.log
           exit 1
+      - name: Validate the generated Succubus GLB
+        run: python scripts/verify_succubus_glb.py assets/characters/succubus.glb
       - name: Test desktop and mobile website
         run: node tests/browser-smoke.mjs
 
