@@ -27,7 +27,7 @@ def optimize(source: Path, destination: Path) -> None:
         chunk = raw[offset:offset + length]
         offset += length
         if chunk_type == 0x4E4F534A:
-            document = json.loads(chunk.rstrip(b" \\t\\r\\n\\0"))
+            document = json.loads(chunk.rstrip(b" \t\r\n\0"))
         elif chunk_type == 0x004E4942:
             binary = chunk
     if document is None or binary is None:
@@ -139,7 +139,7 @@ def optimize(source: Path, destination: Path) -> None:
 
     json_chunk = json.dumps(document, separators=(",", ":")).encode("utf-8")
     json_chunk += b" " * ((4 - len(json_chunk) % 4) % 4)
-    packed_binary.extend(b"\\0" * ((4 - len(packed_binary) % 4) % 4))
+    packed_binary.extend(b"\0" * ((4 - len(packed_binary) % 4) % 4))
     total_length = 12 + 8 + len(json_chunk) + 8 + len(packed_binary)
 
     output = bytearray(struct.pack("<4sII", b"glTF", 2, total_length))
