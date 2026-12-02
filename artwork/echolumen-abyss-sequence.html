@@ -22,15 +22,17 @@ if(blood)status.textContent='THE ABYSS BLEEDS';
 return !(openingDone&&bloodDone);
 }
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
-function tick(t){raf=0;const active=paint(t);if(active&&!reduceMotion.matches)raf=requestAnimationFrame(tick)}
-function render(){stop();if(reduceMotion.matches)paint(performance.now());else tick(performance.now())}
+function tick(t){raf=0;if(document.hidden)return;const active=paint(t);if(active&&!reduceMotion.matches)raf=requestAnimationFrame(tick)}
+function render(){stop();if(document.hidden)return;if(reduceMotion.matches)paint(performance.now());else tick(performance.now())}
 function awaken(){opened=true;blood=false;openStarted=performance.now();bloodStarted=0;status.textContent='SOMETHING IS WATCHING';render()}
 function explore(){if(!opened){opened=true;openStarted=performance.now()}blood=true;bloodStarted=performance.now();status.textContent='THE ABYSS BLEEDS';render()}
 function reset(){opened=false;blood=false;openStarted=0;bloodStarted=0;status.textContent='THE EYES ARE STILL CLOSED';render()}
 document.getElementById('open').addEventListener('click',awaken);
 document.getElementById('explore').addEventListener('click',explore);
 document.getElementById('reset').addEventListener('click',reset);
-window.addEventListener('resize',resize);
+const resizeObserver=('ResizeObserver' in window)?new ResizeObserver(resize):null;
+if(resizeObserver)resizeObserver.observe(scene);else window.addEventListener('resize',resize);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else render()});
 reduceMotion.addEventListener?.('change',render);
 seedEyes();resize();awaken();
 </script></body></html>
