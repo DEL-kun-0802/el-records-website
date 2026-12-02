@@ -171,3 +171,8 @@ These are consistency and proportion guides, not final orthographic drawings. Th
 - [ ] Final production sheet is clean orthographic artwork with no perspective drift, labels overlapping the character, or decorative lighting obscuring the silhouette.
 
 Do not treat this concept pass as approved model-sheet artwork until the checklist has been reviewed.
+
+
+## ECHOLUMEN browser lifecycle refinement
+
+The interactive scene now pauses its animation-frame loop when the document becomes hidden and resumes rendering when the user returns. A `ResizeObserver` watches the scene container so layout changes and responsive container resizing redraw the canvas; a window-resize fallback remains for browsers without `ResizeObserver`. The render entry point also refuses to schedule work while the page is hidden. This is a lifecycle/performance refinement, not a claim of completed cross-browser QA.
