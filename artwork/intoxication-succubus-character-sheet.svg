@@ -25,7 +25,8 @@
   <!-- legs -->
   <path d="M112 420L108 565L95 625H128L145 485L160 625H194L175 565L180 420Z" fill="url(#skin)"/>
   <!-- dress body -->
-  <path d="M108 245Q125 260 145 258Q165 260 182 245L202 410Q180 438 145 438Q110 438 88 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>\n  <path d="M96 290Q108 300 116 306L110 390L92 397Z M174 306Q182 300 194 290L198 397L180 390Z" fill="url(#mesh)" opacity=".82" stroke="#6da88b" stroke-opacity=".5" stroke-width="1.5"/>
+  <path d="M108 245Q125 260 145 258Q165 260 182 245L202 410Q180 438 145 438Q110 438 88 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>
+  <path d="M96 290Q108 300 116 306L110 390L92 397Z M174 306Q182 300 194 290L198 397L180 390Z" fill="url(#mesh)" opacity=".82" stroke="#6da88b" stroke-opacity=".5" stroke-width="1.5"/>
   <path d="M108 246Q126 260 145 260Q164 260 182 246L173 286H117Z" fill="#111a17" stroke="#a8c5ae" stroke-width="2"/>
   <path d="M108 246L78 270L91 290L120 275M182 246L212 270L199 290L170 275" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
   <path d="M90 410Q145 435 200 410L190 448H100Z" fill="#050909" stroke="#377653" stroke-width="3"/>
@@ -101,10 +102,10 @@
   <rect x="55" y="505" width="180" height="42" rx="7" fill="#173329" fill-opacity=".42" stroke="#6da88b" stroke-opacity=".7"/>
   <rect x="55" y="505" width="180" height="42" rx="7" fill="url(#mesh)" opacity=".72"/>
   <text x="145" y="565" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="13" letter-spacing="1">SHEER MESH / OUTER PANELS</text>
-  <rect x="55" y="525" width="180" height="48" rx="7" fill="#080d0c" stroke="#43b981" stroke-width="3"/>
-  <path d="M70 535Q145 550 220 535" stroke="url(#gold)" stroke-width="3" fill="none"/>
-  <text x="145" y="610" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">BLACK / EMERALD TRIM</text>
-  <text x="145" y="640" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">GOLD CENTRE DETAIL</text>
+  <rect x="55" y="590" width="180" height="48" rx="7" fill="#080d0c" stroke="#43b981" stroke-width="3"/>
+  <path d="M70 600Q145 615 220 600" stroke="url(#gold)" stroke-width="3" fill="none"/>
+  <text x="145" y="665" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">BLACK / EMERALD TRIM</text>
+  <text x="145" y="695" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">GOLD CENTRE DETAIL</text>
  </g>
  <g font-family="Arial,sans-serif" fill="#8fa69a" font-size="14">
   <text x="70" y="930">DESIGN LANGUAGE: COMPOSED · MATURE · MYSTERIOUS · DANGEROUS</text>
