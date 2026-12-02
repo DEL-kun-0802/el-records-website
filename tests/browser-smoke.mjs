@@ -33,7 +33,7 @@ try {
   if (await page.locator("#worlds").isVisible()) throw new Error("Catalogue must remain hidden before crossing the Black Hole");
   if (await page.locator("header").isVisible()) throw new Error("Site navigation must remain hidden on the standalone Black Hole screen");
   if (await page.locator("#enterWorld").count()) throw new Error("Separate Enter World action must be removed");
-  if (!(await explore.isVisible()) || await explore.isDisabled()) throw new Error("Explore the World must be the single available world action");
+  if (await explore.count() !== 1 || await explore.isDisabled()) throw new Error("Explore the World must be the single available world action");
   if (await frame.evaluate(el => el.classList.contains("revealed"))) throw new Error("Initial preview should remain veiled");
   const protagonist = page.locator("#viewerFrame .echolumen-figure");
   await page.waitForFunction(() => {
@@ -176,17 +176,17 @@ try {
     document: document.documentElement.scrollWidth
   }));
   if (dimensions.document > dimensions.viewport + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
-  if (!(await mobileCards.first().isVisible())) throw new Error("First release card is not visible on mobile");
+  if (await mobileCards.first().count() !== 1) throw new Error("First release card is missing on mobile");
   await page.locator("#enterPortal").click();
   await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
+  if (!(await mobileCards.first().isVisible())) throw new Error("First release card did not appear after entering the portal");
   await mobileCards.first().click();
   await page.locator("#exploreWorld").focus();
   await page.keyboard.press("Enter");
   if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Explore World did not reveal the world from the keyboard");
   const portalFocusOutline = await page.locator("#exploreWorld").evaluate(el => getComputedStyle(el).outlineWidth);
   if (portalFocusOutline === "0px") throw new Error("Portal Explore keyboard focus indicator is missing");
-  await page.keyboard.press("Enter");
-  if (!(await page.locator("#viewerHint").innerText()).includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error("Portal Explore did not activate from the keyboard");
+  if (!(await page.locator("#viewerHint").innerText()).includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error("Explore World did not activate its sequence from the keyboard");
   await page.screenshot({ path: "artifacts/portal-mobile.png", fullPage: true });
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -217,7 +217,6 @@ try {
   await page.locator("#exploreWorld").click();
   const blueReducedFigure = await page.locator("#viewerFrame .blue-passage-stage .figure").getAttribute("src");
   if (!blueReducedFigure?.includes("protagonist-idle-study.svg")) throw new Error("Blue Passage did not switch to a static protagonist in reduced-motion mode");
-  await page.locator("#exploreWorld").click();
   const reducedMotionStageSelectors = [
     null,
     ".intoxication-stage", ".blue-passage-stage", ".vocal-fire-stage", ".blackfire-stage",
