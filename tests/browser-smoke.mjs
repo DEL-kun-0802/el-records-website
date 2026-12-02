@@ -15,6 +15,11 @@ try {
   const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
   await page.waitForSelector(".release-card", { timeout: 15000 });
+  const skipIntro = page.locator("#skipIntro");
+  if (await skipIntro.isVisible()) {
+    await skipIntro.click();
+    await page.waitForFunction(() => !document.querySelector("#portalIntro"), null, { timeout: 5000 });
+  }
 
   const cards = await page.locator(".release-card").count();
   if (cards !== 18) throw new Error(`Expected 18 release cards; found ${cards}`);
