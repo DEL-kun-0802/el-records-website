@@ -30,3 +30,10 @@ test("Explore switches a loaded character to its beckon animation", () => {
   assert.match(source, /idle:\/idle\|stand\/i/);
   assert.match(source, /beckon:\/beckon\|wave\|gesture\/i/);
 });
+
+test("INTOXICATION prefers the seated rigged character and maps its greeting clip", () => {
+  assert.match(source, /assets\/characters\/succubus\.glb/);
+  assert.match(source, /clips:\{idle:\/\^Sit idle\$\/i,beckon:\/\^Wave\$\/i\}/);
+  assert.match(source, /activeCharacter\.parent\.remove\(activeCharacter\)/);
+  assert.match(source, /next\.setLoop\(THREE\.LoopOnce,1\)/);
+});
