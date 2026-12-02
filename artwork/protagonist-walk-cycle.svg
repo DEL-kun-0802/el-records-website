@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="t d">
+<title id="t">ALT WORLD protagonist — walking cycle study</title><desc id="d">A hooded, bearded man with warm latte-brown skin, black coat with crimson lining and silver crucifix walks slowly toward the viewer. Seamless six-second walk cycle.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#171019"/><stop offset="1" stop-color="#060508"/></linearGradient>
+ <radialGradient id="a"><stop stop-color="#82162f" stop-opacity=".4"/><stop offset="1" stop-color="#82162f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#c3936d"/><stop offset="1" stop-color="#80513b"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#302a32"/><stop offset=".55" stop-color="#100e13"/><stop offset="1" stop-color="#050507"/></linearGradient>
+ <linearGradient id="red"><stop stop-color="#3c0717"/><stop offset=".5" stop-color="#a51b3a"/><stop offset="1" stop-color="#400817"/></linearGradient>
+ <linearGradient id="silver"><stop stop-color="#77717b"/><stop offset=".5" stop-color="#f5e9e1"/><stop offset="1" stop-color="#817984"/></linearGradient>
+</defs>
+<style>
+ .body{animation:body 1.5s ease-in-out infinite;transform-origin:360px 500px}
+ .legA{animation:legA 1.5s ease-in-out infinite;transform-origin:322px 580px}
+ .legB{animation:legB 1.5s ease-in-out infinite;transform-origin:397px 580px}
+ .armA{animation:armA 1.5s ease-in-out infinite;transform-origin:264px 335px}
+ .armB{animation:armB 1.5s ease-in-out infinite;transform-origin:456px 335px}
+ .coatA{animation:coatA 3s ease-in-out infinite;transform-origin:300px 300px}
+ .coatB{animation:coatB 3s ease-in-out infinite;transform-origin:420px 300px}
+ .cross{animation:cross 1.5s ease-in-out infinite;transform-origin:360px 360px}
+ @keyframes body{0%,100%{transform:translateY(2px)}50%{transform:translateY(-5px)}}
+ @keyframes legA{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
+ @keyframes legB{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(15deg)}}
+ @keyframes armA{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+ @keyframes armB{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
+ @keyframes coatA{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+ @keyframes coatB{0%,100%{transform:rotate(1deg)}50%{transform:rotate(-2deg)}}
+ @keyframes cross{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+ @media(prefers-reduced-motion:reduce){.body,.legA,.legB,.armA,.armB,.coatA,.coatB,.cross{animation:none}}
+</style>
+<rect width="720" height="900" fill="url(#bg)"/><ellipse cx="360" cy="400" rx="280" ry="370" fill="url(#a)"/><path d="M90 820 Q360 790 630 820" stroke="#4d2734" fill="none" opacity=".6"/><ellipse cx="360" cy="840" rx="160" ry="17" fill="#000" opacity=".75"/>
+<!-- legs move in counterphase -->
+<g class="legA"><path d="M294 570 L348 580 L333 770 L300 825 L257 831 L280 785Z" fill="#111016" stroke="#49404a" stroke-width="5"/><path d="M280 795 L326 803 L313 840 L238 850 Q229 841 246 826Z" fill="#08080c" stroke="#6b5964" stroke-width="4"/></g>
+<g class="legB"><path d="M374 580 L425 570 L443 775 L468 820 L429 843 L392 790Z" fill="#111016" stroke="#49404a" stroke-width="5"/><path d="M430 805 L465 815 L491 847 L414 850 L402 838Z" fill="#08080c" stroke="#6b5964" stroke-width="4"/></g>
+<g class="body">
+ <path d="M280 275 Q360 245 440 275 L470 585 Q360 630 250 585Z" fill="#0c0b10" stroke="#4c414b" stroke-width="4"/>
+ <g class="coatA"><path d="M280 278 Q230 290 207 356 L165 705 Q214 744 290 748 L331 410Z" fill="url(#coat)" stroke="#554650" stroke-width="5"/><path d="M275 300 L316 325 L291 710 L239 712 L263 425Z" fill="url(#red)"/></g>
+ <g class="coatB"><path d="M440 278 Q490 290 513 356 L555 705 Q506 744 430 748 L389 410Z" fill="url(#coat)" stroke="#554650" stroke-width="5"/><path d="M445 300 L404 325 L429 710 L481 712 L457 425Z" fill="url(#red)"/></g>
+ <path d="M315 272 L405 272 L425 590 L360 630 L295 590Z" fill="#09090d" stroke="#51464f" stroke-width="3"/>
+ <g class="armA"><path d="M229 330 Q190 367 187 440 L166 592 Q176 620 201 610 L250 445 L280 358Z" fill="url(#coat)" stroke="#51404b" stroke-width="5"/><path d="M166 580 Q150 606 163 645 L188 660 Q212 648 207 614 L199 592Z" fill="#09090c" stroke="#62535c" stroke-width="4"/></g>
+ <g class="armB"><path d="M491 330 Q530 367 533 440 L554 592 Q544 620 519 610 L470 445 L440 358Z" fill="url(#coat)" stroke="#51404b" stroke-width="5"/><path d="M554 580 Q570 606 557 645 L532 660 Q508 648 513 614 L521 592Z" fill="#09090c" stroke="#62535c" stroke-width="4"/></g>
+ <path d="M248 550 Q360 568 472 550 L478 582 Q360 603 242 582Z" fill="#17151b" stroke="#64515c" stroke-width="4"/><rect x="344" y="557" width="32" height="31" rx="3" fill="#0a090d" stroke="url(#silver)" stroke-width="4"/>
+ <path d="M266 270 Q255 104 360 72 Q465 104 454 270 L423 331 L297 331Z" fill="#08080c" stroke="#51434d" stroke-width="6"/>
+ <path d="M286 219 Q291 143 360 129 Q429 143 434 219 L417 285 Q360 326 303 285Z" fill="url(#skin)"/>
+ <path d="M297 233 Q314 260 360 262 Q406 260 423 233 L414 286 Q390 321 360 324 Q330 321 306 286Z" fill="#21171a"/>
+ <path d="M315 204 Q335 195 350 204 M370 204 Q389 195 405 204" fill="none" stroke="#211719" stroke-width="6" stroke-linecap="round"/>
+ <path d="M360 208 L350 238 L365 242" fill="none" stroke="#704632" stroke-width="4" stroke-linecap="round"/>
+ <path d="M268 225 Q271 109 360 77 Q449 109 452 225 Q408 183 360 181 Q312 183 268 225Z" fill="#050509" opacity=".88"/>
+ <path d="M280 273 L323 293 L360 344 L397 293 L440 273 L419 337 L360 369 L301 337Z" fill="#151219" stroke="#6b1a30" stroke-width="5"/>
+ <path d="M330 324 Q360 366 390 324" fill="none" stroke="url(#silver)" stroke-width="3"/>
+ <g class="cross"><path d="M360 354 L360 415 M344 374 L376 374" stroke="url(#silver)" stroke-width="7" stroke-linecap="round"/></g>
+ <path d="M289 435 L307 449 L296 475 M431 435 L413 449 L424 475" fill="none" stroke="#8b1b35" stroke-width="4"/>
+ <path d="M241 352 L270 363 L250 512 M479 352 L450 363 L470 512" fill="none" stroke="#62515c" stroke-width="5"/>
+</g>
+<text x="360" y="886" fill="#bba9b2" font-family="Georgia,serif" font-size="12" letter-spacing="4" text-anchor="middle">EL RECORDS · ALT WORLD · WALK CYCLE STUDY</text>
+</svg>
