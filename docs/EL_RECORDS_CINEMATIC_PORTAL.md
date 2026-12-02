@@ -1,6 +1,6 @@
 # EL Records Cinematic Portal — implementation notes
 
-This is a protected first implementation on `feat/el-records-cinematic-portal`. The existing `index.html`, `worlds.js`, release catalogue, vault, existing assets and production documentation remain untouched.
+This is a protected implementation on `feat/el-records-cinematic-portal`. The feature-branch `index.html` is now the new portal homepage. The former homepage is preserved verbatim as `legacy-homepage.html`; `worlds.js`, release catalogue, vault and existing assets remain untouched.
 
 ## Experience
 - Three-second dark-red/black portal entrance.
@@ -14,9 +14,9 @@ This is a protected first implementation on `feat/el-records-cinematic-portal`. 
 ECHOLUMEN, INTOXICATION album, Licht n SCHATTEN Alt World, Vocals Realms EP, In Darkness EP, Closed Dreams EP, Lost Lovers EP, Fractured Memory EP, Night Waves EP, Moth To A Flame cover, INTOXICATION single, Impersonation, Final Message, ERA, Lost Grave, Ray Of Hope, Tower Of Power.
 
 ## Important production boundary
-The first pass uses original procedural 2D canvas animation to make the interaction and scene identities functional without downloading or reusing unlicensed artwork. It is a visual prototype, not final hand-drawn animation or finished character art. Replace/augment each procedural scene with commissioned or user-supplied 2D animation assets as those become available. The adult succubus is depicted non-explicitly; no horns.
+The current pass uses original procedural 2D canvas illustration and animation: layered environments, silhouettes, atmospheric lighting, particles, scene-specific motion and signature Explore effects. Only the active hero canvas animates continuously; catalogue previews are rendered once to reduce mobile workload. This is a substantial responsive visual prototype, not final hand-drawn character animation or finished film artwork. Replace/augment individual scenes with commissioned or user-supplied 2D animation assets as they become available. The adult succubus is depicted non-explicitly; no horns.
 
 ## Next QA
-- Check desktop/mobile layout, canvas performance and reduced-motion behavior.
+- Static JavaScript parse check passes. Check desktop/mobile layout, canvas performance and reduced-motion behavior in real browsers/devices.
 - Connect verified cover art, Spotify URLs, official video URLs and release-day activation settings.
 - Verify the exact final copy and any omitted catalogue items before making this the public root experience.
