@@ -98,7 +98,7 @@ function openWorld(key,card){activeKey=key;const d=descriptions[key]||["ALT WORL
 const env=environmentAssets[key];
 if(env){
   cameraHomeZ=env.z;cameraHomeY=Math.max(3,env.y+1.4);cameraTargetY=env.y;
-  loadSceneAsset(env.url,environment=>{environment.position.set(0,0,-4);scene.add(environment)},()=>{scene.add(buildGeneric(key,th))});
+  loadSceneAsset(env.url,environment=>{if(key==="road"||key==="synth"){environment.position.set(0,0,-2);environment.scale.setScalar(1.25);scene.add(environment)}else{environment.position.set(0,0,-4);scene.add(environment)}},()=>{scene.add(buildGeneric(key,th))});
   if(["blueflame","redflame","darkflame"].includes(key)){
     loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
   }
@@ -111,7 +111,6 @@ if(env){
   if(key==="mirror")scene.add(buildMirror(th));
   if(key==="eye")scene.add(buildEye(th));
   if(key==="road"||key==="synth"){
-    loadSceneAsset(env.url,car=>{car.position.set(0,0,-2);car.scale.setScalar(1.25);scene.add(car)});
     addBox(scene,0,-.18,-3,13,.3,42,mat(0x15171d,.9,.1));
     for(let z=-20;z<18;z+=4)addBox(scene,0,.0,z,.12,.04,1.7,mat(key==="synth"?0xffb36d:0xb4b8c4));
     if(key==="synth"){const sun=new THREE.Mesh(new THREE.SphereGeometry(7,40,24),new THREE.MeshBasicMaterial({color:0xff8a4b}));sun.position.set(0,10,-25);scene.add(sun);scene.fog.color.set(0x271022)}
