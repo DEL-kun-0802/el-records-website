@@ -130,3 +130,37 @@ test("window resize fallback is registered without ResizeObserver", () => {
   h.listeners.get("resize")();
   assert.equal(measured, 2);
 });
+
+test("completed Explore transition settles and can be replayed", () => {
+  const h = harness();
+  let active = true;
+  const c = h.controller({
+    render() {},
+    update() { active = false; },
+    explore() { active = true; },
+    isActive() { return active; }
+  });
+  assert.equal(c.explore(), true);
+  h.flush(32);
+  assert.equal(c.state, "idle");
+  assert.equal(c.explore(), true);
+});
+
+test("runtime forwards live reduced-motion preference changes", () => {
+  const h = harness();
+  const changes = [];
+  const c = h.controller({
+    render() {},
+    setReducedMotion(value) { changes.push(value); },
+    isActive: () => true
+  });
+  h.mediaListeners.get("change")({ matches: true });
+  assert.deepEqual(changes, [true]);
+  assert.equal(c.reducedMotion, true);
+  assert.equal(c.state, "idle");
+  assert.equal(h.frames.size, 0);
+  h.mediaListeners.get("change")({ matches: false });
+  assert.deepEqual(changes, [true, false]);
+  assert.equal(c.state, "playing");
+  assert.equal(h.frames.size, 1);
+});
