@@ -483,6 +483,17 @@
 .world-hint{font-size:.65rem;letter-spacing:.14em;color:rgba(255,255,255,.64);text-transform:uppercase;text-align:right}
 .world-loader{position:absolute;inset:0;display:grid;place-items:center;background:#030405;z-index:5;color:#d7c7ce;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;transition:opacity .6s}
 .world-loader.is-hidden{opacity:0;pointer-events:none}
+#worldMediaPanel{position:absolute;z-index:7;top:82px;right:clamp(14px,3vw,42px);bottom:24px;width:min(390px,calc(100vw - 28px));padding:22px;overflow:auto;border:1px solid rgba(80,220,157,.28);border-radius:18px;background:rgba(4,13,10,.92);backdrop-filter:blur(18px);color:#f4f5f3;box-shadow:0 20px 70px rgba(0,0,0,.5);opacity:0;transform:translate3d(24px,0,0);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility .22s}
+#worldMediaPanel.is-visible{opacity:1;transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
+#worldMediaPanel h3{font:500 1.6rem/1.1 Georgia,serif;margin:8px 0 18px}
+#worldMediaPanel .world-media-kicker{font-size:.64rem;letter-spacing:.18em;color:#72dba7;text-transform:uppercase}
+#worldMediaPanel ol{padding-left:22px;margin:0 0 22px;display:grid;gap:8px;color:#e2e9e5;font-size:.9rem}
+#worldMediaPanel li::marker{color:#58c88f}
+#worldMediaPlayer iframe{display:block;max-width:100%}
+#worldMediaClose{float:right;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}
+#worldMediaClose:hover{background:#155d40}
+@media(max-width:620px){#worldMediaPanel{top:auto;left:12px;right:12px;bottom:12px;width:auto;max-height:62svh;padding:16px;border-radius:14px}#worldMediaPanel h3{font-size:1.35rem}#worldMediaPanel ol{grid-template-columns:1fr 1fr;gap:6px 18px;font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){#worldMediaPanel{transition:none}}
 @media(max-width:620px){.world-ui{padding:16px}.world-bottom{align-items:flex-end;flex-direction:column}.world-title{align-self:flex-start}.world-hint{display:none}.world-open{opacity:1}.world-open button{font-size:.58rem;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.world-open{transition:none}}
 
@@ -1387,6 +1398,13 @@
       <div><div class="world-actions"><a id="worldListen" href="#" target="_blank" rel="noopener noreferrer">LISTEN TO THE RELEASE ↗</a><button id="worldExplore" type="button">EXPLORE THE WORLD</button></div><div class="world-hint">Drag to look around · Scroll to move closer</div></div>
     </div>
   </div>
+  <aside id="worldMediaPanel" aria-label="Release tracklist and music preview">
+    <button id="worldMediaClose" type="button">BACK TO WORLD</button>
+    <div class="world-media-kicker">THE RELEASE ARCHIVE</div>
+    <h3>Tracklist &amp; listening</h3>
+    <ol id="worldMediaTracklist"></ol>
+    <div id="worldMediaPlayer"></div>
+  </aside>
 </div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
