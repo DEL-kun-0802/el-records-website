@@ -362,6 +362,87 @@
     .scene-abyss{--scene:#c9a64d;--scene2:#fff0b4;background:radial-gradient(ellipse at 50% 82%,#6b4b16,#050508 62%)}
     .scene-hope{--scene:#d8b969;--scene2:#fff4c5;background:radial-gradient(ellipse at 55% 5%,#fff4c7,#9b7d44 18%,#17131a 62%)}
     .scene-tower{--scene:#777080;--scene2:#d9d2e5;background:linear-gradient(180deg,#080912,#252333 58%,#050509)}
+    /* Release-specific cinematic depth layers: all CSS-native and mobile-lightweight */
+    .scene-art{isolation:isolate;perspective:900px;transform-style:preserve-3d}
+    .scene-art:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 85%,var(--scene),transparent 54%);opacity:.22;mix-blend-mode:screen;animation:scene-breathe 7s ease-in-out infinite alternate}
+    .depth-figure{position:absolute;z-index:5;left:42%;bottom:9%;width:17%;height:64%;filter:drop-shadow(0 0 15px var(--scene));animation:depth-walk 6s ease-in-out infinite}
+    .depth-hood{position:absolute;left:21%;top:0;width:58%;height:24%;border-radius:48% 48% 35% 35%;background:radial-gradient(ellipse at 35% 28%,#697b9a,#101827 58%,#02040a 80%);clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%)}
+    .depth-hood:after{content:"";position:absolute;left:25%;top:45%;width:50%;height:20%;background:#02050b;box-shadow:0 0 10px var(--scene)}
+    .depth-coat{position:absolute;top:21%;left:8%;width:84%;height:60%;background:linear-gradient(90deg,#020611,#17233a 35%,#080d18 65%,#02040a);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-top:1px solid rgba(190,220,255,.3)}
+    .depth-coat:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(125,185,255,.2),transparent 58%)}
+    .depth-arm{position:absolute;top:31%;left:0;width:22%;height:35%;border-radius:20px;background:linear-gradient(90deg,#080d17,#46516b,#080d17);transform:rotate(18deg)}
+    .depth-flame-bank{position:absolute;z-index:3;inset:37% 4% 5%;background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 10px,rgba(52,126,255,.2) 12px 15px,transparent 20px 29px);filter:blur(3px);animation:flame-rise 2.6s ease-in-out infinite alternate}
+    .red-bank{filter:hue-rotate(115deg) saturate(1.5)}.violet-bank{filter:hue-rotate(45deg) saturate(.7)}
+    .depth-rune{position:absolute;z-index:2;left:15%;top:18%;width:70%;height:55%;border:1px solid rgba(119,185,255,.18);border-radius:50%;transform:rotateX(66deg);box-shadow:0 0 30px var(--scene),inset 0 0 24px var(--scene);animation:scene-breathe 8s ease-in-out infinite alternate}
+    .depth-embers{position:absolute;inset:25% 0 0;z-index:6;background:radial-gradient(circle at 20% 60%,#ffb56c 0 1px,transparent 3px),radial-gradient(circle at 75% 70%,#ff6a48 0 2px,transparent 4px),radial-gradient(circle at 60% 35%,#ffd29b 0 1px,transparent 3px);background-size:83px 91px;animation:scene-drift 5s linear infinite}
+    .fracture-plane{position:absolute;z-index:3;left:-15%;top:22%;width:130%;height:38%;border:2px solid rgba(179,124,255,.65);background:linear-gradient(100deg,transparent,rgba(116,65,190,.17),transparent);transform:rotate(-17deg) skewX(-25deg);box-shadow:0 0 22px #9b61ff;animation:fracture-shift 5s ease-in-out infinite alternate}
+    .fracture-plane.second{top:52%;transform:rotate(14deg) skewX(20deg);animation-delay:-2s}
+    .fracture-shards{position:absolute;inset:0;z-index:5;background:linear-gradient(130deg,transparent 45%,rgba(173,222,255,.8) 45.2%,transparent 45.8%),linear-gradient(35deg,transparent 58%,rgba(188,124,255,.8) 58.2%,transparent 58.8%);clip-path:polygon(0 0,100% 10%,86% 100%,12% 88%)}
+    .fracture-core{position:absolute;z-index:2;left:37%;top:29%;width:26%;height:34%;background:radial-gradient(ellipse,#d8b6ff,rgba(130,60,220,.25) 35%,transparent 70%);filter:blur(8px);animation:scene-breathe 3s ease-in-out infinite alternate}
+    .lover-woman{position:absolute;z-index:5;right:12%;bottom:13%;width:32%;height:68%;filter:drop-shadow(0 0 16px #ffe4f3)}
+    .lover-face{position:absolute;top:5%;left:32%;width:38%;height:22%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe7df,#a96b75 70%,#24151e)}
+    .lover-hair{position:absolute;top:0;left:20%;width:60%;height:48%;background:linear-gradient(90deg,#100912,#54243e,#09060b);clip-path:polygon(10% 0,90% 0,100% 100%,70% 65%,50% 100%,20% 68%,0 100%)}
+    .lover-light{position:absolute;top:12%;left:-70%;width:150%;height:8%;background:#fff;box-shadow:0 0 22px 12px #fff,0 0 65px 28px #ffc9ec;transform:rotate(-13deg);animation:light-pulse 2.8s ease-in-out infinite alternate}
+    .lover-man{position:absolute;z-index:4;left:16%;bottom:11%;width:23%;height:62%;filter:drop-shadow(0 0 12px #d6d9ff)}
+    .lover-man:before{content:"";position:absolute;left:30%;top:0;width:40%;height:22%;border-radius:50%;background:linear-gradient(120deg,#d1b0a2,#17121a 70%)}
+    .lover-man:after{content:"";position:absolute;left:15%;top:20%;width:70%;height:76%;background:linear-gradient(90deg,#070811,#303149,#080811);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+    .lover-beam{position:absolute;z-index:3;inset:10% 0 15%;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.55) 49%,transparent 60%);filter:blur(8px)}
+    .memory-cross{position:absolute;z-index:7;left:44%;top:20%;font-size:clamp(72px,15vw,150px);font-family:serif;color:#f0e8d0;text-shadow:0 0 14px #9deaff,0 0 42px #65c9ff;animation:cross-pulse 4s ease-in-out infinite}
+    .memory-fragments{position:absolute;inset:0;z-index:5;background:linear-gradient(110deg,transparent 25%,rgba(130,210,255,.6) 25.2%,transparent 26%),linear-gradient(25deg,transparent 60%,rgba(190,120,255,.6) 60.2%,transparent 61%);clip-path:polygon(0 0,100% 0,86% 100%,8% 90%)}
+    .memory-scanlines{position:absolute;inset:0;z-index:6;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(115,205,255,.12) 6px 7px);animation:glitch-shift 6s steps(1) infinite}
+    .thunder-crown{position:absolute;z-index:7;left:37%;top:27%;width:26%;height:18%;border-radius:50%;background:radial-gradient(circle,#fff2b6,#ff6b22 30%,transparent 70%);filter:blur(7px);animation:light-pulse 1.9s ease-in-out infinite alternate}
+    .thunder-bolts{position:absolute;z-index:8;inset:0;background:linear-gradient(115deg,transparent 47%,#fff0b3 47.3%,transparent 48%),linear-gradient(72deg,transparent 66%,#ff9a4a 66.2%,transparent 67%);filter:drop-shadow(0 0 8px #ff6a22);animation:lightning-flash 5s infinite}
+    .thunder-ground{position:absolute;z-index:2;left:0;right:0;bottom:0;height:25%;background:linear-gradient(0deg,#070607,transparent)}
+    .club-dancer{position:absolute;z-index:5;left:38%;bottom:11%;width:25%;height:62%;filter:drop-shadow(0 0 17px #27eaa1);animation:depth-walk 4s ease-in-out infinite}
+    .club-head{position:absolute;top:0;left:35%;width:30%;height:18%;border-radius:50%;background:linear-gradient(120deg,#d7a58d,#38211f)}
+    .club-torso{position:absolute;top:17%;left:18%;width:64%;height:40%;background:linear-gradient(90deg,#061a12,#347c56,#06120c);clip-path:polygon(24% 0,76% 0,100% 100%,0 100%)}
+    .club-leg{position:absolute;top:53%;left:27%;width:45%;height:45%;border-radius:40%;background:linear-gradient(90deg,#090f0c,#ba8976,#111a14);transform:rotate(13deg)}
+    .club-lasers{position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,transparent 28%,rgba(80,255,194,.65) 29%,transparent 30%),linear-gradient(75deg,transparent 70%,rgba(80,255,194,.5) 71%,transparent 72%);animation:light-pulse 3s infinite alternate}
+    .club-floor{position:absolute;z-index:2;left:-10%;right:-10%;bottom:-8%;height:35%;background:repeating-linear-gradient(90deg,rgba(49,255,178,.24) 0 1px,transparent 1px 30px),repeating-linear-gradient(0deg,rgba(49,255,178,.2) 0 1px,transparent 1px 28px);transform:perspective(180px) rotateX(58deg);transform-origin:bottom}
+    .sun-disc{position:absolute;z-index:2;left:29%;top:12%;width:42%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#ffe6b2,#ff8aab 60%,#ef4a9b);box-shadow:0 0 45px #ff9a9c}
+    .sun-grid{position:absolute;z-index:3;left:28%;top:28%;width:44%;height:27%;background:repeating-linear-gradient(0deg,transparent 0 8px,rgba(36,12,55,.7) 9px 12px);clip-path:circle(50%);opacity:.75}
+    .synth-road{position:absolute;z-index:4;left:10%;right:10%;bottom:0;height:48%;background:repeating-linear-gradient(90deg,rgba(255,160,225,.35) 0 1px,transparent 2px 28px),linear-gradient(180deg,transparent,#120d25);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:perspective(200px) rotateX(16deg)}
+    .synth-car-body{position:absolute;z-index:6;left:32%;bottom:17%;width:36%;height:17%;background:linear-gradient(#a9c6ed,#151c3c 40%,#050611);clip-path:polygon(18% 0,82% 0,100% 72%,88% 100%,12% 100%,0 72%);filter:drop-shadow(0 0 12px #ff77c9)}
+    .synth-car-lights{position:absolute;z-index:5;left:29%;bottom:12%;width:42%;height:7%;background:#ff6dca;filter:blur(9px);box-shadow:0 0 24px #ff6dca}
+    .skull-orbit{position:absolute;z-index:6;left:25%;top:30%;width:50%;height:35%;border:1px solid rgba(180,255,220,.45);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 25px rgba(100,255,180,.3);animation:scene-breathe 5s infinite alternate}
+    .skull-glitch-lines{position:absolute;inset:0;z-index:7;background:repeating-linear-gradient(0deg,transparent 0 21px,rgba(255,255,255,.15) 22px 23px);animation:glitch-shift 4s steps(1) infinite}
+    .mirror-figure,.mirror-evil{position:absolute;z-index:6;top:23%;width:25%;height:52%;border-radius:48% 48% 5% 5%;background:linear-gradient(90deg,#07090b,#1d2923,#050708);box-shadow:0 0 16px rgba(100,255,180,.2)}
+    .mirror-figure{left:19%}.mirror-evil{right:19%;transform:scaleX(-1);filter:brightness(.65) hue-rotate(90deg)}
+    .mirror-figure:before,.mirror-evil:before{content:"";position:absolute;left:30%;top:-12%;width:40%;height:25%;border-radius:50%;background:linear-gradient(#a88b7f,#161819)}
+    .mirror-cracks{position:absolute;z-index:8;inset:8% 17%;border:5px solid rgba(174,224,255,.45);clip-path:polygon(50% 0,60% 24%,100% 40%,65% 54%,80% 100%,45% 70%,0 85%,28% 48%,8% 20%);filter:drop-shadow(0 0 8px #b4f4ff)}
+    .road-slice{position:absolute;z-index:6;left:48%;top:4%;width:3px;height:90%;background:linear-gradient(transparent,#d6f5ff,#fff,transparent);transform:rotate(18deg);box-shadow:0 0 18px #8bdfff,0 0 45px #f5faff}
+    .road-slice.second{left:63%;transform:rotate(-22deg);opacity:.55}
+    .road-sword-glow{position:absolute;z-index:5;left:20%;top:45%;width:60%;height:3px;background:#fff;box-shadow:0 0 20px #9deaff,0 0 55px #6d9dff;transform:rotate(-20deg)}
+    .road-horizon{position:absolute;z-index:2;left:0;right:0;top:52%;height:2px;background:#b8e5ff;box-shadow:0 0 28px #8bdfff}
+    .eye-iris{position:absolute;z-index:7;left:25%;top:27%;width:50%;height:34%;border-radius:50%;background:radial-gradient(ellipse,#f7c0bd 0 13%,#c41d38 14% 32%,#32060f 55%,#080408 70%);box-shadow:0 0 28px #e52243;animation:eye-open 5s ease-in-out infinite alternate}
+    .eye-pupil{position:absolute;z-index:8;left:48%;top:29%;width:4%;height:30%;background:#050204;border-radius:50%;box-shadow:0 0 10px #000}
+    .eye-rays{position:absolute;z-index:6;inset:12%;background:repeating-conic-gradient(from 0deg at 50% 44%,rgba(255,60,90,.0) 0 8deg,rgba(255,60,90,.22) 9deg 10deg);mask-image:radial-gradient(ellipse,black,transparent 68%);animation:scene-drift 9s linear infinite}
+    .eye-zoom{position:absolute;z-index:4;inset:22%;border:1px solid rgba(255,90,120,.45);border-radius:50%;animation:eye-zoom 5s ease-in-out infinite alternate}
+    .grave-moon{position:absolute;z-index:1;right:17%;top:12%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f1eaff,#8980a9 65%,#343044);box-shadow:0 0 28px #a69acb}
+    .grave-stones{position:absolute;z-index:4;inset:55% 0 0;background:repeating-linear-gradient(85deg,transparent 0 15%,#151321 15.5% 18%,transparent 18.5% 25%);clip-path:polygon(0 22%,8% 8%,17% 25%,28% 0,38% 28%,48% 10%,59% 26%,70% 0,83% 25%,91% 7%,100% 30%,100% 100%,0 100%)}
+    .grave-demon{position:absolute;z-index:5;bottom:23%;width:9%;height:24%;background:linear-gradient(#08070d,#191425);clip-path:polygon(50% 0,65% 18%,100% 100%,0 100%,35% 18%);filter:drop-shadow(0 0 9px #8e76bd);animation:depth-walk 8s ease-in-out infinite}
+    .grave-demon.one{left:27%}.grave-demon.two{left:68%;animation-delay:-4s}
+    .grave-mist{position:absolute;z-index:6;inset:52% 0 12%;background:linear-gradient(0deg,rgba(170,165,210,.22),transparent);filter:blur(12px);animation:scene-haze 5s infinite alternate}
+    .abyss-fall{position:absolute;z-index:4;left:20%;top:12%;width:60%;height:88%;background:linear-gradient(180deg,transparent,#080608);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:abyss-fall 7s ease-in infinite}
+    .abyss-cross-light{position:absolute;z-index:7;left:47%;top:18%;width:6%;height:43%;background:linear-gradient(#fff8d6,#d6ae55);box-shadow:0 0 18px #fff2b5,0 0 50px #d7ad53}
+    .abyss-cross-light:after{content:"";position:absolute;left:-180%;top:28%;width:460%;height:7%;background:#fff5c7;box-shadow:0 0 20px #fff0aa}
+    .abyss-rays{position:absolute;z-index:6;inset:0;background:conic-gradient(from 180deg at 50% 24%,transparent,#fff2b6 2deg,transparent 5deg);opacity:.3;animation:scene-breathe 5s infinite alternate}
+    .hope-beam{position:absolute;z-index:3;left:37%;top:-8%;width:26%;height:90%;background:linear-gradient(180deg,rgba(255,255,230,.9),rgba(255,232,173,.18),transparent);filter:blur(14px);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+    .hope-woman{position:absolute;z-index:6;left:41%;bottom:10%;width:18%;height:52%;filter:drop-shadow(0 0 14px #ffe7ad)}
+    .hope-woman:before{content:"";position:absolute;left:34%;top:0;width:32%;height:18%;border-radius:50%;background:linear-gradient(#f7d7bb,#886c5b)}
+    .hope-woman:after{content:"";position:absolute;left:15%;top:17%;width:70%;height:80%;background:linear-gradient(90deg,#17131a,#4b3942,#17131a);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+    .hope-petals{position:absolute;z-index:7;inset:0;background:radial-gradient(circle at 20% 40%,#fff1bd 0 2px,transparent 4px),radial-gradient(circle at 76% 30%,#ffe6a6 0 2px,transparent 4px);background-size:77px 83px;animation:scene-drift 8s linear infinite}
+    .tower-cathedral{position:absolute;z-index:3;left:12%;right:12%;bottom:0;height:57%;background:linear-gradient(90deg,#090911,#363244 48%,#080811);clip-path:polygon(0 100%,0 44%,14% 44%,14% 18%,24% 18%,24% 44%,35% 44%,35% 5%,50% 0,65% 5%,65% 44%,76% 44%,76% 18%,86% 18%,86% 44%,100% 44%,100% 100%)}
+    .tower-rooftop-figure{position:absolute;z-index:6;left:43%;bottom:49%;width:14%;height:22%;background:linear-gradient(90deg,#05050a,#343040,#05050a);clip-path:polygon(50% 0,100% 25%,80% 100%,20% 100%,0 25%);filter:drop-shadow(0 0 12px #c8c1e3)}
+    .tower-storm{position:absolute;z-index:7;inset:0;background:linear-gradient(112deg,transparent 48%,rgba(220,215,255,.9) 48.2%,transparent 48.8%),linear-gradient(74deg,transparent 66%,rgba(170,160,255,.6) 66.2%,transparent 66.7%);animation:lightning-flash 6s infinite}
+    @keyframes depth-walk{0%,100%{transform:translateY(0) rotateY(-3deg)}50%{transform:translateY(-7px) rotateY(3deg)}}
+    @keyframes fracture-shift{to{transform:translateX(14px) rotate(-12deg) skewX(-20deg)}}
+    @keyframes light-pulse{to{opacity:.48;filter:brightness(1.6)}}
+    @keyframes cross-pulse{50%{text-shadow:0 0 28px #fff,0 0 70px #72dfff;transform:scale(1.04)}}
+    @keyframes eye-zoom{to{transform:scale(1.28);opacity:.25}}
+    @keyframes abyss-fall{to{transform:translateY(16px) scaleY(1.08);opacity:.5}}
+    @media(max-width:620px){.depth-figure{width:23%;left:38%}.lover-woman{right:5%;width:39%}.lover-man{left:7%;width:30%}.tower-cathedral{left:2%;right:2%}}
+    @media(prefers-reduced-motion:reduce){.scene-art *{animation:none!important}}
     @keyframes scene-breathe{to{transform:scale(1.08);opacity:.65}}
     @keyframes scene-drift{to{transform:translate3d(-18px,-24px,0)}}
     @keyframes scene-haze{to{transform:translateY(-12px) scale(1.12);opacity:.62}}
@@ -815,6 +896,26 @@
         if (key === "collapse") objects += '<div class="scene-glitch"></div>';
         if (key === "club") objects += '<div class="scene-lightning"></div>';
         if (key === "hope") objects += '<div class="scene-lightning"></div>';
+        const cinematic = {
+          blueflame: '<div class="depth-figure blue-walker"><i class="depth-hood"></i><i class="depth-coat"></i><i class="depth-arm"></i></div><div class="depth-flame-bank"></div><div class="depth-rune"></div>',
+          redflame: '<div class="depth-figure still-figure"><i class="depth-hood"></i><i class="depth-coat"></i></div><div class="depth-flame-bank red-bank"></div><div class="depth-embers"></div>',
+          darkflame: '<div class="depth-figure consumed-figure"><i class="depth-hood"></i><i class="depth-coat"></i></div><div class="depth-flame-bank violet-bank"></div><div class="depth-embers"></div>',
+          collapse: '<div class="fracture-plane"></div><div class="fracture-plane second"></div><div class="fracture-shards"></div><div class="fracture-core"></div>',
+          lover: '<div class="lover-woman"><i class="lover-hair"></i><i class="lover-face"></i><i class="lover-light"></i></div><div class="lover-man"><i></i></div><div class="lover-beam"></div>',
+          memory: '<div class="memory-cross">✝</div><div class="memory-fragments"></div><div class="memory-scanlines"></div>',
+          thunder: '<div class="thunder-crown"></div><div class="thunder-bolts"></div><div class="thunder-ground"></div>',
+          club: '<div class="club-dancer"><i class="club-head"></i><i class="club-torso"></i><i class="club-leg"></i></div><div class="club-lasers"></div><div class="club-floor"></div>',
+          synth: '<div class="sun-disc"></div><div class="sun-grid"></div><div class="synth-road"></div><div class="synth-car-body"></div><div class="synth-car-lights"></div>',
+          skulls: '<div class="skull-orbit"></div><div class="skull-glitch-lines"></div>',
+          mirror: '<div class="mirror-figure"><i></i></div><div class="mirror-evil"><i></i></div><div class="mirror-cracks"></div>',
+          road: '<div class="road-slice"></div><div class="road-slice second"></div><div class="road-sword-glow"></div><div class="road-horizon"></div>',
+          eye: '<div class="eye-iris"></div><div class="eye-pupil"></div><div class="eye-rays"></div><div class="eye-zoom"></div>',
+          grave: '<div class="grave-moon"></div><div class="grave-stones"></div><div class="grave-demon one"></div><div class="grave-demon two"></div><div class="grave-mist"></div>',
+          abyss: '<div class="abyss-fall"></div><div class="abyss-cross-light"></div><div class="abyss-rays"></div>',
+          hope: '<div class="hope-beam"></div><div class="hope-woman"><i></i></div><div class="hope-petals"></div>',
+          tower: '<div class="tower-cathedral"></div><div class="tower-rooftop-figure"></div><div class="tower-storm"></div>'
+        };
+        objects += cinematic[key] || '';
         return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '"><div class="scene-portal-ring"></div><div class="scene-stars"></div>' + objects + '<span class="scene-caption">' + label + '</span></div>';
       };
       sceneSpecs.forEach((spec) => {
