@@ -104,7 +104,7 @@ try {
     await page.locator("#worldMediaClose").click();
     if (i === 0) {
       await page.waitForTimeout(700);
-      await page.screenshot({ path: "artifacts/succubus-desktop-revealed-world.png" });
+      await page.screenshot({ path: "artifacts/succubus-mobile-revealed-world.png" });
     }
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
