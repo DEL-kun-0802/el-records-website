@@ -37,3 +37,11 @@ test("INTOXICATION prefers the seated rigged character and maps its greeting cli
   assert.match(source, /activeCharacter\.parent\.remove\(activeCharacter\)/);
   assert.match(source, /next\.setLoop\(THREE\.LoopOnce,1\)/);
 });
+
+test("desktop and mobile world quality profiles scale GPU-heavy effects", () => {
+  assert.match(source, /const quality=\(\(\)=>\{const mobile=matchMedia\("\(max-width: 720px\)"\)\.matches;/);
+  assert.match(source, /renderer\.setPixelRatio\(Math\.min\(window\.devicePixelRatio\|\|1,quality\.pixelRatio\)\)/);
+  assert.match(source, /const particleCount=quality\.particles/);
+  assert.match(source, /quality\.spotlights/);
+  assert.match(source, /quality\.mist/);
+});
