@@ -130,3 +130,13 @@ test("window resize fallback is registered without ResizeObserver", () => {
   h.listeners.get("resize")();
   assert.equal(measured, 2);
 });
+
+test("completed Explore transition returns controller to idle", () => {
+  const h = harness();
+  let active = true;
+  const c = h.controller({ render() {}, update() { active = false; }, explore() { active = true; }, isActive() { return active; } });
+  assert.equal(c.explore(), true);
+  h.flush(32);
+  assert.equal(c.state, "idle");
+  assert.equal(c.explore(), true);
+});
