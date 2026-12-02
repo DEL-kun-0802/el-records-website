@@ -61,24 +61,6 @@
     .btn.secondary{background:transparent;border-color:rgba(255,255,255,.24)}
     .btn.secondary:hover{border-color:var(--red-bright);background:rgba(165,31,58,.13)}
 
-    /* ECHOLUMEN announcement */
-    .echolumen-announcement{
-      position:relative;overflow:hidden;padding:38px 20px;text-align:center;
-      background:linear-gradient(115deg,#210b13,#4b1022 52%,#190910);
-      border-top:1px solid rgba(209,45,78,.5);border-bottom:1px solid rgba(209,45,78,.5)
-    }
-    .echolumen-announcement::before{
-      content:"";position:absolute;inset:0;pointer-events:none;
-      background:radial-gradient(ellipse at center,rgba(209,45,78,.2),transparent 68%)
-    }
-    .echolumen-announcement .wrap{position:relative}
-    .echolumen-announcement .eyebrow{color:#e8a4b3;letter-spacing:.22em}
-    .echolumen-announcement h2{
-      margin:10px 0;color:#fff1f4;font-family:Georgia,"Times New Roman",serif;
-      font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.12;letter-spacing:.025em
-    }
-    .echolumen-announcement p{margin:0;color:#e8cbd3}
-    .announcement-date{display:inline-block;margin-top:17px;padding:7px 15px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.15em}
 
     /* Identity and manifesto */
     .identity-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-bottom:1px solid var(--line);background:var(--line)}
@@ -504,6 +486,100 @@
 @media(max-width:620px){.world-ui{padding:16px}.world-bottom{align-items:flex-end;flex-direction:column}.world-title{align-self:flex-start}.world-hint{display:none}.world-open{opacity:1}.world-open button{font-size:.58rem;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.world-open{transition:none}}
 
+  
+    /* EL RECORDS — cinematic editorial redesign */
+    :root{--max:1320px;--radius:10px}
+    body{background:#070608}
+    .topbar{border-bottom:1px solid rgba(222,191,199,.12);background:rgba(7,6,8,.84)}
+    .brand{letter-spacing:.2em;font-size:.78rem}
+    .brand-mark{border-radius:4px;width:38px;height:38px}
+    .nav-links a{letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+    .hero{
+      min-height:min(850px,92svh);isolation:isolate;
+      background:
+        linear-gradient(90deg,rgba(5,4,7,.98) 0%,rgba(5,4,7,.82) 48%,rgba(5,4,7,.25) 100%),
+        radial-gradient(ellipse at 76% 54%,rgba(139,25,53,.34),transparent 42%),
+        linear-gradient(145deg,#100a10,#070608 68%);
+    }
+    .hero::before{
+      width:min(62vw,780px);height:min(62vw,780px);right:-3%;top:54%;
+      border-color:rgba(211,69,103,.28);border-radius:48% 52% 45% 55%;
+      box-shadow:0 0 130px rgba(165,31,58,.18),inset 0 0 100px rgba(165,31,58,.13);
+      transform:translateY(-50%) rotate(-18deg);
+    }
+    .hero::after{
+      width:min(48vw,600px);height:min(48vw,600px);right:4%;top:54%;
+      border-color:rgba(236,179,193,.18);border-radius:50%;
+      box-shadow:0 0 90px rgba(209,45,78,.12),inset 0 0 90px rgba(209,45,78,.08);
+    }
+    .hero-content{padding-top:clamp(110px,17vh,180px);padding-bottom:clamp(100px,16vh,170px)}
+    .hero .eyebrow{letter-spacing:.34em}
+    .hero h1{max-width:900px;font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.055em}
+    .hero h1 span{color:#d44b6a;text-shadow:0 0 50px rgba(212,75,106,.24)}
+    .hero-sub{max-width:600px;color:#d5c8ce}
+    .actions .btn{border-radius:4px;letter-spacing:.15em;text-transform:uppercase}
+    .actions .btn.secondary{border-color:rgba(255,255,255,.3)}
+    .identity-strip{border-block:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035)}
+    .identity-strip div{background:#0b090c;padding:26px 14px}
+    .identity-strip strong{font:500 1.15rem Georgia,serif;letter-spacing:.1em}
+    .identity-strip span{letter-spacing:.2em;font-size:.62rem}
+    .section{padding:clamp(68px,8vw,112px) 0}
+    .section-heading{margin-bottom:36px}
+    .section-heading h2{font:500 clamp(2.2rem,5vw,4.1rem)/.98 Georgia,serif;letter-spacing:-.035em}
+    .section-heading p{max-width:620px;line-height:1.8}
+    .manifesto{border-radius:4px;border-color:rgba(209,45,78,.24);background:linear-gradient(120deg,rgba(80,19,37,.22),rgba(13,10,14,.94) 62%);padding:clamp(26px,5vw,58px)}
+    .manifesto blockquote{font-weight:400;letter-spacing:-.025em}
+    .catalogue-tools{padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .filter{border-radius:3px;text-transform:uppercase;letter-spacing:.12em;font-size:.66rem}
+    .search{border-radius:3px;background:rgba(255,255,255,.035)}
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+    .release-card{
+      border-radius:5px;border-color:rgba(255,255,255,.1);
+      background:linear-gradient(180deg,#171116,#0b090c 74%);
+      box-shadow:0 22px 60px rgba(0,0,0,.24);
+    }
+    .release-card:hover{transform:translateY(-7px);border-color:rgba(214,76,108,.62);box-shadow:0 28px 70px rgba(0,0,0,.38),0 0 32px rgba(165,31,58,.1)}
+    .cover-wrap{aspect-ratio:1.08; background:#100b10}
+    .cover-wrap img{filter:saturate(.78) contrast(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+    .release-card:hover .cover-wrap img{transform:scale(1.055);filter:saturate(1.08) contrast(1.06)}
+    .type-pill{border-radius:2px;letter-spacing:.18em}
+    .card-body{padding:clamp(15px,2vw,23px)}
+    .card-title{font:500 clamp(1.02rem,1.5vw,1.3rem) Georgia,serif;letter-spacing:.025em}
+    .card-subtitle{letter-spacing:.06em}
+    .track-details summary{letter-spacing:.08em;text-transform:uppercase}
+    .card-links a{border-radius:3px;letter-spacing:.08em;text-transform:uppercase}
+    .artist-panel,.downloads-panel{border-radius:5px;border-color:rgba(209,45,78,.28);background:linear-gradient(120deg,rgba(75,17,35,.23),rgba(12,9,13,.96) 68%)}
+    .artist-panel h2,.downloads-panel h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+    .vault-form input[type="email"]{border-radius:3px}
+    .vault-form button{border-radius:3px;letter-spacing:.13em;text-transform:uppercase}
+    .vault-file-list a{border-radius:3px}
+    footer{border-color:rgba(255,255,255,.1)}
+    a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #ef7894;outline-offset:4px}
+    .world-open{background:linear-gradient(transparent 40%,rgba(0,0,0,.88))}
+    .world-open button{border-radius:3px;letter-spacing:.15em}
+    @media(max-width:900px){
+      .hero::before{right:-20%;width:72vw;height:72vw}
+      .hero::after{right:-12%;width:58vw;height:58vw}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:620px){
+      .hero{min-height:76svh}
+      .hero-content{padding:110px 0 86px}
+      .hero::before{width:82vw;height:82vw;right:-43%;top:48%}
+      .hero::after{width:64vw;height:64vw;right:-32%;top:48%}
+      .grid{grid-template-columns:1fr}
+      .release-card{display:grid;grid-template-columns:116px minmax(0,1fr)}
+      .cover-wrap{aspect-ratio:auto;min-height:116px}
+      .card-body{padding:14px}
+      .nav{align-items:center;flex-direction:row;flex-wrap:wrap}
+      .nav-links{gap:10px}
+      .nav-links a{font-size:.61rem}
+      .identity-strip{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .release-card,.cover-wrap img,.hero::before,.hero::after{transition:none!important}
+    }
+
   </style>
 </head>
 <body>
@@ -546,15 +622,6 @@
           <a class="btn" href="#catalogue">Explore the catalogue</a>
           <a class="btn secondary" href="https://open.spotify.com/artist/5to7" target="_blank" rel="noopener noreferrer">Listen on Spotify ↗</a>
         </div>
-      </div>
-    </section>
-
-    <section class="echolumen-announcement" aria-labelledby="echolumen-title">
-      <div class="wrap">
-        <div class="eyebrow">An EL RECORDS announcement · 08.12.2026</div>
-        <h2 id="echolumen-title">The Echoes End On The 8th Of December.</h2>
-        <p>ECHOLUMEN — the next descent begins 8 December 2026.</p>
-        <div class="announcement-date">8 DECEMBER 2026</div>
       </div>
     </section>
 
