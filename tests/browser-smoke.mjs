@@ -13,17 +13,11 @@ page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnsti
 try {
   const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
 
   const cards = page.locator("#releaseGrid .release");
   const cardCount = await cards.count();
   if (cardCount !== 17) throw new Error(`Expected 17 cinematic worlds; found ${cardCount}`);
-
-  const vaultForm = page.locator("#vaultForm");
-  if (await vaultForm.count() !== 1 || !(await vaultForm.isVisible())) throw new Error("Promotional Download Vault form is missing");
-  if (await page.locator("#vaultEmail").getAttribute("type") !== "email") throw new Error("Vault email field must use email validation");
-  if (await page.locator("#vaultMarketing").isChecked()) throw new Error("Optional marketing consent must be unchecked by default");
-  if (await page.locator(".cf-turnstile").count() !== 1) throw new Error("Vault Turnstile challenge is missing");
 
   const trackCount = await page.locator("#tracklist li").count();
   if (trackCount !== 30) throw new Error(`Expected 30 ECHOLUMEN tracks; found ${trackCount}`);
@@ -47,6 +41,12 @@ try {
   await page.locator("#enterPortal").click();
   await page.waitForFunction(() => !document.body.classList.contains("portal-gate") && document.querySelector(".portal")?.hidden);
   if (!(await page.locator("#worlds").isVisible())) throw new Error("Catalogue did not appear after crossing the Black Hole");
+  const vaultForm = page.locator("#vaultForm");
+  if (await vaultForm.count() !== 1 || !(await vaultForm.isVisible())) throw new Error("Promotional Download Vault form is missing");
+  if (await page.locator("#vaultEmail").getAttribute("type") !== "email") throw new Error("Vault email field must use email validation");
+  if (await page.locator("#vaultMarketing").isChecked()) throw new Error("Optional marketing consent must be unchecked by default");
+  if (await page.locator(".cf-turnstile").count() !== 1) throw new Error("Vault Turnstile challenge is missing");
+
   await cards.first().click();
   if (!(await cards.first().getAttribute("aria-pressed") === "true")) throw new Error("Selected world is not marked as pressed");
   await page.screenshot({ path: "artifacts/portal-desktop.png", fullPage: true });
@@ -168,7 +168,7 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
   const mobileCards = page.locator("#releaseGrid .release");
   if (await mobileCards.count() !== 17) throw new Error("Mobile catalogue does not contain all 17 worlds");
   const dimensions = await page.evaluate(() => ({
@@ -207,7 +207,7 @@ try {
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
   await page.locator("#enterPortal").click();
   await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -268,7 +268,7 @@ try {
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
   await page.locator("#enterPortal").click();
   await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   await page.setViewportSize({ width: 390, height: 844 });
