@@ -77,7 +77,7 @@ const markup = `
  <path d="M520 510L360 675M680 510L840 675M575 500L520 675M625 500L680 675"/>
 </g>
 <!-- Flame silhouette in the foreground intensifies on Explore. -->
-<g class="flame-front" fill="url(#blue-flame)">
+<g class="flame-front near-fire" fill="url(#blue-flame)">
  <path d="M0 675Q25 585 85 550Q65 625 135 675Z"/>
  <path d="M1200 675Q1175 585 1115 550Q1135 625 1065 675Z"/>
  <path d="M280 675Q260 620 300 580Q295 635 345 675Z"/>

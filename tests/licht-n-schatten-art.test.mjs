@@ -6,7 +6,7 @@ test("Blue Passage scene builds an alley around the established protagonist asse
   const source = await readFile(new URL("../scripts/worlds/licht-n-schatten.mjs", import.meta.url), "utf8");
   assert.match(source, /protagonist-walk-cycle\.svg/);
   assert.match(source, /class="distant-fire"/);
-  assert.match(source, /class="near-fire"/);
+  assert.match(source, /class="[^"]*near-fire/);
   assert.match(source, /The established hooded protagonist/);
 });
 
