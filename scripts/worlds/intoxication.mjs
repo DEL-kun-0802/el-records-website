@@ -16,6 +16,16 @@ const sceneMarkup = `
 .intoxication-stage.is-exploring .explore-legs{opacity:1;transform:translateY(0) scale(1)}
 .intoxication-stage.is-exploring .gaze{transform:rotate(2deg) translateY(-2px)}
 .intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}
+.intoxication-art .predator-reveal{opacity:0;transition:opacity 1s ease}
+.intoxication-stage.is-exploring .predator-reveal{opacity:1}
+.intoxication-art .predator-eyes{opacity:0;transition:opacity .55s ease .2s}
+.intoxication-stage.is-exploring .predator-eyes{opacity:1}
+.intoxication-art .predator-smile{opacity:0;transition:opacity .5s ease .35s}
+.intoxication-stage.is-exploring .predator-smile{opacity:1}
+.intoxication-stage.is-reduced-motion .predator-reveal,
+.intoxication-stage.is-reduced-motion .predator-eyes,
+.intoxication-stage.is-reduced-motion .predator-smile{transition:none!important}
+
 .intoxication-art .light-ripple{opacity:0;transition:opacity .7s ease}
 .intoxication-stage:hover .light-ripple,.intoxication-stage:focus-within .light-ripple,.intoxication-stage.is-exploring .light-ripple{opacity:.75}
 .intoxication-stage.is-paused .intoxication-art *{animation-play-state:paused!important}
@@ -29,7 +39,7 @@ const sceneMarkup = `
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. Explore shifts her confident seated pose.</desc>
+<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory and shadow tendrils emerge behind her. The reveal is supernatural horror, not sexual activity.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -80,6 +90,14 @@ const sceneMarkup = `
  <path d="M455 625H395M745 625H805" stroke="#9b8151" stroke-width="10"/>
  <path d="M600 150L612 168L600 186L588 168Z" fill="#b6d7aa" opacity=".85"/>
 </g>
+<!-- The reveal: emerald shadow tendrils bloom behind the throne only after Explore. -->
+<g class="predator-reveal" fill="none" stroke-linecap="round">
+ <path d="M450 390Q340 300 390 190Q410 145 455 125" stroke="#087d55" stroke-width="20" opacity=".45"/>
+ <path d="M750 390Q860 300 810 190Q790 145 745 125" stroke="#087d55" stroke-width="20" opacity=".45"/>
+ <path d="M470 340Q360 270 420 210M730 340Q840 270 780 210" stroke="#42d99a" stroke-width="3" opacity=".8"/>
+ <path d="M480 430Q380 455 350 530M720 430Q820 455 850 530" stroke="#0b9a65" stroke-width="9" opacity=".55"/>
+ <circle cx="600" cy="245" r="175" stroke="#3adf9b" stroke-width="3" opacity=".22"/>
+</g>
 <!-- Adult woman: no horns, fully opaque high-fashion outfit, composed expression. -->
 <g class="breathing">
  <g class="hair-sway">
@@ -94,6 +112,13 @@ const sceneMarkup = `
   <ellipse cx="576" cy="237" rx="3.5" ry="3" fill="#17100e"/><ellipse cx="624" cy="237" rx="3.5" ry="3" fill="#17100e"/>
   <path d="M600 239L595 257L603 259" stroke="#98654f" stroke-width="2" fill="none"/>
   <path d="M584 271Q600 278 616 270" stroke="#773c43" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g class="predator-eyes" filter="url(#into-glow)">
+   <path d="M558 237Q576 221 592 237M608 237Q624 221 642 237" stroke="#65ffc0" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <g class="predator-smile">
+   <path d="M580 270Q600 287 620 269" stroke="#3a101c" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <path d="M588 274L593 282L597 276M603 277L608 283L612 273" fill="#f1e5d5" stroke="#f1e5d5" stroke-width="1"/>
+  </g>
  </g>
  <!-- Neck and modest, opaque dress bodice. -->
  <path d="M580 285L578 310Q600 328 622 310L620 285Z" fill="url(#into-skin)"/>

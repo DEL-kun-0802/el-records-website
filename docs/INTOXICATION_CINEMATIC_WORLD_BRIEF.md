@@ -13,7 +13,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 ## Interaction beats
 1. **Initial state:** seated pose, relaxed confidence, subtle breathing and a slow lighting pulse.
 2. **Hover/focus:** the environment responds with a restrained green light ripple; do not trigger major character movement.
-3. **Explore the World:** transition to a second confident seated pose. The movement is a controlled shift in posture and gaze, not an explicit leg-spread or sexual-action animation.
+3. **Explore the World:** transition to a second confident seated pose, then reveal her predatory nature: emerald eyes ignite, her smile sharpens, and supernatural shadow tendrils unfold behind the throne. The audience realizes the seductive invitation was a trap. Keep the beat atmospheric and non-explicit; no sexual-action animation.
 4. **Return/reset:** restore the initial composition without a hard flash or layout jump.
 
 ## Character continuity
@@ -51,6 +51,6 @@ A first isolated vector scene study now exists:
 - `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
 - `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
 
-The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes the seated leg pose and gaze without explicit movement. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers.
+The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers.
 
 This is still a concept study, not approved production character artwork. The required front, three-quarter, profile and costume-detail character sheet has not yet been approved. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.
