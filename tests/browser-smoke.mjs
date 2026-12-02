@@ -36,9 +36,15 @@ try {
     await buttons.nth(i).click();
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.classList.contains("is-open"), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
+    if (i === 0) {
+      await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterAsset === "succubus", null, { timeout: 20000 });
+      const clips = await page.locator("#worldCanvas").evaluate(el => ({ idle: el.dataset.characterIdleClip, greeting: el.dataset.characterGreetingClip }));
+      if (clips.idle !== "Sit idle (chair)" || clips.greeting !== "Wave") throw new Error(`Unexpected Succubus clips: ${JSON.stringify(clips)}`);
+    }
     const canvas = await page.locator("#worldCanvas").boundingBox();
     if (!canvas || canvas.width < 100 || canvas.height < 100) throw new Error(`World ${i + 1} did not create a visible 3D canvas`);
     await page.locator("#worldExplore").click();
+    if (i === 0) await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterActiveClip === "Wave", null, { timeout: 3000 });
     await page.waitForFunction(() => document.querySelector("#worldMediaPanel")?.classList.contains("is-visible"), null, { timeout: 3000 });
     const trackItems = await page.locator("#worldMediaTracklist li").count();
     const player = await page.locator("#worldMediaPlayer iframe").count();
