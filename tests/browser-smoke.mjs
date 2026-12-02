@@ -64,6 +64,7 @@ try {
     const nightWavesStage = page.locator("#viewerFrame .night-waves-stage");
     const mothFlameStage = page.locator("#viewerFrame .moth-flame-stage");
     const intoxicationSingleStage = page.locator("#viewerFrame .intox-single-stage");
+    const impersonationStage = page.locator("#viewerFrame .impersonation-stage");
     if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
     if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     if (await blackStage.evaluate(el => el.hidden) !== (i !== 4)) throw new Error("In Darkness stage visibility mismatch");
@@ -73,6 +74,7 @@ try {
     if (await nightWavesStage.evaluate(el => el.hidden) !== (i !== 8)) throw new Error("Night Waves stage visibility mismatch");
     if (await mothFlameStage.evaluate(el => el.hidden) !== (i !== 9)) throw new Error("Moth To A Flame stage visibility mismatch");
     if (await intoxicationSingleStage.evaluate(el => el.hidden) !== (i !== 10)) throw new Error("INTOXICATION single stage visibility mismatch");
+    if (await impersonationStage.evaluate(el => el.hidden) !== (i !== 11)) throw new Error("Impersonation stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
@@ -88,6 +90,7 @@ try {
     if (i === 8 && !(await nightWavesStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Night Waves highway did not accelerate on Explore");
     if (i === 9 && !(await mothFlameStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Moth To A Flame face-fire did not ignite on Explore");
     if (i === 10 && !(await intoxicationSingleStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION skulls did not glitch on Explore");
+    if (i === 11 && !(await impersonationStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Impersonation reflection did not fracture on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");
