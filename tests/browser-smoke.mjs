@@ -208,6 +208,8 @@ try {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (!reducedMotion) throw new Error("Reduced-motion preference was not applied");
   await page.locator("#releaseGrid .release").first().click();
@@ -268,6 +270,8 @@ try {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   await page.setViewportSize({ width: 390, height: 844 });
   const throttledSession = await page.context().newCDPSession(page);
   await throttledSession.send("Emulation.setCPUThrottlingRate", { rate: 4 });
