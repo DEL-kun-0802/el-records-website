@@ -35,3 +35,15 @@ The INTOXICATION throne-room environment is in place, but the required adult Asi
 - Original cover art remains visible on the catalogue cards; abstract SVG scene overlays have been removed.
 - The production site remains unchanged while this work is on the `cinematic-world-revamp` branch.
 - JavaScript syntax checks pass, but browser rendering and mobile performance still require visual testing before merge.
+
+
+## INTOXICATION character — approved for use, integration pending
+
+- Model: **Alina Ip, realistic Asian woman (Animated)**
+- Creator: **Jungle Jim**
+- Source: https://sketchfab.com/3d-models/alina-ip-realistic-asian-woman-animated-600d4d4aa71c4181b2567a3605ce8c57
+- Licence: **Creative Commons Attribution (CC BY 4.0)**, as displayed on the Sketchfab model page.
+- Required credit: **“Alina Ip, realistic Asian woman (Animated)” by Jungle Jim, licensed under CC BY 4.0.**
+- Licence text: https://creativecommons.org/licenses/by/4.0/
+
+The user has approved using this model with creator credit. The Sketchfab page identifies it as a rigged and animated model. The downloadable GLB/FBX file has not yet been retrieved into this repository, so it is not loaded by the website yet. The emerald throne is built in the scene and reserved for the character. Once the model file is obtained, place the optimized GLB at `assets/worlds/alina-ip.glb`, then add it to the succubus scene and pose it tastefully on the throne. Keep the creator credit visible in this file and in the website's credits section.
