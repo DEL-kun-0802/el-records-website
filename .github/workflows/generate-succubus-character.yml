@@ -3,9 +3,11 @@ on:
   push:
     branches:
       - feat/generate-emerald-throne-character
+    paths-ignore:
+      - assets/characters/**
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -13,6 +15,8 @@ jobs:
     steps:
       - name: Check out EL Records website
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -37,10 +41,24 @@ jobs:
         working-directory: .tools/ara3dgen
         run: |
           pnpm run export -- --params ../../character-generation/emerald-throne.params.json --formats glb --detail medium --out ../../out
-      - name: Upload generated character
+      - name: Optimize character for the website
+        run: |
+          SOURCE="$(find out -maxdepth 1 -name '*.glb' -print -quit)"
+          test -n "$SOURCE"
+          python scripts/optimize_character_glb.py "$SOURCE" assets/characters/succubus.glb
+      - name: Commit optimized character to this feature branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/succubus.glb
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: add optimized emerald throne character"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
+      - name: Upload optimized character
         uses: actions/upload-artifact@v4
         with:
-          name: el-records-emerald-throne-character
-          path: out/*.glb
+          name: el-records-emerald-throne-character-optimized
+          path: assets/characters/succubus.glb
           if-no-files-found: error
           retention-days: 14
