@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - "fix/world-session-async-loads"
+      - "feat/rigged-character-animation-pipeline"
     paths:
       - "worlds.js"
       - "tests/world-session.test.mjs"
