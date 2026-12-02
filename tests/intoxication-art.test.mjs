@@ -21,3 +21,10 @@ test("INTOXICATION costume mesh stays limited to non-intimate accents", async ()
   assert.match(source, /Tailored sheer-mesh accents: translucent only over non-intimate shoulder\/side areas/);
   assert.match(source, /corset lining remains opaque/);
 });
+
+test("INTOXICATION throne pose has a restrained Explore response", async () => {
+  const source = await readFile(new URL("../scripts/worlds/intoxication.mjs", import.meta.url), "utf8");
+  assert.match(source, /\.intoxication-art \.throne-arms\{transform-origin:600px 370px;transition:transform/);
+  assert.match(source, /\.intoxication-stage\.is-exploring \.throne-arms\{transform:translateY\(-4px\) rotate\(-\.35deg\)\}/);
+  assert.match(source, /class="waist-chain"/);
+});

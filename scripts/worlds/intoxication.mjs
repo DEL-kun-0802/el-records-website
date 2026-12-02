@@ -15,7 +15,7 @@ const sceneMarkup = `
 .intoxication-stage.is-exploring .idle-legs{opacity:0;transform:translateY(8px) scale(.985)}
 .intoxication-stage.is-exploring .explore-legs{opacity:1;transform:translateY(0) scale(1)}
 .intoxication-stage.is-exploring .gaze{transform:rotate(2deg) translateY(-2px)}
-.intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}
+.intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}\n.intoxication-art .throne-arms{transform-origin:600px 370px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}\n.intoxication-stage.is-exploring .throne-arms{transform:translateY(-4px) rotate(-.35deg)}\n.intoxication-art .waist-chain{opacity:.72;transition:opacity .8s ease,filter .8s ease}\n.intoxication-stage.is-exploring .waist-chain{opacity:1;filter:drop-shadow(0 0 5px #36d995)}
 .intoxication-art .predator-reveal{opacity:0;transition:opacity 1s ease}
 .intoxication-stage.is-exploring .predator-reveal{opacity:1}
 .intoxication-art .predator-reveal path,.intoxication-art .predator-reveal circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .18s;filter:drop-shadow(0 0 8px #25d88c)}
