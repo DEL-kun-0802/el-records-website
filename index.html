@@ -179,9 +179,81 @@
       html{scroll-behavior:auto}
       *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
     }
+
+    /* EL RECORDS PORTAL EXPERIENCE */
+    body{background:var(--bg);transition:background-color 1s ease}
+    body::before{
+      content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(ellipse at 78% 18%,var(--portal-glow,rgba(165,31,58,.24)),transparent 42%),
+        radial-gradient(ellipse at 12% 72%,var(--portal-glow-soft,rgba(91,20,42,.14)),transparent 38%);
+      transition:opacity 1s ease,background 1.2s ease;opacity:1
+    }
+    #portalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48}
+    header,.topbar,main,footer{position:relative;z-index:1}
+    .topbar{background:rgba(9,7,9,.78);transition:background 1s ease,border-color 1s ease}
+    .portal-intro{
+      position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;
+      padding:28px;background:
+        radial-gradient(ellipse at 50% 42%,rgba(165,31,58,.22),transparent 42%),
+        linear-gradient(145deg,#080608,#160910 55%,#070607);
+      opacity:1;visibility:visible;transition:opacity .9s ease,visibility .9s ease
+    }
+    .portal-intro::before,.portal-intro::after{
+      content:"";position:absolute;width:min(76vw,620px);aspect-ratio:1;border:1px solid rgba(209,45,78,.22);
+      border-radius:50%;box-shadow:0 0 90px rgba(165,31,58,.12),inset 0 0 80px rgba(165,31,58,.08);
+      animation:portal-orbit 24s linear infinite
+    }
+    .portal-intro::after{width:min(58vw,440px);animation-direction:reverse;animation-duration:31s}
+    .portal-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+    .portal-intro-inner{position:relative;z-index:1;width:min(100%,720px);text-align:center}
+    .portal-monogram{
+      width:76px;height:76px;margin:0 auto 26px;display:grid;place-items:center;border:1px solid #d12d4e;
+      border-radius:50%;font:1.7rem Georgia,serif;letter-spacing:.08em;color:#fff;
+      box-shadow:0 0 42px rgba(209,45,78,.3),inset 0 0 24px rgba(209,45,78,.18)
+    }
+    .portal-kicker{color:#e58a9e;font-size:.7rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase}
+    .portal-intro h1{margin:18px 0 12px;font:clamp(2.7rem,9vw,6.7rem)/.92 Georgia,"Times New Roman",serif;letter-spacing:.025em;color:#fff}
+    .portal-intro h1 span{display:block;color:#d12d4e}
+    .portal-intro p{max-width:470px;margin:20px auto 30px;color:#c4b2ba;font-size:.95rem}
+    .portal-intro-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px}
+    .portal-enter{min-height:48px;padding:0 24px;border:1px solid #c52b49;border-radius:999px;background:#a51f3a;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.15em;cursor:pointer}
+    .portal-skip{padding:12px 15px;border:0;background:transparent;color:#bcaab2;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+    .portal-skip:hover{color:#fff}
+    @keyframes portal-orbit{to{transform:rotate(360deg)}}
+    .release-card{transition:transform .35s,border-color .6s,box-shadow .6s}
+    .release-card.is-portal-active{border-color:var(--red-bright);box-shadow:0 18px 55px rgba(0,0,0,.34),0 0 34px var(--portal-glow,rgba(209,45,78,.16))}
+    .track-details .spotify-embed{display:block;width:100%;height:352px;margin-top:16px;border:0;border-radius:12px;background:#111}
+    .track-details .spotify-label{margin:14px 0 0;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    @media(max-width:620px){
+      .portal-intro{padding:22px}
+      .portal-monogram{width:64px;height:64px}
+      .track-details .spotify-embed{height:352px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .portal-intro::before,.portal-intro::after{animation:none}
+      .portal-intro,.portal-intro *{transition:none!important}
+      #portalCanvas{display:none}
+    }
+
   </style>
 </head>
 <body>
+
+  <div class="portal-intro" id="portalIntro" role="dialog" aria-modal="true" aria-label="EL Records introduction">
+    <div class="portal-intro-inner">
+      <div class="portal-monogram">EL</div>
+      <div class="portal-kicker">An independent music world</div>
+      <h1>THE ABYSS <span>RISES.</span></h1>
+      <p>Every release is a world. Every sound is a doorway. Enter the universe of EL Records.</p>
+      <div class="portal-intro-actions">
+        <button class="portal-enter" id="enterPortal" type="button">ENTER THE PORTAL</button>
+        <button class="portal-skip" id="skipIntro" type="button">Skip intro</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="portalCanvas" aria-hidden="true"></canvas>
+
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="EL Records home">
@@ -514,6 +586,166 @@
   <script>
     (() => {
       const cards = Array.from(document.querySelectorAll(".release-card"));
+
+      // EL RECORDS portal: one permanent label identity, many release atmospheres.
+      const portalIntro = document.getElementById("portalIntro");
+      const closePortalIntro = () => {
+        if (!portalIntro || portalIntro.classList.contains("is-leaving")) return;
+        portalIntro.classList.add("is-leaving");
+        document.body.style.overflow = "";
+        window.setTimeout(() => portalIntro.remove(), 950);
+      };
+      if (portalIntro) {
+        document.body.style.overflow = "hidden";
+        document.getElementById("enterPortal").addEventListener("click", closePortalIntro);
+        document.getElementById("skipIntro").addEventListener("click", closePortalIntro);
+      }
+
+      const portalPalettes = {
+        "intoxication": ["#39b879","#70e6a8","#174c35","rgba(38,190,116,.25)","rgba(18,91,62,.15)"],
+        "licht n schatten (alt world)": ["#8a70d6","#b7a3ff","#40316f","rgba(132,103,220,.25)","rgba(68,47,126,.15)"],
+        "licht n schatten — vocal realms": ["#bd8ce8","#dfc1ff","#644080","rgba(186,132,226,.24)","rgba(105,61,142,.14)"],
+        "in darkness": ["#526cc1","#8da4ff","#27366d","rgba(78,111,211,.25)","rgba(39,56,117,.15)"],
+        "closed dreams": ["#9872a8","#c9a8d8","#50365d","rgba(153,105,175,.24)","rgba(78,49,96,.15)"],
+        "lost lovers": ["#bd557e","#f08bb0","#68253f","rgba(189,70,119,.25)","rgba(100,33,64,.15)"],
+        "fractured memory": ["#6397a5","#9bd0dc","#31505a","rgba(87,157,176,.24)","rgba(47,86,99,.15)"],
+        "night waves ep": ["#347fae","#72c4ed","#20445e","rgba(51,136,190,.24)","rgba(33,74,111,.15)"],
+        "final message": ["#b52b46","#ed6680","#5e1729","rgba(190,36,68,.25)","rgba(95,21,43,.15)"],
+        "lost grave": ["#68658f","#a09bd2","#383650","rgba(108,102,166,.24)","rgba(53,50,92,.15)"],
+        "era": ["#b99a43","#e5cb79","#5e4b1c","rgba(190,158,53,.24)","rgba(91,72,25,.15)"],
+        "tower of power": ["#c66b35","#f2a16b","#63351f","rgba(201,99,42,.24)","rgba(99,49,26,.15)"],
+        "the seventh eye": ["#8059bd","#b18ce9","#423064","rgba(131,86,194,.24)","rgba(67,45,105,.15)"],
+        "ray of hope": ["#c5a45c","#f0d68f","#63502a","rgba(205,169,83,.24)","rgba(103,80,38,.15)"],
+        "impersonation": ["#438f8b","#79c7c0","#24524f","rgba(62,153,146,.24)","rgba(35,87,83,.15)"],
+        "soul city (radio edit)": ["#c86c39","#f0a16e","#63351f","rgba(205,105,51,.24)","rgba(102,49,26,.15)"],
+        "moth to a flame (cover)": ["#b88c4d","#e6c17a","#5c4526","rgba(190,143,65,.24)","rgba(92,65,34,.15)"]
+      };
+      const basePalette = ["#a51f3a","#d12d4e","#5c1829","rgba(165,31,58,.24)","rgba(91,20,42,.12)"];
+      const normalizeTitle = (card) => card.querySelector(".card-title").textContent.trim().toLowerCase();
+      const setPortalTheme = (card) => {
+        const title = card ? normalizeTitle(card) : "";
+        const palette = portalPalettes[title] || basePalette;
+        const root = document.documentElement;
+        root.style.setProperty("--red", palette[0]);
+        root.style.setProperty("--red-bright", palette[1]);
+        root.style.setProperty("--red-dim", palette[2]);
+        root.style.setProperty("--line", palette[1] + "55");
+        root.style.setProperty("--portal-glow", palette[3]);
+        root.style.setProperty("--portal-glow-soft", palette[4]);
+        cards.forEach((item) => item.classList.toggle("is-portal-active", item === card));
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", "#090709");
+      };
+      let pointerCard = null;
+      cards.forEach((card) => {
+        card.addEventListener("pointerenter", () => { pointerCard = card; setPortalTheme(card); });
+        card.addEventListener("pointerleave", () => { pointerCard = null; updateScrollTheme(); });
+        card.addEventListener("focusin", () => { pointerCard = card; setPortalTheme(card); });
+        card.addEventListener("focusout", () => { pointerCard = null; updateScrollTheme(); });
+
+        const title = normalizeTitle(card);
+        if (!portalPalettes[title]) {
+          const key = Object.keys(portalPalettes).find((name) => title.includes(name) || name.includes(title));
+          if (key) portalPalettes[title] = portalPalettes[key];
+        }
+
+        // The Spotify album player contains the release's individual selectable tracks.
+        let details = card.querySelector(".track-details");
+        if (!details) {
+          details = document.createElement("details");
+          details.className = "track-details";
+          const summary = document.createElement("summary");
+          summary.textContent = "Listen to this release";
+          details.appendChild(summary);
+          card.querySelector(".card-body").insertBefore(details, card.querySelector(".card-links"));
+        }
+        if (!details.querySelector(".spotify-embed")) {
+          const spotifyLink = card.querySelector('.card-links a[href*="open.spotify.com/album/"]');
+          const match = spotifyLink && spotifyLink.href.match(/open\.spotify\.com\/album\/([A-Za-z0-9]+)/);
+          if (match) {
+            const label = document.createElement("p");
+            label.className = "spotify-label";
+            label.textContent = "Listen to the release";
+            const player = document.createElement("iframe");
+            player.className = "spotify-embed";
+            player.loading = "lazy";
+            player.title = "Spotify player — " + normalizeTitle(card);
+            player.src = "https://open.spotify.com/embed/album/" + match[1] + "?utm_source=generator&theme=0";
+            player.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+            player.setAttribute("frameborder", "0");
+            player.setAttribute("allowfullscreen", "");
+            player.setAttribute("loading", "lazy");
+            details.appendChild(label);
+            details.appendChild(player);
+          }
+        }
+      });
+
+      function updateScrollTheme() {
+        if (pointerCard) return;
+        const catalogue = document.getElementById("catalogue");
+        const bounds = catalogue.getBoundingClientRect();
+        const mid = window.innerHeight * 0.5;
+        if (bounds.top <= mid && bounds.bottom >= mid) {
+          const candidates = cards.filter((card) => {
+            const rect = card.getBoundingClientRect();
+            return rect.bottom > 0 && rect.top < window.innerHeight;
+          });
+          candidates.sort((a, b) => {
+            const ar = a.getBoundingClientRect();
+            const br = b.getBoundingClientRect();
+            return Math.abs((ar.top + ar.bottom) / 2 - mid) - Math.abs((br.top + br.bottom) / 2 - mid);
+          });
+          setPortalTheme(candidates[0] || null);
+        } else {
+          setPortalTheme(null);
+        }
+      }
+      window.addEventListener("scroll", updateScrollTheme, { passive: true });
+      window.addEventListener("resize", updateScrollTheme);
+      updateScrollTheme();
+
+      // Subtle canvas particles; disabled for visitors who prefer reduced motion.
+      const portalCanvas = document.getElementById("portalCanvas");
+      if (portalCanvas && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const ctx = portalCanvas.getContext("2d");
+        let particles = [];
+        const resizePortalCanvas = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          portalCanvas.width = Math.floor(window.innerWidth * dpr);
+          portalCanvas.height = Math.floor(window.innerHeight * dpr);
+          portalCanvas.style.width = window.innerWidth + "px";
+          portalCanvas.style.height = window.innerHeight + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          particles = Array.from({ length: Math.min(42, Math.floor(window.innerWidth / 24)) }, () => ({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.7 + .35,
+            v: Math.random() * .22 + .06,
+            drift: (Math.random() - .5) * .18,
+            a: Math.random() * .34 + .08
+          }));
+        };
+        const drawPortalParticles = () => {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          particles.forEach((p) => {
+            p.y -= p.v;
+            p.x += p.drift;
+            if (p.y < -5) { p.y = window.innerHeight + 5; p.x = Math.random() * window.innerWidth; }
+            if (p.x < -5) p.x = window.innerWidth + 5;
+            if (p.x > window.innerWidth + 5) p.x = -5;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,235,242," + p.a + ")";
+            ctx.fill();
+          });
+          window.requestAnimationFrame(drawPortalParticles);
+        };
+        resizePortalCanvas();
+        window.addEventListener("resize", resizePortalCanvas);
+        drawPortalParticles();
+      }
+
       const filterButtons = Array.from(document.querySelectorAll(".filter"));
       const searchInput = document.getElementById("releaseSearch");
       const emptyState = document.getElementById("emptyState");
