@@ -103,7 +103,7 @@
     .cover-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
     .release-card:hover .cover-wrap img{transform:scale(1.035)}
     .cover-fallback{width:100%;height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#f4dce3;background:radial-gradient(circle,#5a172b,#130d12 68%);font-family:Georgia,serif;font-size:1.4rem;letter-spacing:.08em}
-    .type-pill{position:absolute;left:13px;top:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(8,6,8,.78);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+    .type-pill{position:absolute;z-index:6;left:13px;top:13px;padding:6px 10px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(8,6,8,.78);color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
     .card-body{padding:18px}
     .card-title{margin:0 0 5px;font-size:1.1rem;line-height:1.2}
     .card-subtitle{margin:0 0 14px;color:var(--muted);font-size:.78rem}
@@ -276,7 +276,7 @@
     .scene-skull.one{left:18%}.scene-skull.two{right:18%;transform:rotate(12deg);filter:hue-rotate(110deg)}
     .scene-skull.one::after,.scene-skull.two::after{content:"";position:absolute;left:28%;right:28%;bottom:10%;height:19%;background:repeating-linear-gradient(90deg,#08090d 0 3px,transparent 3px 7px)}
     .scene-lightning{position:absolute;z-index:3;inset:0;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.95) 43%,transparent 44%),linear-gradient(75deg,transparent 65%,rgba(255,255,255,.75) 65.5%,transparent 66%);opacity:0;filter:drop-shadow(0 0 12px #fff);animation:lightning-flash 5s steps(1,end) infinite}
-    .scene-cathedral{position:absolute;z-index:2;left:10%;right:10%;bottom:8%;height:46%;background:linear-gradient(90deg,#08080d,#28212b,#07070c);clip-path:polygon(0 100%,0 55%,12% 55%,12% 28%,20% 28%,20% 50%,34% 50%,34% 18%,43% 18%,50% 0,57% 18%,66% 18%,66% 50%,80% 50%,80% 28%,88% 28%,88% 55%,100% 55%,100% 100%)}
+    .scene-demons{position:absolute;z-index:3;left:68%;bottom:18%;width:20%;height:37%;opacity:.78;background:linear-gradient(90deg,transparent 0 12%,#09080f 13% 34%,transparent 35% 48%,#09080f 49% 70%,transparent 71%);clip-path:polygon(15% 0,35% 0,42% 24%,56% 24%,66% 100%,38% 80%,25% 100%,12% 50%,0 35%)}\n    .scene-cathedral{position:absolute;z-index:2;left:10%;right:10%;bottom:8%;height:46%;background:linear-gradient(90deg,#08080d,#28212b,#07070c);clip-path:polygon(0 100%,0 55%,12% 55%,12% 28%,20% 28%,20% 50%,34% 50%,34% 18%,43% 18%,50% 0,57% 18%,66% 18%,66% 50%,80% 50%,80% 28%,88% 28%,88% 55%,100% 55%,100% 100%)}
     .scene-glitch{position:absolute;z-index:4;inset:0;opacity:.36;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.24) 18px,transparent 20px 39px);mix-blend-mode:screen;animation:glitch-shift 3.7s steps(2,end) infinite}
     .scene-caption{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;text-align:center;color:rgba(255,255,255,.82);font-size:.53rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 8px #000}
     .scene-succubus{--scene:#20bd76;--scene2:#9dffd0;background:radial-gradient(ellipse at 50% 60%,#126d49,#03130f 70%),linear-gradient(130deg,#06140f,#07100d)}
@@ -772,9 +772,9 @@
         if (key === "synth") objects += '<div class="scene-car"></div>';
         if (key === "skulls") objects += '<div class="scene-skull one"></div><div class="scene-skull two"></div>';
         if (key === "road") objects += '<div class="scene-glitch"></div><div class="scene-lightning"></div>';
-        if (key === "lover") objects += '<div class="scene-figure"><i class="head"></i><i class="torso"></i><i class="leg left"></i><i class="leg right"></i></div>';
+        if (key === "hope") objects += figure.replace("hooded","");\n        if (key === "lover") objects += '<div class="scene-figure"><i class="head"></i><i class="torso"></i><i class="leg left"></i><i class="leg right"></i></div>';
         if (key === "tower") objects += '<div class="scene-cathedral"></div><div class="scene-lightning"></div>';
-        if (key === "grave") objects += '<div class="scene-glitch"></div>';
+        if (key === "grave") objects += '<div class="scene-glitch"></div><div class="scene-demons"></div>';
         if (key === "collapse") objects += '<div class="scene-glitch"></div>';
         if (key === "club") objects += '<div class="scene-lightning"></div>';
         if (key === "hope") objects += '<div class="scene-lightning"></div>';
