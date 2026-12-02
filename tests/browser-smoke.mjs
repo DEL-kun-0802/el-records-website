@@ -13,25 +13,21 @@ page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnsti
 try {
   const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
 
   const cards = page.locator("#releaseGrid .release");
   const cardCount = await cards.count();
   if (cardCount !== 17) throw new Error(`Expected 17 cinematic worlds; found ${cardCount}`);
 
-  const vaultForm = page.locator("#vaultForm");
-  if (await vaultForm.count() !== 1 || !(await vaultForm.isVisible())) throw new Error("Promotional Download Vault form is missing");
-  if (await page.locator("#vaultEmail").getAttribute("type") !== "email") throw new Error("Vault email field must use email validation");
-  if (await page.locator("#vaultMarketing").isChecked()) throw new Error("Optional marketing consent must be unchecked by default");
-  if (await page.locator(".cf-turnstile").count() !== 1) throw new Error("Vault Turnstile challenge is missing");
-
   const trackCount = await page.locator("#tracklist li").count();
   if (trackCount !== 30) throw new Error(`Expected 30 ECHOLUMEN tracks; found ${trackCount}`);
 
   const explore = page.locator("#exploreWorld");
-  const enter = page.locator("#enterWorld");
   const frame = page.locator("#viewerFrame");
-  if (!(await explore.isDisabled())) throw new Error("Explore must be locked before entering a world");
+  if (await page.locator("#worlds").isVisible()) throw new Error("Catalogue must remain hidden before crossing the Black Hole");
+  if (await page.locator("header").isVisible()) throw new Error("Site navigation must remain hidden on the standalone Black Hole screen");
+  if (await page.locator("#enterWorld").count()) throw new Error("Separate Enter World action must be removed");
+  if (await explore.count() !== 1 || await explore.isDisabled()) throw new Error("Explore the World must be the single available world action");
   if (await frame.evaluate(el => el.classList.contains("revealed"))) throw new Error("Initial preview should remain veiled");
   const protagonist = page.locator("#viewerFrame .echolumen-figure");
   await page.waitForFunction(() => {
@@ -43,8 +39,15 @@ try {
   if (protagonistFilter.includes("blur")) throw new Error("ECHOLUMEN protagonist artwork must remain crisp in the live preview");
 
   await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate") && document.querySelector(".portal")?.hidden);
+  if (!(await page.locator("#worlds").isVisible())) throw new Error("Catalogue did not appear after crossing the Black Hole");
+  const vaultForm = page.locator("#vaultForm");
+  if (await vaultForm.count() !== 1 || !(await vaultForm.isVisible())) throw new Error("Promotional Download Vault form is missing");
+  if (await page.locator("#vaultEmail").getAttribute("type") !== "email") throw new Error("Vault email field must use email validation");
+  if (await page.locator("#vaultMarketing").isChecked()) throw new Error("Optional marketing consent must be unchecked by default");
+  if (await page.locator(".cf-turnstile").count() !== 1) throw new Error("Vault Turnstile challenge is missing");
+
   await cards.first().click();
-  if (!(await explore.isDisabled())) throw new Error("Changing worlds must reset the Explore lock");
   if (!(await cards.first().getAttribute("aria-pressed") === "true")) throw new Error("Selected world is not marked as pressed");
   await page.screenshot({ path: "artifacts/portal-desktop.png", fullPage: true });
 
@@ -54,7 +57,7 @@ try {
     const name = (await card.locator("h3").innerText()).trim();
     const title = (await page.locator("#viewerHeading").innerText()).trim();
     if (name !== title) throw new Error(`World selection mismatch at ${i + 1}: ${name} / ${title}`);
-    if (!(await explore.isDisabled())) throw new Error(`Explore unlocked too early for world ${i + 1}`);
+    if (await page.locator("#enterWorld").count()) throw new Error("Enter World action must not reappear between releases");
     const figureHidden = await protagonist.evaluate(el => el.hidden);
     if (figureHidden !== (i !== 0)) throw new Error(`Protagonist layer leaked across worlds at world ${i + 1}`);
     const blueStage = page.locator("#viewerFrame .blue-passage-stage");
@@ -89,10 +92,8 @@ try {
     if (await rayOfHopeStage.evaluate(el => el.hidden) !== (i !== 15)) throw new Error("Ray Of Hope stage visibility mismatch");
     if (await towerOfPowerStage.evaluate(el => el.hidden) !== (i !== 16)) throw new Error("Tower Of Power stage visibility mismatch");
     if (await intoxicationAlbumStage.evaluate(el => el.hidden) !== (i !== 1)) throw new Error("INTOXICATION album stage visibility mismatch");
-    await enter.click();
-    if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
-    if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
     await explore.click();
+    if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`Explore did not reveal world ${i + 1}`);
     const hint = await page.locator("#viewerHint").innerText();
     if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error(`Explore event did not activate for world ${i + 1}`);
     if (i === 2 && !(await blueStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Blue Passage fire did not awaken on Explore");
@@ -167,7 +168,7 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
   const mobileCards = page.locator("#releaseGrid .release");
   if (await mobileCards.count() !== 17) throw new Error("Mobile catalogue does not contain all 17 worlds");
   const dimensions = await page.evaluate(() => ({
@@ -175,17 +176,17 @@ try {
     document: document.documentElement.scrollWidth
   }));
   if (dimensions.document > dimensions.viewport + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
-  if (!(await mobileCards.first().isVisible())) throw new Error("First release card is not visible on mobile");
+  if (await mobileCards.first().count() !== 1) throw new Error("First release card is missing on mobile");
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
+  if (!(await mobileCards.first().isVisible())) throw new Error("First release card did not appear after entering the portal");
   await mobileCards.first().click();
-  await page.locator("#enterWorld").focus();
+  await page.locator("#exploreWorld").focus();
   await page.keyboard.press("Enter");
-  if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Enter World did not activate from the keyboard");
-  await page.keyboard.press("Tab");
-  if (await page.evaluate(() => document.activeElement?.id) !== "exploreWorld") throw new Error("Explore World is missing from the next keyboard stop");
+  if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Explore World did not reveal the world from the keyboard");
   const portalFocusOutline = await page.locator("#exploreWorld").evaluate(el => getComputedStyle(el).outlineWidth);
   if (portalFocusOutline === "0px") throw new Error("Portal Explore keyboard focus indicator is missing");
-  await page.keyboard.press("Enter");
-  if (!(await page.locator("#viewerHint").innerText()).includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error("Portal Explore did not activate from the keyboard");
+  if (!(await page.locator("#viewerHint").innerText()).includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error("Explore World did not activate its sequence from the keyboard");
   await page.screenshot({ path: "artifacts/portal-mobile.png", fullPage: true });
   for (const width of [320, 360, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -206,15 +207,16 @@ try {
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (!reducedMotion) throw new Error("Reduced-motion preference was not applied");
   await page.locator("#releaseGrid .release").first().click();
   await page.locator("#releaseGrid .release").nth(2).click();
-  await page.locator("#enterWorld").click();
+  await page.locator("#exploreWorld").click();
   const blueReducedFigure = await page.locator("#viewerFrame .blue-passage-stage .figure").getAttribute("src");
   if (!blueReducedFigure?.includes("protagonist-idle-study.svg")) throw new Error("Blue Passage did not switch to a static protagonist in reduced-motion mode");
-  await page.locator("#exploreWorld").click();
   const reducedMotionStageSelectors = [
     null,
     ".intoxication-stage", ".blue-passage-stage", ".vocal-fire-stage", ".blackfire-stage",
@@ -224,12 +226,11 @@ try {
   ];
   for (let i = 1; i < cardCount; i++) {
     await page.locator("#releaseGrid .release").nth(i).click();
-    await page.locator("#enterWorld").click();
+    await page.locator("#exploreWorld").click();
     const stage = page.locator(`#viewerFrame ${reducedMotionStageSelectors[i]}`);
     if (!(await stage.evaluate(el => el.classList.contains("is-reduced-motion")))) {
       throw new Error(`World ${i + 1} did not receive reduced-motion preference`);
     }
-    await page.locator("#exploreWorld").click();
     if (!(await page.locator("#viewerHint").innerText()).includes("REDUCED-MOTION MODE")) {
       throw new Error(`World ${i + 1} did not preserve its static composition in reduced-motion mode`);
     }
@@ -267,17 +268,18 @@ try {
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-  await page.waitForSelector("#releaseGrid .release", { timeout: 15000 });
+  await page.waitForSelector("#releaseGrid .release", { state: "attached", timeout: 15000 });
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   await page.setViewportSize({ width: 390, height: 844 });
   const throttledSession = await page.context().newCDPSession(page);
   await throttledSession.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   for (let i = 0; i < cardCount; i++) {
     await page.locator("#releaseGrid .release").nth(i).click();
-    await page.locator("#enterWorld").click();
     await page.locator("#exploreWorld").click();
     const hint = await page.locator("#viewerHint").innerText();
     if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) {
-      throw new Error(`World ${i + 1} failed its Enter/Explore interaction under 4x CPU throttling`);
+      throw new Error(`World ${i + 1} failed its Explore interaction under 4x CPU throttling`);
     }
   }
   await throttledSession.detach();
