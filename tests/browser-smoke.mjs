@@ -108,7 +108,8 @@ try {
   if (!(await page.locator("#status").innerText()).includes("REDUCED-MOTION MODE")) throw new Error("INTOXICATION reduced-motion state was not respected");
   if (!(await page.locator("#intoxicationScene .intoxication-stage").evaluate(el => el.classList.contains("is-reduced-motion")))) throw new Error("INTOXICATION adapter did not receive reduced-motion preference");
   console.log("INTOXICATION_STUDY_INTERACTIONS_COMPLETE");
-\n  if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
+
+  if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
 
   console.log(JSON.stringify({
     ok: true,
