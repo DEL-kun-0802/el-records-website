@@ -28,3 +28,12 @@ test("INTOXICATION throne pose has a restrained Explore response", async () => {
   assert.match(source, /\.intoxication-stage\.is-exploring \.throne-arms\{transform:translateY\(-4px\) rotate\(-\.35deg\)\}/);
   assert.match(source, /class="waist-chain"/);
 });
+
+test("INTOXICATION chamber has layered architecture and animated floor reflections", async () => {
+  const source = await readFile(new URL("../scripts/worlds/intoxication.mjs", import.meta.url), "utf8");
+  assert.match(source, /class="architecture-glow"/);
+  assert.match(source, /class="floor-reflection"/);
+  assert.match(source, /@keyframes into-reflection/);
+  assert.match(source, /class="throne-crown"/);
+  assert.match(source, /\.intoxication-stage\.is-exploring \.architecture-glow/);
+});

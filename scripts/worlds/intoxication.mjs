@@ -44,6 +44,13 @@ const sceneMarkup = `
 .intoxication-stage.is-reduced-motion .predator-smile{transition:none!important}
 
 .intoxication-art .light-ripple{opacity:0;transition:opacity .7s ease}
+.intoxication-art .floor-reflection{opacity:.2;transform-origin:600px 550px;animation:into-reflection 9s ease-in-out infinite alternate}
+.intoxication-art .architecture-glow{opacity:.34;transition:opacity 1s ease}
+.intoxication-stage.is-exploring .architecture-glow{opacity:.72}
+.intoxication-stage.is-exploring .floor-reflection{opacity:.62}
+.intoxication-art .throne-crown{transform-origin:600px 155px;animation:into-crown 8s ease-in-out infinite}
+@keyframes into-reflection{from{transform:translateX(-7px) scaleY(.96);opacity:.12}to{transform:translateX(7px) scaleY(1.04);opacity:.28}}
+@keyframes into-crown{0%,100%{filter:drop-shadow(0 0 2px #39c987)}50%{filter:drop-shadow(0 0 9px #39c987)}}
 .intoxication-stage:hover .light-ripple,.intoxication-stage:focus-within .light-ripple,.intoxication-stage.is-exploring .light-ripple{opacity:.75}
 .intoxication-stage.is-paused .intoxication-art *{animation-play-state:paused!important}
 .intoxication-stage.is-reduced-motion .intoxication-art *,
@@ -56,7 +63,7 @@ const sceneMarkup = `
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">A clearly adult fictional Asian succubus with long, straight black hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory, shadow tendrils emerge, converging emerald beams frame the throne and luminous rings awaken beneath it. The room itself appears to answer her. The reveal is supernatural horror, not sexual activity.</desc>
+<desc id="into-desc">A clearly adult fictional Asian woman with long, straight black hair sits in an emerald-lit throne chamber. Her black-and-emerald corset gown has opaque coverage with sheer mesh accents on the outer shoulders and side panels. On Explore, emerald eyes ignite, her expression turns predatory, shadow tendrils emerge, converging beams frame the throne and the reflective floor sigil awakens. The reveal is supernatural horror, not sexual activity.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -71,6 +78,18 @@ const sceneMarkup = `
  <filter id="into-glow"><feGaussianBlur stdDeviation="8"/></filter>
 </defs>
 <!-- The empty, eerie club: architecture, emerald practicals and reflective floor. -->
+<g class="architecture-glow" fill="none" stroke="#277c5a" stroke-width="4">
+ <path d="M245 0V430Q245 455 270 455H350M955 0V430Q955 455 930 455H850" opacity=".52"/>
+ <path d="M285 0V390Q285 420 315 420H365M915 0V390Q915 420 885 420H835" opacity=".32"/>
+ <path d="M0 35H1200M0 48H1200" opacity=".12"/>
+ <path d="M370 0L430 115H770L830 0" stroke="#b79a64" opacity=".22"/>
+ <path d="M395 0L445 95H755L805 0" stroke="#3aa879" opacity=".35"/>
+</g>
+<g class="architecture-glow" fill="#3acb8a" opacity=".25">
+ <path d="M238 170L252 190L238 210L224 190Z"/>
+ <path d="M962 170L976 190L962 210L948 190Z"/>
+ <circle cx="300" cy="300" r="4"/><circle cx="900" cy="300" r="4"/>
+</g>
 <rect width="1200" height="675" fill="url(#into-bg)"/>
 <ellipse cx="600" cy="290" rx="470" ry="340" fill="url(#into-halo)"/>
 <g opacity=".55" stroke="#1c6b4c" fill="none">
@@ -93,7 +112,7 @@ const sceneMarkup = `
 <path d="M0 490Q600 420 1200 490V675H0Z" fill="#020706"/>
 <path d="M0 550Q600 490 1200 550" stroke="#1c8a5e" stroke-width="2" opacity=".35" fill="none"/>
 <path d="M0 610Q600 545 1200 610" stroke="#0e573d" stroke-width="2" opacity=".3" fill="none"/>
-<g class="light-pulse" opacity=".3">
+<g class="floor-reflection" fill="none" stroke-linecap="round">\n <path d="M410 535L330 650M470 525L425 650M790 535L870 650M730 525L775 650" stroke="#31b77a" stroke-width="5" opacity=".34"/>\n <path d="M550 520L520 665M650 520L680 665" stroke="#8be5b5" stroke-width="2" opacity=".22"/>\n</g>\n<g class="light-pulse" opacity=".3">
  <path d="M600 490L340 675H470L600 490L730 675H860Z" fill="#0c8c5b"/>
 </g>
 <!-- The room answers her reveal: converging emerald beams and a waking floor sigil. -->
@@ -121,7 +140,7 @@ const sceneMarkup = `
  <path d="M420 478H780L810 520H390Z" fill="#08271d" stroke="url(#into-gold)" stroke-width="7"/>
  <path d="M430 520L410 625M770 520L790 625" stroke="#8b7045" stroke-width="10"/>
  <path d="M455 625H395M745 625H805" stroke="#9b8151" stroke-width="10"/>
- <path d="M600 150L612 168L600 186L588 168Z" fill="#b6d7aa" opacity=".85"/>
+ <g class="throne-crown"><path d="M600 132L620 164L600 196L580 164Z" fill="#0d5138" stroke="#c8a86c" stroke-width="3"/><path d="M600 144L610 164L600 184L590 164Z" fill="#8cf0bd" opacity=".7"/><circle cx="600" cy="164" r="5" fill="#d9f5d8"/></g>
 </g>
 <!-- The reveal: emerald shadow tendrils bloom behind the throne only after Explore. -->
 <g class="predator-reveal" fill="none" stroke-linecap="round">
