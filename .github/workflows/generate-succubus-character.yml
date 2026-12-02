@@ -1,5 +1,8 @@
 name: Generate Emerald Throne character
 on:
+  push:
+    branches:
+      - feat/generate-emerald-throne-character
   workflow_dispatch:
 permissions:
   contents: read
