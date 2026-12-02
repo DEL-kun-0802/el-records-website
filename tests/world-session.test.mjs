@@ -12,7 +12,7 @@ test("world sessions invalidate pending GLB callbacks", () => {
 });
 
 test("opening and closing a world invalidate callbacks from earlier visits", () => {
-  assert.match(source, /function openWorld\(key,card\)\{worldSession\+\+;/);
+  assert.match(source, /function openWorld\(key,card\)\{(?:delete canvas\.dataset\.[A-Za-z]+;)*worldSession\+\+;/);
   assert.match(source, /function closeWorld\(\)\{worldSession\+\+;/);
 });
 
