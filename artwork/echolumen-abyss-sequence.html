@@ -5,7 +5,7 @@
 @media(max-width:600px){.wrap{padding:14px}.scene{min-height:500px;height:70svh}.walker{height:78%;max-width:88%}.head{align-items:flex-start;flex-direction:column}.controls{bottom:14px}.controls button{padding:12px 13px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 </style></head><body><main class="wrap"><header class="head"><div><div class="eyebrow">EL RECORDS · CINEMATIC WORLD STUDY</div><h1>ECHOLUMEN</h1><p>THE ABYSS IS AWAKE. THE FIGURE KEEPS WALKING.</p></div><div class="eyebrow">Sequence 01 · The watching dark</div></header>
-<section class="scene" aria-label="Interactive ECHOLUMEN animation study"><canvas id="abyss" aria-hidden="true"></canvas><img class="walker" src="./protagonist-walk-cycle.svg" alt="Hooded protagonist walking through the Abyss"><div class="shade"></div><div class="status" id="status" aria-live="polite">THE EYES ARE STILL CLOSED</div><div class="controls"><button id="open">Awaken the eyes</button><button id="explore">Explore · Bleed the Abyss</button><button id="reset">Reset scene</button></div></section>
+<section class="scene" aria-label="Interactive ECHOLUMEN animation study"><canvas id="abyss" aria-hidden="true"></canvas><img class="walker" src="./protagonist-walk-cycle.svg" alt="Hooded protagonist walking through the Abyss"><div class="shade"></div><div class="status" id="status" aria-live="polite">THE EYES ARE STILL CLOSED</div><div class="controls"><button id="open">Replay awakening</button><button id="explore">Explore · Bleed the Abyss</button><button id="reset">Reset scene</button></div></section>
 <footer class="foot"><span>Concept prototype · Procedural eye field · No audio</span><span>Not yet integrated into the live portal</span></footer></main>
 <script>
 const canvas=document.getElementById('abyss'),ctx=canvas.getContext('2d'),scene=document.querySelector('.scene'),status=document.getElementById('status');
@@ -32,5 +32,5 @@ document.getElementById('explore').addEventListener('click',explore);
 document.getElementById('reset').addEventListener('click',reset);
 window.addEventListener('resize',resize);
 reduceMotion.addEventListener?.('change',render);
-seedEyes();resize();render();
+seedEyes();resize();awaken();
 </script></body></html>
