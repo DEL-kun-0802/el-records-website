@@ -3,8 +3,10 @@ on:
   push:
     branches:
       - feat/generate-emerald-throne-character
-    paths-ignore:
-      - assets/characters/**
+    paths:
+      - .github/workflows/generate-succubus-character.yml
+      - character-generation/emerald-throne.params.json
+      - scripts/optimize_character_glb.py
   workflow_dispatch:
 permissions:
   contents: write
