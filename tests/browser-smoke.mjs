@@ -55,12 +55,18 @@ try {
     if (!(await explore.isDisabled())) throw new Error(`Explore unlocked too early for world ${i + 1}`);
     const figureHidden = await protagonist.evaluate(el => el.hidden);
     if (figureHidden !== (i !== 0)) throw new Error(`Protagonist layer leaked across worlds at world ${i + 1}`);
+    const blueStage = page.locator("#viewerFrame .blue-passage-stage");
+    const redStage = page.locator("#viewerFrame .vocal-fire-stage");
+    if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
+    if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
     await explore.click();
     const hint = await page.locator("#viewerHint").innerText();
     if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error(`Explore event did not activate for world ${i + 1}`);
+    if (i === 2 && !(await blueStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Blue Passage fire did not awaken on Explore");
+    if (i === 3 && !(await redStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Vocals Realms spiral did not awaken on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");
@@ -110,7 +116,10 @@ try {
   const reducedMotion = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   if (!reducedMotion) throw new Error("Reduced-motion preference was not applied");
   await page.locator("#releaseGrid .release").first().click();
+  await page.locator("#releaseGrid .release").nth(2).click();
   await page.locator("#enterWorld").click();
+  const blueReducedFigure = await page.locator("#viewerFrame .blue-passage-stage .figure").getAttribute("src");
+  if (!blueReducedFigure?.includes("protagonist-idle-study.svg")) throw new Error("Blue Passage did not switch to a static protagonist in reduced-motion mode");
   await page.locator("#exploreWorld").click();
 
   await page.emulateMedia({ reducedMotion: "no-preference" });

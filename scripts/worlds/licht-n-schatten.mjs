@@ -105,6 +105,7 @@ export function createBluePassageAdapter(container) {
       stage.classList.toggle("is-reduced-motion", reducedMotion);
       figure.src = reducedMotion ? "./artwork/protagonist-idle-study.svg" : "./artwork/protagonist-walk-cycle.svg";
     },
+    setVisible(value) { if (!destroyed) stage.hidden = !value; },
     isActive() { return false; },
     destroy() { if (!destroyed) { destroyed = true; stage.remove(); } }
   });

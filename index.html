@@ -49,6 +49,8 @@ footer{padding:28px 5vw;border-top:1px solid var(--line);display:flex;justify-co
 <script type="module">
 import { createSceneController } from "./scripts/scene-runtime.mjs";
 import { createEcholumenAdapter } from "./scripts/worlds/echolumen.mjs";
+import { createBluePassageAdapter } from "./scripts/worlds/licht-n-schatten.mjs";
+import { createVocalRealmsAdapter } from "./scripts/worlds/licht-n-schatten-vocal-realms.mjs";
 const releases=[
 {id:"echolumen",name:"ECHOLUMEN",type:"Album",tag:"The watching Abyss",desc:"A hooded figure walks through the Abyss as millions of eyes open around him. On Explore, every eye bleeds into the dark.",scene:"eyes",action:"eyes"},
 {id:"intoxication-album",name:"INTOXICATION",type:"Album",tag:"Emerald temptation",desc:"An adult Asian succubus sits in an eerie emerald nightclub. On Explore, she shifts into a confident, provocative seated pose.",scene:"club",action:"seduce"},
@@ -229,16 +231,28 @@ function drawScene(canvas,r,now,full,explore=false){
  c.fillStyle="#ffffff12";c.fillRect(0,0,w,1);c.fillRect(0,h-1,w,1);
 }
 const echolumenAdapter=createEcholumenAdapter(hero,{container:frame});
+const bluePassageAdapter=createBluePassageAdapter(frame);
+const vocalRealmsAdapter=createVocalRealmsAdapter(frame);
+const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter};
+Object.values(specialAdapters).forEach(adapter=>adapter.setVisible(false));
 const sharedHeroAdapter={
- resize(size){if(selected.id==="echolumen")echolumenAdapter.resize(size);},
- render(frameState){echolumenAdapter.setVisible(selected.id==="echolumen");if(selected.id==="echolumen")echolumenAdapter.render(frameState);else drawScene(hero,selected,frameState.time||performance.now(),revealed,explored);},
- play(){if(selected.id==="echolumen"&&revealed)echolumenAdapter.play();},
- pause(){if(selected.id==="echolumen")echolumenAdapter.pause();},
- explore(){if(selected.id==="echolumen")echolumenAdapter.explore();else{explored=true;start=performance.now();}},
- reset(){explored=false;start=performance.now();if(selected.id==="echolumen")echolumenAdapter.reset();},
- setReducedMotion(value){if(selected.id==="echolumen")echolumenAdapter.setReducedMotion(value);},
- isActive(){return selected.id==="echolumen"?echolumenAdapter.isActive():true;},
- destroy(){echolumenAdapter.destroy();}
+ resize(size){const special=specialAdapters[selected.id];if(special)special.resize(size);else if(selected.id==="echolumen")echolumenAdapter.resize(size);},
+ render(frameState){
+  const special=specialAdapters[selected.id];
+  echolumenAdapter.setVisible(selected.id==="echolumen");
+  Object.entries(specialAdapters).forEach(([id,adapter])=>adapter.setVisible(id===selected.id));
+  hero.style.visibility=special?"hidden":"visible";
+  if(special)return;
+  if(selected.id==="echolumen")echolumenAdapter.render(frameState);
+  else drawScene(hero,selected,frameState.time||performance.now(),revealed,explored);
+ },
+ play(){const special=specialAdapters[selected.id];if(special&&revealed)special.play();else if(selected.id==="echolumen"&&revealed)echolumenAdapter.play();},
+ pause(){echolumenAdapter.pause();Object.values(specialAdapters).forEach(adapter=>adapter.pause());},
+ explore(){const special=specialAdapters[selected.id];if(special){special.explore();return;}if(selected.id==="echolumen")echolumenAdapter.explore();else{explored=true;start=performance.now();}},
+ reset(){explored=false;start=performance.now();echolumenAdapter.reset();Object.values(specialAdapters).forEach(adapter=>adapter.reset());},
+ setReducedMotion(value){echolumenAdapter.setReducedMotion(value);Object.values(specialAdapters).forEach(adapter=>adapter.setReducedMotion(value));},
+ isActive(){const special=specialAdapters[selected.id];return special?special.isActive():selected.id==="echolumen"?echolumenAdapter.isActive():true;},
+ destroy(){echolumenAdapter.destroy();Object.values(specialAdapters).forEach(adapter=>adapter.destroy());}
 };
 heroController=createSceneController(frame,sharedHeroAdapter,{pixelRatioCap:1.5});
 function stopLoop(){heroController.pause()}
