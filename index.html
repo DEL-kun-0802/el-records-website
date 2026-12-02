@@ -88,6 +88,8 @@ const releases=[
 ];
 const tracks=["Behind This Door","Schatten","Come and Torment Me","Loneliness","After Dawn","In Darkness","Losing Myself","Lusty Desires","Fakes","Let Me Die","Close Death","Another Dream","One Sided","Texts","Her Spell","Lonely Princess","Lonely Prince","No Love","Dark Surgeon","Joker","Where It Waits","Last Night","Fading Remorse","Acceptance","Midnight Dance","Memories","Resolution (Licht)","Melancholy Melody","Light In The Shadows","Fractured"];
 const grid=document.getElementById("releaseGrid"),hero=document.getElementById("heroScene"),frame=document.getElementById("viewerFrame");let selected=releases[0],revealed=false,explored=false,raf=0,start=performance.now(),heroController=null;
+// Release-day gate: keep every Spotify embed disabled until 8 December 2026.
+const ENABLE_WORLD_SPOTIFY_SNIPPETS = false;
 const worldSpotifyAlbums={
  "intoxication-album":"7z7nK6fEQHTbTR79eeWQHg",
  "alt-world":"6HaN1j8YHGqflzEq0znG8l",
@@ -113,7 +115,7 @@ function hideWorldSnippet(){
 }
 function showWorldSnippet(release){
  hideWorldSnippet();
- if(!release||release.id==="echolumen")return;
+ if(!ENABLE_WORLD_SPOTIFY_SNIPPETS||!release||release.id==="echolumen")return;
  const albumId=worldSpotifyAlbums[release.id];
  if(!albumId)return;
  const panel=document.getElementById("worldSnippet"),player=document.getElementById("worldSnippetPlayer");
