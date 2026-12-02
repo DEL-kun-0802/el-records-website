@@ -38,8 +38,12 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
     if (i === 0) {
       await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterAsset === "succubus", null, { timeout: 20000 });
+  const mobileReviewShot = await page.screenshot({ type: "jpeg", quality: 62 });
+  console.log("SUCCUBUS_MOBILE_REVIEW:" + mobileReviewShot.toString("base64"));
       const clips = await page.locator("#worldCanvas").evaluate(el => ({ idle: el.dataset.characterIdleClip, greeting: el.dataset.characterGreetingClip }));
       if (clips.idle !== "Sit idle (chair)" || clips.greeting !== "Wave") throw new Error(`Unexpected Succubus clips: ${JSON.stringify(clips)}`);
+      const reviewShot = await page.screenshot({ type: "jpeg", quality: 62 });
+      console.log("SUCCUBUS_DESKTOP_REVIEW:" + reviewShot.toString("base64"));
     }
     const canvas = await page.locator("#worldCanvas").boundingBox();
     if (!canvas || canvas.width < 100 || canvas.height < 100) throw new Error(`World ${i + 1} did not create a visible 3D canvas`);
