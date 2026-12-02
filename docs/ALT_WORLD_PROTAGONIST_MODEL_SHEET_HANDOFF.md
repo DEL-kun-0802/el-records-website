@@ -78,3 +78,28 @@ A separate 2–4 second walk cycle follows after the idle test is approved. The 
 ## Integration boundary
 
 Do not replace the live procedural scenes with the concept art or model sheet. Integrate only finished, consistent, layered artwork after it passes the acceptance checklist and desktop/mobile performance checks. Keep the current live portal and Download Vault intact throughout production.
+
+
+## Prototype milestone — motion and world test
+
+Two additional isolated prototypes have been added to `artwork/`:
+
+- `protagonist-walk-cycle.svg`: a looping forward-walk study with counter-phase legs and arms, torso bounce, coat-panel movement and pendant sway.
+- `echolumen-abyss-sequence.html`: an interactive scene study with a procedural field of 190 independently timed eyes. “Awaken the eyes” opens them progressively; “Explore · Bleed the Abyss” adds crimson tear trails; Reset returns the scene to its closed-eye state.
+
+These studies demonstrate timing and atmosphere, not a final production rig. The eye field is a procedural visual approximation of “millions” of eyes; it does not literally render millions of individual objects. The walking SVG uses simplified vector anatomy and requires a proper artist pass before hero-quality release use.
+
+### Review links
+
+- [Idle animation preview](../artwork/protagonist-idle-study.html)
+- [Walking cycle SVG](../artwork/protagonist-walk-cycle.svg)
+- [ECHOLUMEN Abyss interactive study](../artwork/echolumen-abyss-sequence.html)
+
+### Next acceptance gates
+
+1. Approve head, face, beard, hood and body proportions against a clean orthographic model sheet.
+2. Replace simplified vector anatomy with clean, separated production artwork.
+3. Refine the walk into contact, down, passing and up poses with foot locking and believable coat follow-through.
+4. Add a dedicated Explore transition with controlled timing and blood-flow direction.
+5. Test the final layered art on narrow mobile and desktop viewports, including reduced-motion mode.
+6. Only then integrate the approved assets into the live portal.
