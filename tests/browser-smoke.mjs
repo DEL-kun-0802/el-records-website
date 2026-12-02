@@ -186,6 +186,25 @@ try {
   const blueReducedFigure = await page.locator("#viewerFrame .blue-passage-stage .figure").getAttribute("src");
   if (!blueReducedFigure?.includes("protagonist-idle-study.svg")) throw new Error("Blue Passage did not switch to a static protagonist in reduced-motion mode");
   await page.locator("#exploreWorld").click();
+  const reducedMotionStageSelectors = [
+    null,
+    ".intoxication-stage", ".blue-passage-stage", ".vocal-fire-stage", ".blackfire-stage",
+    ".glitch-stage", ".lost-lovers-stage", ".fractured-stage", ".night-waves-stage",
+    ".moth-flame-stage", ".intox-single-stage", ".impersonation-stage", ".final-message-stage",
+    ".era-stage", ".lost-grave-stage", ".ray-hope-stage", ".tower-power-stage"
+  ];
+  for (let i = 1; i < cardCount; i++) {
+    await page.locator("#releaseGrid .release").nth(i).click();
+    await page.locator("#enterWorld").click();
+    const stage = page.locator(`#viewerFrame ${reducedMotionStageSelectors[i]}`);
+    if (!(await stage.evaluate(el => el.classList.contains("is-reduced-motion")))) {
+      throw new Error(`World ${i + 1} did not receive reduced-motion preference`);
+    }
+    await page.locator("#exploreWorld").click();
+    if (!(await page.locator("#viewerHint").innerText()).includes("REDUCED-MOTION MODE")) {
+      throw new Error(`World ${i + 1} did not preserve its static composition in reduced-motion mode`);
+    }
+  }
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("http://127.0.0.1:4173/artwork/intoxication-world-study.html", { waitUntil: "domcontentloaded" });
