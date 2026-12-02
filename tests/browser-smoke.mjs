@@ -112,6 +112,15 @@ try {
     if (i === 16 && !(await towerOfPowerStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Tower Of Power lightning did not awaken on Explore");
     if (i === 1 && !(await intoxicationAlbumStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION album predator reveal did not activate on Explore");
     if (i === 1) {
+      // The Explore pose fades in over 750ms; wait for the real visual state
+      // instead of sampling opacity during the first frame of the transition.
+      await page.waitForFunction(() => {
+        const stage = document.querySelector("#viewerFrame .intoxication-stage");
+        const legs = stage?.querySelector(".explore-legs");
+        return stage?.classList.contains("is-exploring")
+          && legs
+          && Number.parseFloat(getComputedStyle(legs).opacity) > 0.95;
+      }, null, { timeout: 3000 });
       const seatedCharacter = await intoxicationAlbumStage.evaluate(stage => {
         const visible = selector => {
           const node = stage.querySelector(selector);
