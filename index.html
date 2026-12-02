@@ -240,7 +240,22 @@
     /* RELEASE SCENE ART — original CSS-built worlds, no external image dependency */
     .cover-wrap{isolation:isolate}
     .cover-wrap>img{transition:opacity .7s ease}
-    .cover-wrap.has-scene>img{opacity:0}
+    .cover-wrap.has-scene>img{opacity:.38;filter:blur(7px) saturate(.72) brightness(.62);transform:scale(1.12)}
+    .scene-art[class*="scene-"]{background:linear-gradient(145deg,rgba(3,5,12,.22),rgba(3,4,10,.58))}
+    .scene-art{clip-path:ellipse(0% 0% at 50% 50%);animation:portal-scene-open 1.35s cubic-bezier(.16,.8,.2,1) forwards}
+    .scene-art::after{pointer-events:none}
+    @keyframes portal-scene-open{0%{clip-path:ellipse(0% 0% at 50% 50%);filter:brightness(2.2)}65%{clip-path:ellipse(78% 92% at 50% 50%);filter:brightness(1.2)}100%{clip-path:ellipse(150% 150% at 50% 50%);filter:brightness(1)}}
+    .scene-portal-ring{position:absolute;z-index:4;left:50%;top:50%;width:12%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--scene2);border-radius:50%;box-shadow:0 0 18px var(--scene),inset 0 0 18px var(--scene);opacity:0;animation:portal-ring-open 1.1s ease-out forwards}
+    @keyframes portal-ring-open{0%{width:8%;opacity:1;box-shadow:0 0 10px var(--scene),inset 0 0 10px var(--scene)}70%{opacity:.8}100%{width:190%;opacity:0}}
+    .scene-mirror{--scene:#a8b7c9;--scene2:#f0f5ff;background:linear-gradient(145deg,rgba(8,12,22,.22),rgba(2,3,8,.62))}
+    .scene-mirror .scene-figure{left:50%;width:30%;height:66%;bottom:12%;filter:drop-shadow(0 0 18px #f33)}
+    .scene-mirror .scene-figure .head{background:radial-gradient(ellipse at 50% 48%,#8b101c 0 12%,#09070d 44%,#c4d0df 48%,#252a36 60%,#05060a 72%)}
+    .scene-mirror .scene-figure .head::after{content:"";position:absolute;left:25%;right:25%;top:52%;height:4px;background:#ff1e39;box-shadow:0 0 15px #ff1e39}
+    .scene-mirror .mirror-frame{position:absolute;z-index:3;left:20%;top:10%;width:60%;height:78%;border:8px solid #7c8798;border-radius:48% 48% 8% 8%;clip-path:polygon(50% 0,100% 12%,92% 100%,8% 100%,0 12%);box-shadow:0 0 20px #a7c5e8,inset 0 0 22px #8aa0bd}
+    .scene-mirror .mirror-glass{position:absolute;z-index:2;left:25%;top:14%;width:50%;height:70%;border-radius:48% 48% 8% 8%;background:linear-gradient(130deg,rgba(218,235,255,.34),rgba(20,27,44,.25) 40%,rgba(150,12,34,.36));clip-path:polygon(50% 0,100% 12%,92% 100%,8% 100%,0 12%)}
+    .scene-mirror .mirror-shard{position:absolute;z-index:4;inset:12% 18%;background:linear-gradient(135deg,transparent 45%,rgba(255,255,255,.9) 46%,transparent 48%);clip-path:polygon(49% 0,56% 34%,100% 52%,58% 59%,48% 100%,41% 61%,0 45%,40% 38%);filter:drop-shadow(0 0 7px #d9e9ff)}
+    .scene-mirror .scene-glitch{opacity:.58}
+    @media(prefers-reduced-motion:reduce){.scene-art{clip-path:none;animation:none}.scene-portal-ring{display:none}}
     .scene-art{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:1;background:#08090d;--scene:#39b879;--scene2:#a7ffd0}
     .scene-art::before,.scene-art::after{content:"";position:absolute;inset:-20%;pointer-events:none}
     .scene-art::before{z-index:0;background:radial-gradient(ellipse at 50% 75%,var(--scene) 0,transparent 42%),linear-gradient(160deg,transparent 25%,rgba(0,0,0,.75));opacity:.42;animation:scene-breathe 8s ease-in-out infinite alternate}
@@ -732,6 +747,7 @@
         { match: "data-search^='soul city radio edit'", key: "club", label: "Emerald after-hours" },
         { match: "data-search^='night waves'", key: "synth", label: "Drive into the sun" },
         { match: "data-search^='intoxication single'", key: "skulls", label: "Two worlds collide" },
+        { match: "data-search^='impersonation single'", key: "mirror", label: "The face behind the reflection" },
         { match: "data-search^='final message'", key: "road", label: "Reality severed" },
         { match: "data-search^='the seventh eye'", key: "eye", label: "The seventh eye opens" },
         { match: "data-search^='lost grave'", key: "grave", label: "The graveyard" },
@@ -750,6 +766,7 @@
         if (["blueflame","redflame","darkflame","thunder"].includes(key)) objects += '<div class="scene-flames"></div>';
         if (key === "succubus") objects += '<div class="scene-flames"></div>';
         if (key === "memory" || key === "abyss") objects += '<div class="scene-cross"></div>';
+        if (key === "mirror") objects += '<div class="mirror-frame"></div><div class="mirror-glass"></div><div class="mirror-shard"></div><div class="scene-glitch"></div>';
         if (key === "eye") objects += '<div class="scene-eye"></div>';
         if (key === "synth") objects += '<div class="scene-car"></div>';
         if (key === "skulls") objects += '<div class="scene-skull one"></div><div class="scene-skull two"></div>';
@@ -761,7 +778,7 @@
         if (key === "collapse") objects += '<div class="scene-glitch"></div>';
         if (key === "club") objects += '<div class="scene-lightning"></div>';
         if (key === "hope") objects += '<div class="scene-lightning"></div>';
-        return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '"><div class="scene-stars"></div>' + objects + '<span class="scene-caption">' + label + '</span></div>';
+        return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '"><div class="scene-portal-ring"></div><div class="scene-stars"></div>' + objects + '<span class="scene-caption">' + label + '</span></div>';
       };
       sceneSpecs.forEach((spec) => {
         const card = document.querySelector(".release-card[" + spec.match + "]");
