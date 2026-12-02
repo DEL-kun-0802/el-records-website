@@ -70,7 +70,7 @@ For every size:
 
 ## 7. Release evidence
 
-Before any scene is integrated into the live portal, attach:
+The scenes are integrated on the feature branch but are not deployed to the live portal. Before production release, attach:
 - [ ] Desktop recording showing entry, idle, Explore and exit.
 - [ ] Mobile recording showing the same path.
 - [ ] Reduced-motion verification.
@@ -91,4 +91,4 @@ Before any scene is integrated into the live portal, attach:
 
 ## Current status
 
-The branch contains design and interaction studies only. This checklist is a release gate, not a claim that these checks have already passed. The live portal remains unchanged until the artwork, responsive behaviour and QA evidence are approved.
+The feature branch contains the complete 17-world 2D scene implementation and automated regression coverage. The browser smoke suite has passed all 17 world selections, mobile layout and interactions, reduced-motion checks across the 16 special adapters, accessible scene-image checks, external SVG asset checks, the INTOXICATION study interactions and a 4× CPU-throttled mobile pass. The Node suite has passed all 59 tests. These automated results do not replace final art-direction approval, keyboard-only review across every scene, or performance measurements on physical low-end devices. The live portal remains unchanged until review and explicit release approval.

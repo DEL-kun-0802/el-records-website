@@ -1,7 +1,7 @@
 # INTOXICATION — Cinematic World Interaction Brief
 
 ## Purpose
-Define the visual and interaction direction for the INTOXICATION album world before production artwork or portal integration begins.
+Record the visual and interaction direction for the INTOXICATION album world, from its concept study through feature-branch integration and production approval.
 
 ## Core scene
 - A clearly adult, fictional Asian succubus sits in a dim, eerie green club environment.
@@ -45,7 +45,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 - [ ] Keyboard focus and reduced-motion states work.
 - [ ] Hidden-tab pause/resume does not create duplicate loops.
 - [ ] Scene tested on small phone, standard phone, tablet and desktop widths.
-- [ ] Final artwork and animation layers approved before portal integration.
+- [ ] Final artwork and animation layers approved before production release.
 
 ## Current study status
 
@@ -58,4 +58,4 @@ A first isolated vector scene study now exists:
 
 The concept depicts a clearly adult fictional woman with long, straight, glossy black hair and a clean centre part, no horns, and a fitted black-and-emerald corset gown. The shoulders and legs are exposed; translucent mesh is restricted to outer shoulder and side panels, while the bust, torso lining and intimate areas remain opaque. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, layered art-deco wall architecture, haze, a crowned emerald throne, animated floor reflections and restrained light motes are separate visual layers. The throne crown carries a slow glow, and the wall architecture brightens subtly during Explore. The Explore reveal adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop. A subtle throne-arm posture shift and waist-chain highlight reinforce the transition without sexual-action animation.
 
-This is still a concept study, not approved production character artwork. The front, three-quarter, profile and costume-detail views now exist as a preliminary vector sheet, but they are not yet approved production artwork; facial likeness, anatomy, costume tailoring and mobile-safe crops still require review. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.
+This is still a concept study, not approved production character artwork. The front, three-quarter, profile and costume-detail views now exist as a preliminary vector sheet, but they are not yet approved production artwork; facial likeness, anatomy, costume tailoring and mobile-safe crops still require review. The scene is integrated into the homepage on the feature branch as its own album world, separate from the INTOXICATION single; it is not deployed to the live portal. The automated browser suite verifies its reduced-motion state, six-width overflow, pose reset and keyboard focus. Production acceptance gates remain open until the final artwork and responsive crops are reviewed.
