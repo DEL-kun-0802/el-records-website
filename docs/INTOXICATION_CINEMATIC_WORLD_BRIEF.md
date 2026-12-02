@@ -19,7 +19,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 ## Character continuity
 - This is a separate character design, not the ALT WORLD hooded protagonist.
 - No horns, no forced resemblance to the protagonist, and no identity crossover.
-- Keep adult facial proportions and a mature, self-possessed expression.
+- Keep adult facial proportions and a mature, self-possessed expression.\n- Hair direction: long, straight, glossy black hair with a clean centre part and controlled face-framing strands. Use broad styling cues only; do not reproduce the face or identifiable likeness of a real person.
 - Establish a character sheet before animating: front, three-quarter, profile, costume details and neutral seated pose.
 
 ## Camera and composition
@@ -51,6 +51,6 @@ An initial character-sheet vector study now accompanies the isolated scene study
 - `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
 - `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
 
-The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers. The Explore reveal now adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop.
+The concept depicts a clearly adult fictional woman with long, straight, glossy black hair with a clean centre part, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers. The Explore reveal now adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop.
 
 This is still a concept study, not approved production character artwork. The front, three-quarter, profile and costume-detail views now exist as a preliminary vector sheet, but they are not yet approved production artwork; facial likeness, anatomy, costume tailoring and mobile-safe crops still require review. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.

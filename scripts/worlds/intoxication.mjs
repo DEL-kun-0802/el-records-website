@@ -7,7 +7,7 @@ const sceneMarkup = `
 .intoxication-art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .intoxication-art .haze{animation:into-haze 12s ease-in-out infinite alternate}
 .intoxication-art .light-pulse{animation:into-pulse 7s ease-in-out infinite}
-.intoxication-art .hair-sway{transform-origin:600px 260px;animation:into-hair 6s ease-in-out infinite}
+.intoxication-art .hair-sway{transform-origin:600px 260px;animation:into-hair 8s ease-in-out infinite}
 .intoxication-art .breathing{transform-origin:600px 390px;animation:into-breathe 4.8s ease-in-out infinite}
 .intoxication-art .idle-legs,.intoxication-art .explore-legs{transition:opacity .75s ease,transform .75s ease;transform-origin:600px 450px}
 .intoxication-art .explore-legs{opacity:0;transform:translateY(8px) scale(.985)}
@@ -47,12 +47,12 @@ const sceneMarkup = `
 .intoxication-stage.is-reduced-motion .intoxication-art *:after{animation:none!important;transition:none!important}
 @keyframes into-haze{from{transform:translateX(-16px);opacity:.42}to{transform:translateX(20px);opacity:.7}}
 @keyframes into-pulse{0%,100%{opacity:.45}50%{opacity:.82}}
-@keyframes into-hair{0%,100%{transform:rotate(-.4deg)}50%{transform:rotate(.5deg)}}
+@keyframes into-hair{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
 @keyframes into-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
 <title id="into-title">INTOXICATION — The Emerald Room</title>
-<desc id="into-desc">A clearly adult fictional Asian succubus with long dark hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory, shadow tendrils emerge, converging emerald beams frame the throne and luminous rings awaken beneath it. The room itself appears to answer her. The reveal is supernatural horror, not sexual activity.</desc>
+<desc id="into-desc">A clearly adult fictional Asian succubus with long, straight black hair sits on an ornate emerald throne in a dim green-lit club. She has no horns and wears a daring, opaque off-shoulder corset look with a plunging neckline and high slit, revealing shoulders, upper chest and legs, with coordinated opaque black high-cut briefs visible as part of the fashion look; no nudity. On Explore, emerald eyes ignite, her smile turns predatory, shadow tendrils emerge, converging emerald beams frame the throne and luminous rings awaken beneath it. The room itself appears to answer her. The reveal is supernatural horror, not sexual activity.</desc>
 <defs>
  <linearGradient id="into-bg" x2="0" y2="1"><stop stop-color="#020a08"/><stop offset=".55" stop-color="#061b13"/><stop offset="1" stop-color="#020605"/></linearGradient>
  <radialGradient id="into-halo"><stop stop-color="#168b5b" stop-opacity=".5"/><stop offset="1" stop-color="#06110d" stop-opacity="0"/></radialGradient>
@@ -129,7 +129,8 @@ const sceneMarkup = `
 <!-- Adult woman: no horns, fully opaque high-fashion outfit, composed expression. -->
 <g class="breathing">
  <g class="hair-sway">
-  <path d="M510 260Q485 175 545 145Q600 112 655 145Q715 185 688 285L720 440Q680 485 650 425L645 280H555L548 430Q515 475 480 430Z" fill="url(#into-hair)" stroke="#25252c" stroke-width="5"/>
+  <path d="M520 255Q505 150 555 130Q600 108 645 130Q695 150 680 255L695 440Q680 470 657 440L646 270H554L543 440Q520 470 505 440Z" fill="url(#into-hair)" stroke="#25252c" stroke-width="5"/>
+  <path d="M600 128Q595 180 600 230M535 205L530 420M665 205L670 420" stroke="#625a65" stroke-width="3" opacity=".42" fill="none"/>
   <path d="M535 210Q520 280 535 370M665 205Q690 285 670 390" stroke="#5a555d" stroke-width="5" opacity=".35" fill="none"/>
  </g>
  <g class="gaze">

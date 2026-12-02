@@ -18,8 +18,9 @@
  <g transform="translate(70 190)">
   <text x="145" y="0" fill="#8ed9ac" font-family="Arial" font-size="16" text-anchor="middle" letter-spacing="3">01 / FRONT</text>
   <ellipse cx="145" cy="625" rx="95" ry="13" fill="#0a2b1d"/>
-  <!-- hair silhouette -->
-  <path d="M82 175Q70 90 145 85Q220 90 210 180L224 480Q210 530 190 490L185 270H105L100 490Q70 530 60 480Z" fill="url(#hair)" stroke="#37323b" stroke-width="3"/>
+  <!-- sleek, straight centre-parted hair falling in clean vertical lengths -->
+  <path d="M97 165Q88 92 145 88Q202 92 193 165L207 492Q194 516 180 492L174 265H116L110 492Q96 516 83 492Z" fill="url(#hair)" stroke="#37323b" stroke-width="3"/>
+  <path d="M145 100Q142 130 145 165M105 188L101 460M185 188L189 460" stroke="#756a74" stroke-width="2" opacity=".42" fill="none"/>
   <!-- legs -->
   <path d="M112 420L108 565L95 625H128L145 485L160 625H194L175 565L180 420Z" fill="url(#skin)"/>
   <!-- dress body -->
@@ -37,7 +38,7 @@
   <path d="M106 168Q121 156 135 169M155 169Q170 156 184 168" fill="none" stroke="#34272a" stroke-width="5"/>
   <path d="M111 182Q124 190 136 182M154 182Q166 190 179 182" fill="none" stroke="#161519" stroke-width="3"/>
   <path d="M145 183L140 201L148 203M132 219Q145 226 158 219" fill="none" stroke="#884f49" stroke-width="2"/>
-  <path d="M100 145Q82 210 95 300M190 145Q208 210 195 300" stroke="#18161d" stroke-width="17" fill="none"/>
+  <path d="M99 145Q94 220 101 310M191 145Q196 220 189 310" stroke="#18161d" stroke-width="18" fill="none"/>
   <path d="M110 290Q145 307 180 290" fill="none" stroke="#bd956f" stroke-width="2" opacity=".5"/>
   <path d="M145 272L151 281L145 290L139 281Z" fill="url(#gold)"/>
  </g>
@@ -55,7 +56,7 @@
   <path d="M98 565L84 625H135L155 500L175 625H215L194 565" fill="none" stroke="#080b0b" stroke-width="15"/>
   <path d="M139 210V245Q153 260 168 242V210Z" fill="url(#skin)"/>
   <path d="M105 174Q102 108 155 106Q205 115 194 183Q186 220 150 230Q115 215 105 174Z" fill="url(#skin)"/>
-  <path d="M100 180Q84 100 155 90Q215 105 203 195Q185 155 163 146Q130 145 100 180Z" fill="url(#hair)"/>
+  <path d="M100 180Q92 100 155 90Q215 100 203 195Q184 150 155 145Q127 145 100 180Z" fill="url(#hair)"/><path d="M155 95L155 155" stroke="#756a74" stroke-width="2" opacity=".45"/>
   <path d="M119 177Q133 166 144 178M163 176L181 181" stroke="#241d22" stroke-width="5" fill="none"/>
   <path d="M124 190Q136 197 146 190M165 190L177 191" stroke="#141419" stroke-width="3" fill="none"/>
   <path d="M154 190L150 205L158 207M144 220Q157 224 169 214" fill="none" stroke="#884f49" stroke-width="2"/>
