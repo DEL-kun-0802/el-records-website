@@ -190,8 +190,8 @@
       transition:opacity 1s ease,background 1.2s ease;opacity:1
     }
     #portalCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.48}
-    header,.topbar,main,footer{position:relative;z-index:1}
-    .topbar{background:rgba(9,7,9,.78);transition:background 1s ease,border-color 1s ease}
+    header,main,footer{position:relative;z-index:1}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(9,7,9,.78);transition:background 1s ease,border-color 1s ease}
     .portal-intro{
       position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;
       padding:28px;background:
@@ -670,7 +670,8 @@
             player.className = "spotify-embed";
             player.loading = "lazy";
             player.title = "Spotify player — " + normalizeTitle(card);
-            player.src = "https://open.spotify.com/embed/album/" + match[1] + "?utm_source=generator&theme=0";
+            player.dataset.src = "https://open.spotify.com/embed/album/" + match[1] + "?utm_source=generator&theme=0";
+            details.addEventListener("toggle", () => { if (details.open && !player.src) player.src = player.dataset.src; });
             player.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
             player.setAttribute("frameborder", "0");
             player.setAttribute("allowfullscreen", "");
