@@ -1,0 +1,89 @@
+name: Generate Emerald Throne character
+on:
+  push:
+    branches:
+      - feat/generate-emerald-throne-character
+      - integration/emerald-throne-runtime
+    paths:
+      - .github/workflows/generate-succubus-character.yml
+      - character-generation/emerald-throne.params.json
+      - scripts/optimize_character_glb.py
+      - tests/test_optimize_character_glb.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: emerald-throne-character-generation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out EL Records website
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check out pinned Ara 3D Gen source
+        uses: actions/checkout@v4
+        with:
+          repository: olatunde85/3d-gen
+          ref: 7c9659bab056642ccb79c5bdf5be09067ecb4803
+          path: .tools/ara3dgen
+      - name: Set up pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.19.0 --activate
+      - name: Install Ara dependencies
+        working-directory: .tools/ara3dgen
+        run: pnpm install --no-frozen-lockfile
+      - name: Build CC0 character assets
+        working-directory: .tools/ara3dgen
+        run: pnpm exec tsx scripts/setup-assets.ts
+      - name: Export rigged animated GLB
+        working-directory: .tools/ara3dgen
+        run: |
+          pnpm run export -- --params ../../character-generation/emerald-throne.params.json --formats glb --detail medium --out ../../out
+      - name: Test GLB optimizer
+        run: python -m unittest tests/test_optimize_character_glb.py
+      - name: Optimize character for the website
+        run: |
+          SOURCE="$(find out -maxdepth 1 -name '*.glb' -print -quit)"
+          test -n "$SOURCE"
+          python scripts/optimize_character_glb.py "$SOURCE" assets/characters/succubus.glb
+      - name: Commit optimized character to this feature branch
+        env:
+          TARGET_BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Rebase the generated asset onto the latest branch tip. This also
+          # makes duplicate runs harmless if another run already added the file.
+          for attempt in 1 2 3; do
+            git fetch origin "$TARGET_BRANCH"
+            git reset --mixed FETCH_HEAD
+            git add assets/characters/succubus.glb
+            if git diff --cached --quiet; then
+              echo "The current branch already contains this generated character."
+              exit 0
+            fi
+            git commit -m "assets: add optimized emerald throne character"
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              exit 0
+            fi
+            echo "Push raced with another update; retrying against the latest branch."
+          done
+          echo "Could not push generated character after three attempts."
+          exit 1
+      - name: Upload optimized character
+        uses: actions/upload-artifact@v4
+        with:
+          name: el-records-emerald-throne-character-optimized
+          path: assets/characters/succubus.glb
+          if-no-files-found: error
+          retention-days: 14
