@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">INTOXICATION — Succubus character design study</title>
+<desc id="desc">A clearly adult fictional Asian woman shown in front, three-quarter and profile views, with a face detail and opaque black and emerald corset costume callouts. No horns. Concept-stage vector design sheet.</desc>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101a17"/><stop offset="1" stop-color="#050908"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f0c5a4"/><stop offset="1" stop-color="#b87d62"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#39313a"/><stop offset=".38" stop-color="#101015"/><stop offset="1" stop-color="#030406"/></linearGradient>
+ <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#243b34"/><stop offset=".5" stop-color="#0b1110"/><stop offset="1" stop-color="#020505"/></linearGradient>
+ <linearGradient id="emerald" x2="1" y2="1"><stop stop-color="#7af0b5"/><stop offset="1" stop-color="#075c3d"/></linearGradient>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f0d79b"/><stop offset="1" stop-color="#8c6b35"/></linearGradient>
+ </defs>
+ <rect width="1600" height="1000" fill="url(#bg)"/>
+ <g fill="none" stroke="#2a624a" opacity=".5"><path d="M0 140H1600M0 880H1600"/><path d="M400 150V880M800 150V880M1200 150V880"/></g>
+ <text x="70" y="70" fill="#9be2b9" font-family="Arial,sans-serif" font-size="20" letter-spacing="7">EL RECORDS  /  INTOXICATION</text>
+ <text x="70" y="125" fill="#f2eee5" font-family="Georgia,serif" font-size="48" letter-spacing="5">THE EMERALD SIREN</text>
+ <text x="1530" y="85" fill="#8fa69a" text-anchor="end" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">CHARACTER STUDY 01 · CONCEPT</text>
+ <!-- reusable view figures, each drawn with consistent proportions -->
+ <g transform="translate(70 190)">
+  <text x="145" y="0" fill="#8ed9ac" font-family="Arial" font-size="16" text-anchor="middle" letter-spacing="3">01 / FRONT</text>
+  <ellipse cx="145" cy="625" rx="95" ry="13" fill="#0a2b1d"/>
+  <!-- hair silhouette -->
+  <path d="M82 175Q70 90 145 85Q220 90 210 180L224 480Q210 530 190 490L185 270H105L100 490Q70 530 60 480Z" fill="url(#hair)" stroke="#37323b" stroke-width="3"/>
+  <!-- legs -->
+  <path d="M112 420L108 565L95 625H128L145 485L160 625H194L175 565L180 420Z" fill="url(#skin)"/>
+  <!-- dress body -->
+  <path d="M108 245Q125 260 145 258Q165 260 182 245L202 410Q180 438 145 438Q110 438 88 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>
+  <path d="M108 246Q126 260 145 260Q164 260 182 246L173 286H117Z" fill="#111a17" stroke="#a8c5ae" stroke-width="2"/>
+  <path d="M108 246L78 270L91 290L120 275M182 246L212 270L199 290L170 275" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M90 410Q145 435 200 410L190 448H100Z" fill="#050909" stroke="#377653" stroke-width="3"/>
+  <path d="M100 447Q145 464 190 447L180 470Q145 484 110 470Z" fill="#080e0c" stroke="#42b981" stroke-width="3"/>
+  <path d="M110 470L96 565M180 470L194 565" stroke="url(#skin)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M96 565L82 625H132L145 500L160 625H210L194 565" fill="none" stroke="#080b0b" stroke-width="15"/>
+  <!-- neck and face -->
+  <path d="M130 210V245Q145 260 160 245V210Z" fill="url(#skin)"/>
+  <ellipse cx="145" cy="175" rx="48" ry="62" fill="url(#skin)"/>
+  <path d="M97 175Q90 95 145 100Q205 100 193 178Q180 145 160 140Q125 138 97 175Z" fill="url(#hair)"/>
+  <path d="M106 168Q121 156 135 169M155 169Q170 156 184 168" fill="none" stroke="#34272a" stroke-width="5"/>
+  <path d="M111 182Q124 190 136 182M154 182Q166 190 179 182" fill="none" stroke="#161519" stroke-width="3"/>
+  <path d="M145 183L140 201L148 203M132 219Q145 226 158 219" fill="none" stroke="#884f49" stroke-width="2"/>
+  <path d="M100 145Q82 210 95 300M190 145Q208 210 195 300" stroke="#18161d" stroke-width="17" fill="none"/>
+  <path d="M110 290Q145 307 180 290" fill="none" stroke="#bd956f" stroke-width="2" opacity=".5"/>
+  <path d="M145 272L151 281L145 290L139 281Z" fill="url(#gold)"/>
+ </g>
+ <g transform="translate(470 190)">
+  <text x="145" y="0" fill="#8ed9ac" font-family="Arial" font-size="16" text-anchor="middle" letter-spacing="3">02 / THREE-QUARTER</text>
+  <ellipse cx="145" cy="625" rx="95" ry="13" fill="#0a2b1d"/>
+  <path d="M105 175Q65 90 145 85Q220 90 210 180L225 480Q210 530 190 490L185 270H115L100 490Q72 530 60 480Z" fill="url(#hair)" stroke="#37323b" stroke-width="3"/>
+  <path d="M132 420L115 565L98 625H132L155 485L175 625H210L185 565L190 420Z" fill="url(#skin)"/>
+  <path d="M115 245Q140 260 164 250L200 410Q176 440 140 438Q105 435 90 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>
+  <path d="M115 245Q138 260 164 250L164 286H125Z" fill="#111a17" stroke="#a8c5ae" stroke-width="2"/>
+  <path d="M115 245L80 280L97 298L130 276M164 250L207 270L195 291L159 278" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M90 410Q145 438 200 410L190 450H100Z" fill="#050909" stroke="#377653" stroke-width="3"/>
+  <path d="M103 449Q145 466 190 448L180 470Q145 484 110 470Z" fill="#080e0c" stroke="#42b981" stroke-width="3"/>
+  <path d="M110 470L98 565M180 470L194 565" stroke="url(#skin)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M98 565L84 625H135L155 500L175 625H215L194 565" fill="none" stroke="#080b0b" stroke-width="15"/>
+  <path d="M139 210V245Q153 260 168 242V210Z" fill="url(#skin)"/>
+  <path d="M105 174Q102 108 155 106Q205 115 194 183Q186 220 150 230Q115 215 105 174Z" fill="url(#skin)"/>
+  <path d="M100 180Q84 100 155 90Q215 105 203 195Q185 155 163 146Q130 145 100 180Z" fill="url(#hair)"/>
+  <path d="M119 177Q133 166 144 178M163 176L181 181" stroke="#241d22" stroke-width="5" fill="none"/>
+  <path d="M124 190Q136 197 146 190M165 190L177 191" stroke="#141419" stroke-width="3" fill="none"/>
+  <path d="M154 190L150 205L158 207M144 220Q157 224 169 214" fill="none" stroke="#884f49" stroke-width="2"/>
+  <path d="M107 145Q90 220 105 300M191 145Q220 240 196 340" stroke="#15141a" stroke-width="17" fill="none"/>
+  <path d="M150 270L157 280L150 290L143 280Z" fill="url(#gold)"/>
+ </g>
+ <g transform="translate(870 190)">
+  <text x="145" y="0" fill="#8ed9ac" font-family="Arial" font-size="16" text-anchor="middle" letter-spacing="3">03 / PROFILE</text>
+  <ellipse cx="145" cy="625" rx="95" ry="13" fill="#0a2b1d"/>
+  <path d="M115 175Q85 95 150 85Q210 95 205 190L225 480Q210 530 190 490L182 270H128L100 490Q75 530 60 480Z" fill="url(#hair)" stroke="#37323b" stroke-width="3"/>
+  <path d="M135 420L120 565L103 625H137L158 485L175 625H210L187 565L190 420Z" fill="url(#skin)"/>
+  <path d="M130 245Q150 260 170 245L205 410Q175 438 140 438Q110 435 95 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>
+  <path d="M130 245Q150 260 170 245L165 286H133Z" fill="#111a17" stroke="#a8c5ae" stroke-width="2"/>
+  <path d="M130 245L95 280L110 298L142 276" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M95 410Q150 438 205 410L195 450H105Z" fill="#050909" stroke="#377653" stroke-width="3"/>
+  <path d="M105 449Q150 466 195 448L185 470Q150 484 115 470Z" fill="#080e0c" stroke="#42b981" stroke-width="3"/>
+  <path d="M115 470L103 565M185 470L198 565" stroke="url(#skin)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M103 565L90 625H140L158 500L175 625H215L198 565" fill="none" stroke="#080b0b" stroke-width="15"/>
+  <path d="M145 210V245Q160 258 175 240V210Z" fill="url(#skin)"/>
+  <path d="M130 120Q188 100 188 165Q190 205 160 225Q135 215 125 180Z" fill="url(#skin)"/>
+  <path d="M125 165Q115 95 165 95Q215 105 205 185Q195 150 180 145Q160 145 125 165Z" fill="url(#hair)"/>
+  <path d="M170 175L187 182L172 187" fill="none" stroke="#241d22" stroke-width="4"/>
+  <path d="M172 197L188 202M166 217Q178 219 186 211" fill="none" stroke="#884f49" stroke-width="2"/>
+  <path d="M128 150Q112 240 125 350M190 150Q215 260 195 390" stroke="#15141a" stroke-width="16" fill="none"/>
+  <path d="M160 270L167 280L160 290L153 280Z" fill="url(#gold)"/>
+ </g>
+ <!-- face and costume callout -->
+ <g transform="translate(1250 190)">
+  <text x="145" y="0" fill="#8ed9ac" font-family="Arial" font-size="16" text-anchor="middle" letter-spacing="3">04 / DETAILS</text>
+  <ellipse cx="145" cy="150" rx="100" ry="112" fill="#08100d" stroke="#347655" stroke-width="2"/>
+  <path d="M90 150Q90 42 145 45Q205 48 200 160Q185 225 145 235Q105 220 90 150Z" fill="url(#skin)"/>
+  <path d="M90 150Q65 45 145 35Q220 45 200 160Q180 100 145 95Q112 100 90 150Z" fill="url(#hair)"/>
+  <path d="M108 145Q125 132 140 145M153 145Q170 132 185 145" stroke="#201b20" stroke-width="5" fill="none"/>
+  <path d="M110 158Q125 166 140 158M153 158Q168 166 183 158" stroke="#121419" stroke-width="3" fill="none"/>
+  <path d="M145 160L139 184L148 186M128 204Q145 214 162 203" stroke="#884f49" stroke-width="3" fill="none"/>
+  <text x="145" y="300" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="15" letter-spacing="2">FACE / MATURE, CALM</text>
+  <rect x="38" y="345" width="214" height="118" rx="12" fill="url(#dress)" stroke="#3a7256" stroke-width="2"/>
+  <path d="M65 370Q145 400 225 370L210 430Q145 455 80 430Z" fill="#080e0c" stroke="#43b981" stroke-width="4"/>
+  <path d="M145 388L155 402L145 416L135 402Z" fill="url(#gold)"/>
+  <text x="145" y="490" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="15" letter-spacing="2">OPAQUE CORSET</text>
+  <rect x="55" y="525" width="180" height="48" rx="7" fill="#080d0c" stroke="#43b981" stroke-width="3"/>
+  <path d="M70 535Q145 550 220 535" stroke="url(#gold)" stroke-width="3" fill="none"/>
+  <text x="145" y="610" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">BLACK / EMERALD TRIM</text>
+  <text x="145" y="640" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">GOLD CENTRE DETAIL</text>
+ </g>
+ <g font-family="Arial,sans-serif" fill="#8fa69a" font-size="14">
+  <text x="70" y="930">DESIGN LANGUAGE: COMPOSED · MATURE · MYSTERIOUS · DANGEROUS</text>
+  <text x="1530" y="930" text-anchor="end">NO HORNS · NO NUDITY · OPAQUE COSTUME</text>
+ </g>
+</svg>

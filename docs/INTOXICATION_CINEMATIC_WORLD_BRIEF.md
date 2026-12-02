@@ -47,10 +47,10 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 
 ## Current study status
 
-A first isolated vector scene study now exists:
+An initial character-sheet vector study now accompanies the isolated scene study:\n- `artwork/intoxication-succubus-character-sheet.svg` — front, three-quarter, profile and face/costume detail views. It is a proportion and styling guide, not final production illustration.\n\nA first isolated vector scene study now exists:
 - `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
 - `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
 
 The concept depicts a clearly adult fictional woman with long dark hair, no horns and revealing, opaque corset styling with exposed shoulders, upper chest and legs, plus coordinated visible black high-cut briefs. The Explore beat changes her seated pose and gaze, then adds glowing emerald eyes, a predatory smile and shadow tendrils to reveal the succubus as a supernatural threat. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers. The Explore reveal now adds converging emerald light beams and a luminous floor-ring motif, so the club environment visibly responds to her rather than remaining a static backdrop.
 
-This is still a concept study, not approved production character artwork. The required front, three-quarter, profile and costume-detail character sheet has not yet been approved. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.
+This is still a concept study, not approved production character artwork. The front, three-quarter, profile and costume-detail views now exist as a preliminary vector sheet, but they are not yet approved production artwork; facial likeness, anatomy, costume tailoring and mobile-safe crops still require review. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.
