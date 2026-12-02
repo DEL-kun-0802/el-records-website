@@ -109,6 +109,7 @@ Do not put secrets, signed URLs, Supabase credentials or vault logic in scene co
 - The main homepage preview in `index.html` now delegates its animation lifecycle to the shared controller.
 - ECHOLUMEN has a dedicated world adapter in `scripts/worlds/echolumen.mjs`, with separate eye-awakening and crimson-tear timelines.
 - The ECHOLUMEN adapter layers the existing protagonist walk-cycle SVG study over the procedural eye field. This is still concept artwork, not final production character animation.
+- INTOXICATION now has a second, isolated layered-SVG adapter and standalone concept study at `scripts/worlds/intoxication.mjs` and `artwork/intoxication-world-study.html`. It is not integrated into the homepage; its character sheet and production art still require approval.
 - The other 16 worlds still use the existing shared preview renderer dispatch; they have not yet been migrated to individual world adapters.
 - Node lifecycle tests pass, including duplicate-loop prevention, hidden-tab pause/resume, resize fallback, reduced-motion changes, cleanup and Explore replay.
 - Playwright browser smoke tests pass for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, desktop/mobile layout, protagonist world-scoping and reduced-motion mode.
