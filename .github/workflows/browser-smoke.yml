@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
   push:
-    branches: [cinematic-world-revamp]
+    branches: [cinematic-world-revamp, cinematic-world-diversity]
 
 concurrency:
   group: browser-smoke-${{ github.ref }}

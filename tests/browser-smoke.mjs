@@ -10,6 +10,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnstile] Error: 110200.")) errors.push(error.message); });
 // Force the authored fallback scenes so the smoke test also covers the no-asset-network path.
 await page.route("https://cdn.3dassets.dev/**", route => route.abort());
+await page.route("https://open.spotify.com/embed/**", route => route.abort());
 
 try {
   const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
@@ -37,6 +38,12 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
     const canvas = await page.locator("#worldCanvas").boundingBox();
     if (!canvas || canvas.width < 100 || canvas.height < 100) throw new Error(`World ${i + 1} did not create a visible 3D canvas`);
+    await page.locator("#worldExplore").click();
+    await page.waitForFunction(() => document.querySelector("#worldMediaPanel")?.classList.contains("is-visible"), null, { timeout: 3000 });
+    const trackItems = await page.locator("#worldMediaTracklist li").count();
+    const player = await page.locator("#worldMediaPlayer iframe").count();
+    if (!trackItems || !player) throw new Error(`World ${i + 1} did not reveal its tracklist and Spotify player`);
+    await page.locator("#worldMediaClose").click();
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
   }
@@ -49,7 +56,7 @@ try {
   }
 
   if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
-  console.log(JSON.stringify({ ok: true, releaseCards: cards, worldButtons, allWorldsOpened: true, escapeClose: true, mobileEntryVisible: true }));
+  console.log(JSON.stringify({ ok: true, releaseCards: cards, worldButtons, allWorldsOpened: true, allWorldMediaRevealed: true, escapeClose: true, mobileEntryVisible: true }));
 } finally {
   await browser.close();
 }

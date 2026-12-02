@@ -8,13 +8,13 @@ The following 3DAssets.dev sources were identified as CC0 1.0 Universal on their
 
 | World / role | Asset | Model |
 |---|---|---|
-| INTOXICATION, ERA, skulls, mirror, eye | Vampire Crypt and Gothic Cathedral | [GLB](https://cdn.3dassets.dev/assets/23058/v1/model.glb) |
-| Licht n Schatten, In Darkness, Fractured Memory, Moth To A Flame, Ray Of Hope, Lost Lovers, Tower of Power | Cathedral Close | [GLB](https://cdn.3dassets.dev/assets/32798/v1/model.glb) |
+| INTOXICATION | Vampire Crypt and Gothic Cathedral (only this release) | [GLB](https://cdn.3dassets.dev/assets/23058/v1/model.glb) |
 | Lost Grave | West Door Graveyard | [GLB](https://cdn.3dassets.dev/assets/23059/v1/model.glb) |
 | Soul City | Nightclub and DJ Booth | [GLB](https://cdn.3dassets.dev/assets/34142/v1/model.glb) |
 | Closed Dreams | Pixel Modern City Street | [GLB](https://cdn.3dassets.dev/assets/29075/v1/model.glb) |
-| Night Waves, Final Message | City car | [GLB](https://cdn.3dassets.dev/assets/32487/v1/model.glb) |
-| Hooded figure prop | Niche Statue | [GLB](https://cdn.3dassets.dev/assets/22970/v1/model.glb) |
+| Night Waves, Final Message | City car / road prop | [GLB](https://cdn.3dassets.dev/assets/32487/v1/model.glb) |
+
+Other worlds use release-specific, procedural Three.js environments rather than reusing the Cathedral Close asset.
 
 ### Source pages
 
@@ -51,6 +51,7 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 - Three.js 0.170.0 and GLTFLoader.
 - An import map in `index.html` maps the add-on's bare `three` module dependency to the matching Three.js build.
 - Environment models are loaded lazily when a visitor enters a release world.
+- Hybrid asset policy: imported environments are limited to INTOXICATION, Lost Grave, Soul City, Closed Dreams, Night Waves and Final Message where the source model fits the scene. The remaining worlds use separately authored Three.js environments (ice wilderness, theatre stage, burning forest, rose garden, memory archive, storm mountain, abyss, dawn landscape and modern skyline).
 - Scene-specific story elements are attached independently of external model loading, so they remain visible whether the environment asset loads or the fallback scene is used.
 - The INTOXICATION throne and SEVENTH EYE use slow cinematic camera push-ins; MOTH TO A FLAME has intermittent lightning illumination.
 - INTOXICATION's entrance now includes a staged hand/beckoning gesture, emerald spotlights that brighten as the reveal unfolds, moving green floor mist, breathing, head turn, eye contact, a restrained smile, hair sway, and blinking.
@@ -66,4 +67,5 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 - All 18 current catalogue cards are matched by the release-world entry mapping.
 - The vault's existing `script.js` is unchanged.
 - Static syntax checks have been run after the latest world animation changes. No browser-based rendering test has been completed. The external GLB URLs, CORS behavior, model scale/orientation, scene composition, character proportions, and mobile GPU performance still need visual testing before merge.
-- Several release worlds currently reuse a small number of environment models. Their lighting, props, camera paths, and scene-specific objects are differentiated in code, but they are not yet 18 individually authored, fully bespoke 3D environments.
+- The repeated Cathedral Close fallback has been removed from the non-gothic release worlds. Several releases still share small props or scene-building helpers, but their principal environments now have different silhouettes, materials, layouts and spatial identities.
+- The worlds remain a hybrid: selected CC0 GLB environments plus custom procedural scenes. Visual inspection on desktop and mobile is still required to tune imported model scale, framing, lighting and performance.
