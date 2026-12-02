@@ -39,6 +39,8 @@ try {
     return image && image.complete && image.naturalWidth > 0;
   }, null, { timeout: 10000 });
   if (await protagonist.evaluate(el => el.hidden)) throw new Error("ECHOLUMEN protagonist layer should be visible in its own world");
+  const protagonistFilter = await protagonist.evaluate(el => getComputedStyle(el).filter);
+  if (protagonistFilter.includes("blur")) throw new Error("ECHOLUMEN protagonist artwork must remain crisp in the live preview");
 
   await page.locator("#enterPortal").click();
   await cards.first().click();
@@ -109,6 +111,33 @@ try {
     if (i === 15 && !(await rayOfHopeStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Ray Of Hope light did not radiate on Explore");
     if (i === 16 && !(await towerOfPowerStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Tower Of Power lightning did not awaken on Explore");
     if (i === 1 && !(await intoxicationAlbumStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION album predator reveal did not activate on Explore");
+    if (i === 1) {
+      // The Explore pose fades in over 750ms; wait for the real visual state
+      // instead of sampling opacity during the first frame of the transition.
+      await page.waitForFunction(() => {
+        const stage = document.querySelector("#viewerFrame .intoxication-stage");
+        const legs = stage?.querySelector(".explore-legs");
+        return stage?.classList.contains("is-exploring")
+          && legs
+          && Number.parseFloat(getComputedStyle(legs).opacity) > 0.95;
+      }, null, { timeout: 3000 });
+      const seatedCharacter = await intoxicationAlbumStage.evaluate(stage => {
+        const visible = selector => {
+          const node = stage.querySelector(selector);
+          return Boolean(node && !node.hidden && Number.parseFloat(getComputedStyle(node).opacity) > 0);
+        };
+        return {
+          breathingFigure: visible(".breathing"),
+          seatedExplorePose: visible(".explore-legs"),
+          throneArms: visible(".throne-arms"),
+          hair: visible(".hair-sway"),
+          originalArtwork: Boolean(stage.querySelector(".intoxication-art"))
+        };
+      });
+      if (!Object.values(seatedCharacter).every(Boolean)) {
+        throw new Error(`INTOXICATION seated character artwork is incomplete: ${JSON.stringify(seatedCharacter)}`);
+      }
+    }
     const worldId = await card.getAttribute("data-id");
     const worldPreviewPath = `artifacts/world-${String(i + 1).padStart(2, "0")}-${worldId}.png`;
     await page.locator("#viewerFrame").screenshot({ path: worldPreviewPath });
