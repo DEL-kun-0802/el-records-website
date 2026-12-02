@@ -1,21 +1,21 @@
-name: Shared 2D scene runtime tests
+name: Shared 2D scene runtime and world tests
 
 on:
   pull_request:
     paths:
       - "scripts/scene-runtime.mjs"
-      - "scripts/worlds/echolumen.mjs"
-      - "scripts/worlds/intoxication.mjs"
-      - "tests/scene-runtime.test.mjs"
+      - "scripts/worlds/**"
+      - "tests/**"
+      - "index.html"
       - ".github/workflows/scene-runtime-tests.yml"
   push:
     branches:
       - "feat/alt-world-protagonist-character-bible"
     paths:
       - "scripts/scene-runtime.mjs"
-      - "scripts/worlds/echolumen.mjs"
-      - "scripts/worlds/intoxication.mjs"
-      - "tests/scene-runtime.test.mjs"
+      - "scripts/worlds/**"
+      - "tests/**"
+      - "index.html"
       - ".github/workflows/scene-runtime-tests.yml"
 
 jobs:
@@ -26,10 +26,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check module syntax
+      - name: Check every world module
         run: |
           node --check scripts/scene-runtime.mjs
-          node --check scripts/worlds/echolumen.mjs
-          node --check scripts/worlds/intoxication.mjs
-      - name: Run lifecycle tests
-        run: node --test tests/scene-runtime.test.mjs tests/intoxication-art.test.mjs
+          for file in scripts/worlds/*.mjs; do
+            node --check "$file"
+          done
+      - name: Run all unit and art-direction tests
+        run: node --test tests/*.test.mjs
