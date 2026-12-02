@@ -210,7 +210,13 @@ function buildGeneric(key,t){
  }else if(key==="collapse"){
   for(let i=0;i<42;i++){const shard=new THREE.Mesh(new THREE.BoxGeometry(.5+Math.random()*2,.4+Math.random()*2,.4),mat(i%2?0x253653:0x141e30));shard.position.set((Math.random()-.5)*18,Math.random()*8-2,-Math.random()*22);shard.rotation.set(Math.random(),Math.random(),Math.random());shard.userData={float:true,baseY:shard.position.y,speed:.18+Math.random()*.35,phase:Math.random()*6,spin:(Math.random()-.5)*.45};g.add(shard)}
  }else if(key==="grave"){g.add(buildGrave(key,t))}
- else if(key==="club"||key==="succubus"){g.add(buildHall(key,t))}
+ else if(key==="club"){
+  // Nightclub fallback: mirrored dance floor, DJ booth, speaker stacks and overhead light truss.
+  const black=mat(0x080d12,.28,.58),metal=mat(0x26333b,.3,.75);addBox(g,0,.08,-9,22,.25,22,black);addBox(g,0,1.15,-16,9,2.1,1.1,metal);addBox(g,0,2.35,-16,7.5,.12,.85,mat(0x0d6548,.2,.65));
+  for(const x of [-9,9])for(const y of [1.3,3.3]){const speaker=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,1.1),black);speaker.position.set(x,y,-12);g.add(speaker);const cone=new THREE.Mesh(new THREE.CircleGeometry(.42,24),mat(0x14bd82,.25,.35));cone.position.set(x,y,-11.42);g.add(cone)}
+  addBox(g,0,8,-13,22,.22,.22,metal);for(let i=0;i<7;i++){const beam=new THREE.Mesh(new THREE.CylinderGeometry(.035,.18,17,8,1,true),new THREE.MeshBasicMaterial({color:i%2?0x19e6a4:0xff2768,transparent:true,opacity:.22,side:THREE.DoubleSide}));beam.position.set((i-3)*2.7,5,-8);beam.rotation.z=(i-3)*.14;g.add(beam)}
+  for(let i=0;i<5;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2+i*.75,.035,6,56),new THREE.MeshBasicMaterial({color:i%2?0x1ce9a5:0xd9275b,transparent:true,opacity:.42}));ring.position.set(0,.25+i*.035,-8);ring.rotation.x=Math.PI/2;ring.userData.spin=.1+i*.02;g.add(ring)}
+ }else if(key==="succubus"){g.add(buildHall(key,t))}
  else if(key==="synth"||key==="road"){g.add(buildRoad(key,t))}
  else if(key==="mirror"){g.add(buildMirror(t))}
  else if(key==="eye"){g.add(buildEye(t))}
