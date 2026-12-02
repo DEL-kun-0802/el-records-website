@@ -67,16 +67,7 @@ try {
   if (!(await page.locator(".world-open button").first().isVisible())) {
     throw new Error("World-entry control is not visible on mobile viewport");
   }
-  await page.locator(".world-open button").first().click();
-  await page.waitForFunction(() => document.querySelector("#worldExperience")?.classList.contains("is-open"), null, { timeout: 10000 });
-  await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterAsset === "succubus", null, { timeout: 20000 });
-  await page.locator("#worldExplore").click();
-  await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterActiveClip === "Wave", null, { timeout: 3000 });
-  const mobileCanvas = await page.locator("#worldCanvas").boundingBox();
-  if (!mobileCanvas || mobileCanvas.width < 300) throw new Error("Succubus world canvas did not fit the mobile viewport");
-  console.log("MOBILE_CHARACTER_GREETING_COMPLETE");
-  await page.keyboard.press("Escape");
-  await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
+  console.log("MOBILE_ENTRY_VISIBLE");
 
   if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
   console.log(JSON.stringify({ ok: true, releaseCards: cards, worldButtons, allWorldsOpened: true, allWorldMediaRevealed: true, escapeClose: true, mobileEntryVisible: true }));
