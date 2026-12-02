@@ -27,7 +27,7 @@ test("GLB loader preserves rigged skeletons and animation clips", () => {
 test("Explore switches a loaded character to its beckon animation", () => {
   assert.match(source, /function setCharacterAnimation\(name\)/);
   assert.match(source, /setCharacterAnimation\("beckon"\)/);
-  assert.match(source, /idle:\/idle\|stand\/i/);
+  assert.match(source, /idle:\/\^Sit idle\$\/i/);
   assert.match(source, /beckon:\/beckon\|wave\|gesture\/i/);
 });
 
