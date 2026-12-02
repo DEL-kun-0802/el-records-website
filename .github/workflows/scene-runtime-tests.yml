@@ -3,7 +3,7 @@ name: Shared 2D scene runtime tests
 on:
   pull_request:
     paths:
-      - "scripts/scene-runtime.mjs"
+      - "scripts/scene-runtime.mjs"\n      - "scripts/worlds/echolumen.mjs"\n      - "scripts/worlds/intoxication.mjs"
       - "tests/scene-runtime.test.mjs"
       - ".github/workflows/scene-runtime-tests.yml"
   push:
@@ -23,6 +23,6 @@ jobs:
         with:
           node-version: 20
       - name: Check module syntax
-        run: node --check scripts/scene-runtime.mjs
+        run: |\n          node --check scripts/scene-runtime.mjs\n          node --check scripts/worlds/echolumen.mjs\n          node --check scripts/worlds/intoxication.mjs
       - name: Run lifecycle tests
         run: node --test tests/scene-runtime.test.mjs
