@@ -112,7 +112,7 @@ Do not put secrets, signed URLs, Supabase credentials or vault logic in scene co
 - INTOXICATION now has a second, isolated layered-SVG adapter and standalone concept study at `scripts/worlds/intoxication.mjs` and `artwork/intoxication-world-study.html`. It is not integrated into the homepage; its character sheet and production art still require approval.
 - The other 16 worlds still use the existing shared preview renderer dispatch; they have not yet been migrated to individual world adapters.
 - Node lifecycle tests pass, including duplicate-loop prevention, hidden-tab pause/resume, resize fallback, reduced-motion changes, cleanup and Explore replay.
-- Playwright browser smoke tests pass for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, desktop/mobile layout, protagonist world-scoping and reduced-motion mode.
+- Playwright browser smoke tests pass for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, six viewport widths (320, 360, 390, 768, 1024 and 1440), protagonist safe-area/world-scoping, keyboard Enter/Explore controls and reduced-motion mode. The INTOXICATION study also passes six-width overflow, pose reset and keyboard-focus checks.
 - The work is on feature branch `feat/alt-world-protagonist-character-bible` in draft PR #11. It is not deployed to the live site. Live deployment remains gated on review and explicit approval.
 
 ## QA gate status
@@ -122,8 +122,8 @@ Do not put secrets, signed URLs, Supabase credentials or vault logic in scene co
 - [x] Observers, listeners and pending animation frames cleaned up on destroy.
 - [x] Container resize and window-resize fallback covered by tests.
 - [x] Reduced-motion static presentation and live preference changes covered by tests.
-- [ ] Keyboard operation and visible focus reviewed specifically inside every world interaction.
-- [ ] All six target widths (320, 360, 390, 768, 1024 and 1440) reviewed individually.
+- [x] Keyboard Enter/Explore operation and visible focus reviewed for portal controls and the INTOXICATION study. (Other world-specific controls remain subject to their adapter migrations.)
+- [x] All six target widths (320, 360, 390, 768, 1024 and 1440) reviewed in automated browser checks.
 - [ ] Low-end device performance measured and recorded.
 - [x] Existing navigation, all 17 release selections, track listing and Download Vault regression-tested in browser smoke tests.
 - [x] Live-site deployment remains gated on explicit approval.
