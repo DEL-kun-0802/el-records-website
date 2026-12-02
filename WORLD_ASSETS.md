@@ -44,6 +44,8 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 - Three.js 0.170.0 and GLTFLoader.
 - An import map in `index.html` maps the add-on's bare `three` module dependency to the matching Three.js build.
 - Environment models are loaded lazily when a visitor enters a release world.
+- Scene-specific story elements are attached independently of external model loading, so they remain visible whether the environment asset loads or the fallback scene is used.
+- The INTOXICATION throne and SEVENTH EYE use slow cinematic camera push-ins; MOTH TO A FLAME has intermittent lightning illumination.
 - The 18 catalogue releases each have a release-world entry mapping.
 - Existing cover art, catalogue search and filters, Spotify embeds/links, artist information, download vault, Turnstile check, and Supabase vault endpoint remain in place.
 - The ECHOLUMEN announcement has been held back from the website until after its release, as requested.
@@ -51,7 +53,7 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 
 ## QA status and limitations
 
-- Inline page JavaScript and `worlds.js` pass static syntax checks.
+- Executable inline page JavaScript and `worlds.js` pass static syntax checks; the import map is correctly treated as configuration data rather than executable JavaScript.
 - All 18 current catalogue cards are matched by the release-world entry mapping.
 - The vault's existing `script.js` is unchanged.
 - No browser-based rendering test has been completed. The external GLB URLs, CORS behavior, model scale/orientation, scene composition, and mobile GPU performance still need visual testing before merge.
