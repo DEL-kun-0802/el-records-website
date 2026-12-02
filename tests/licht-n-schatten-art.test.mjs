@@ -48,3 +48,13 @@ test("Vocals Realms Explore, mobile and reduced-motion states are implemented", 
   assert.match(source, /setReducedMotion\(value\)/);
   assert.match(source, /destroy\(\)/);
 });
+
+test("In Darkness uses environmental blackfire and a reduced-motion-safe protagonist", async () => {
+  const source = await readFile(new URL("../scripts/worlds/in-darkness.mjs", import.meta.url), "utf8");
+  assert.match(source, /class="flame"/);
+  assert.match(source, /class="flame-edge"/);
+  assert.match(source, /is-exploring \.flame-edge/);
+  assert.match(source, /protagonist-idle-study\.svg/);
+  assert.match(source, /setVisible\(value\)/);
+  assert.match(source, /destroy\(\)/);
+});
