@@ -29,9 +29,11 @@ try {
   if (trackCount !== 30) throw new Error(`Expected 30 ECHOLUMEN tracks; found ${trackCount}`);
 
   const explore = page.locator("#exploreWorld");
-  const enter = page.locator("#enterWorld");
   const frame = page.locator("#viewerFrame");
-  if (!(await explore.isDisabled())) throw new Error("Explore must be locked before entering a world");
+  if (await page.locator("#worlds").isVisible()) throw new Error("Catalogue must remain hidden before crossing the Black Hole");
+  if (await page.locator("header").isVisible()) throw new Error("Site navigation must remain hidden on the standalone Black Hole screen");
+  if (await page.locator("#enterWorld").count()) throw new Error("Separate Enter World action must be removed");
+  if (!(await explore.isVisible()) || await explore.isDisabled()) throw new Error("Explore the World must be the single available world action");
   if (await frame.evaluate(el => el.classList.contains("revealed"))) throw new Error("Initial preview should remain veiled");
   const protagonist = page.locator("#viewerFrame .echolumen-figure");
   await page.waitForFunction(() => {
@@ -43,8 +45,9 @@ try {
   if (protagonistFilter.includes("blur")) throw new Error("ECHOLUMEN protagonist artwork must remain crisp in the live preview");
 
   await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate") && document.querySelector(".portal")?.hidden);
+  if (!(await page.locator("#worlds").isVisible())) throw new Error("Catalogue did not appear after crossing the Black Hole");
   await cards.first().click();
-  if (!(await explore.isDisabled())) throw new Error("Changing worlds must reset the Explore lock");
   if (!(await cards.first().getAttribute("aria-pressed") === "true")) throw new Error("Selected world is not marked as pressed");
   await page.screenshot({ path: "artifacts/portal-desktop.png", fullPage: true });
 
@@ -54,7 +57,7 @@ try {
     const name = (await card.locator("h3").innerText()).trim();
     const title = (await page.locator("#viewerHeading").innerText()).trim();
     if (name !== title) throw new Error(`World selection mismatch at ${i + 1}: ${name} / ${title}`);
-    if (!(await explore.isDisabled())) throw new Error(`Explore unlocked too early for world ${i + 1}`);
+    if (await page.locator("#enterWorld").count()) throw new Error("Enter World action must not reappear between releases");
     const figureHidden = await protagonist.evaluate(el => el.hidden);
     if (figureHidden !== (i !== 0)) throw new Error(`Protagonist layer leaked across worlds at world ${i + 1}`);
     const blueStage = page.locator("#viewerFrame .blue-passage-stage");
@@ -89,10 +92,8 @@ try {
     if (await rayOfHopeStage.evaluate(el => el.hidden) !== (i !== 15)) throw new Error("Ray Of Hope stage visibility mismatch");
     if (await towerOfPowerStage.evaluate(el => el.hidden) !== (i !== 16)) throw new Error("Tower Of Power stage visibility mismatch");
     if (await intoxicationAlbumStage.evaluate(el => el.hidden) !== (i !== 1)) throw new Error("INTOXICATION album stage visibility mismatch");
-    await enter.click();
-    if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
-    if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
     await explore.click();
+    if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`Explore did not reveal world ${i + 1}`);
     const hint = await page.locator("#viewerHint").innerText();
     if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) throw new Error(`Explore event did not activate for world ${i + 1}`);
     if (i === 2 && !(await blueStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Blue Passage fire did not awaken on Explore");
@@ -176,12 +177,12 @@ try {
   }));
   if (dimensions.document > dimensions.viewport + 1) throw new Error(`Mobile horizontal overflow: ${JSON.stringify(dimensions)}`);
   if (!(await mobileCards.first().isVisible())) throw new Error("First release card is not visible on mobile");
+  await page.locator("#enterPortal").click();
+  await page.waitForFunction(() => !document.body.classList.contains("portal-gate"));
   await mobileCards.first().click();
-  await page.locator("#enterWorld").focus();
+  await page.locator("#exploreWorld").focus();
   await page.keyboard.press("Enter");
-  if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Enter World did not activate from the keyboard");
-  await page.keyboard.press("Tab");
-  if (await page.evaluate(() => document.activeElement?.id) !== "exploreWorld") throw new Error("Explore World is missing from the next keyboard stop");
+  if (!(await page.locator("#viewerFrame").evaluate(el => el.classList.contains("revealed")))) throw new Error("Explore World did not reveal the world from the keyboard");
   const portalFocusOutline = await page.locator("#exploreWorld").evaluate(el => getComputedStyle(el).outlineWidth);
   if (portalFocusOutline === "0px") throw new Error("Portal Explore keyboard focus indicator is missing");
   await page.keyboard.press("Enter");
