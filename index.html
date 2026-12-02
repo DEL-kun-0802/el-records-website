@@ -294,7 +294,54 @@
     .scene-demons{position:absolute;z-index:3;left:68%;bottom:18%;width:20%;height:37%;opacity:.78;background:linear-gradient(90deg,transparent 0 12%,#09080f 13% 34%,transparent 35% 48%,#09080f 49% 70%,transparent 71%);clip-path:polygon(15% 0,35% 0,42% 24%,56% 24%,66% 100%,38% 80%,25% 100%,12% 50%,0 35%)}\n    .scene-cathedral{position:absolute;z-index:2;left:10%;right:10%;bottom:8%;height:46%;background:linear-gradient(90deg,#08080d,#28212b,#07070c);clip-path:polygon(0 100%,0 55%,12% 55%,12% 28%,20% 28%,20% 50%,34% 50%,34% 18%,43% 18%,50% 0,57% 18%,66% 18%,66% 50%,80% 50%,80% 28%,88% 28%,88% 55%,100% 55%,100% 100%)}
     .scene-glitch{position:absolute;z-index:4;inset:0;opacity:.36;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.24) 18px,transparent 20px 39px);mix-blend-mode:screen;animation:glitch-shift 3.7s steps(2,end) infinite}
     .scene-caption{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;text-align:center;color:rgba(255,255,255,.82);font-size:.53rem;font-weight:900;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 2px 8px #000}
-    .scene-succubus{--scene:#20bd76;--scene2:#9dffd0;background:radial-gradient(ellipse at 50% 60%,#126d49,#03130f 70%),linear-gradient(130deg,#06140f,#07100d)}
+    /* INTOXICATION — sculpted, layered 2.5D succubus character */
+    .scene-succubus{--scene:#20bd76;--scene2:#b8ffdc;background:
+      radial-gradient(ellipse at 50% 48%,rgba(27,190,117,.32),transparent 38%),
+      radial-gradient(ellipse at 50% 100%,#0d583c,#03110d 68%),
+      linear-gradient(145deg,#06130f,#020706 72%)}
+    .scene-succubus .scene-wing{top:17%;height:53%;width:88%;opacity:.82;filter:drop-shadow(0 0 22px rgba(32,220,139,.55));}
+    .scene-succubus .scene-wing::before,.scene-succubus .scene-wing::after{
+      background:radial-gradient(ellipse at 50% 35%,rgba(117,255,190,.45),transparent 58%),
+      repeating-linear-gradient(145deg,transparent 0 13px,rgba(139,255,197,.22) 14px 15px,transparent 16px 27px),
+      linear-gradient(145deg,#1b8057,#071b13 72%);border:1px solid rgba(145,255,200,.18)}
+    .scene-succubus .scene-horns{top:13%;height:18%;width:24%;z-index:7}
+    .scene-succubus .scene-horns::before,.scene-succubus .scene-horns::after{
+      border:0;background:linear-gradient(90deg,#10261d,#b8f5d0 48%,#244c38);
+      clip-path:polygon(38% 100%,0 0,62% 43%,100% 100%);filter:drop-shadow(0 0 8px #71e9a9)}
+    .succubus-model{position:absolute;z-index:6;left:50%;bottom:7%;width:62%;height:76%;transform:translateX(-50%);perspective:700px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.75))}
+    .succubus-body{position:absolute;inset:0;transform-style:preserve-3d;animation:succubus-breathe 6s ease-in-out infinite}
+    .succubus-face{position:absolute;z-index:8;left:38%;top:7%;width:24%;height:22%;border-radius:48% 48% 44% 44%;
+      background:radial-gradient(ellipse at 35% 30%,#f2c9b4 0,#bd8878 38%,#68483f 72%,#211b1a 100%);
+      box-shadow:inset -9px -5px 13px rgba(20,7,8,.65),inset 4px 3px 8px rgba(255,231,211,.42),0 0 18px rgba(120,255,185,.18);
+      transform:rotateY(-8deg)}
+    .succubus-face::before{content:"";position:absolute;left:5%;right:5%;top:-9%;height:38%;border-radius:70% 70% 15% 15%;
+      background:linear-gradient(100deg,#090b0a,#25201f 45%,#070807);box-shadow:0 -4px 8px rgba(0,0,0,.7)}
+    .succubus-face b,.succubus-face em{position:absolute;top:48%;width:19%;height:3px;background:#c9ffe0;box-shadow:0 0 8px #62ffad}
+    .succubus-face b{left:20%;transform:rotate(7deg)}.succubus-face em{right:20%;transform:rotate(-7deg)}
+    .succubus-neck{position:absolute;z-index:5;left:44%;top:25%;width:12%;height:12%;background:linear-gradient(90deg,#6d493e,#d1a08b 48%,#55372f);border-radius:0 0 8px 8px}
+    .succubus-bodice{position:absolute;z-index:6;left:27%;top:32%;width:46%;height:34%;clip-path:polygon(24% 0,76% 0,100% 100%,0 100%);
+      background:linear-gradient(90deg,#07110d,#254d38 24%,#0a1711 49%,#315b43 72%,#050b08);
+      box-shadow:inset 0 0 18px rgba(150,255,190,.24);border-bottom:2px solid rgba(157,255,200,.55)}
+    .succubus-bodice::after{content:"";position:absolute;left:48%;top:0;width:4%;height:100%;background:linear-gradient(#d5ffe4,#2d9562);box-shadow:0 0 9px #7fffb6}
+    .succubus-arm{position:absolute;z-index:5;top:34%;width:13%;height:42%;border-radius:50%;
+      background:linear-gradient(90deg,#392720,#d1a18a 42%,#68463d 82%,#17120f);transform-origin:top center}
+    .succubus-arm.left{left:22%;transform:rotate(24deg)}.succubus-arm.right{right:22%;transform:rotate(-28deg)}
+    .succubus-thigh{position:absolute;z-index:4;top:59%;width:25%;height:24%;border-radius:42% 42% 22% 22%;
+      background:linear-gradient(100deg,#3c2925,#d0a08b 42%,#69463c 82%,#17100e);box-shadow:inset -8px -3px 12px rgba(0,0,0,.48)}
+    .succubus-thigh.left{left:16%;transform:rotate(23deg)}.succubus-thigh.right{right:16%;transform:rotate(-23deg)}
+    .succubus-leg{position:absolute;z-index:3;top:76%;width:15%;height:23%;border-radius:20px;
+      background:linear-gradient(90deg,#17100e,#bd8d7a 48%,#39251f);transform-origin:top center}
+    .succubus-leg.left{left:19%;transform:rotate(17deg)}.succubus-leg.right{right:19%;transform:rotate(-17deg)}
+    .succubus-hair{position:absolute;z-index:7;left:29%;top:4%;width:42%;height:44%;border-radius:48% 48% 38% 38%;
+      background:linear-gradient(90deg,#020403,#161a16 28%,#050806 55%,#263329 78%,#030504);
+      clip-path:polygon(10% 0,90% 0,100% 100%,78% 76%,68% 100%,50% 73%,29% 100%,18% 74%,0 100%);
+      filter:drop-shadow(0 0 8px rgba(0,0,0,.8))}
+    .succubus-tail{position:absolute;z-index:3;right:5%;bottom:9%;width:42%;height:32%;border:5px solid #164d36;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:rotate(-20deg);filter:drop-shadow(0 0 8px #2bd889)}
+    .succubus-tail::after{content:"";position:absolute;right:-4%;top:-8%;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:25px solid #43d68f;transform:rotate(30deg)}
+    .succubus-aura{position:absolute;z-index:1;inset:8% 2% 0;border-radius:50%;background:radial-gradient(ellipse,rgba(59,255,160,.2),transparent 65%);filter:blur(18px);animation:scene-breathe 5s ease-in-out infinite alternate}
+    @keyframes succubus-breathe{0%,100%{transform:translateY(0) rotateY(-3deg)}50%{transform:translateY(-5px) rotateY(3deg)}}
+    @media(max-width:620px){.succubus-model{width:76%;height:74%}.scene-succubus .scene-wing{width:100%}}
+--scene2:#9dffd0;background:radial-gradient(ellipse at 50% 60%,#126d49,#03130f 70%),linear-gradient(130deg,#06140f,#07100d)}
     .scene-succubus .scene-figure{width:54%;height:68%;bottom:8%;filter:drop-shadow(0 0 16px #35e997)}
     .scene-succubus .scene-figure .head{left:39%;width:22%;background:linear-gradient(135deg,#d7a58d,#3b2026 80%)}
     .scene-succubus .scene-figure .torso{left:31%;width:38%;height:36%;top:25%;background:linear-gradient(90deg,#17231d,#050a08 55%,#203b2b);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
@@ -758,7 +805,9 @@
       const sceneMarkup = (key, label) => {
         const figure = '<div class="scene-figure hooded"><i class="head"></i><i class="torso"></i><i class="cloak"></i><i class="leg left"></i><i class="leg right"></i></div>';
         let objects = '<div class="scene-stars"></div><div class="scene-haze"></div><div class="scene-ground"></div>';
-        if (["succubus","club"].includes(key)) {
+        if (key === "succubus") {
+          objects += '<div class="scene-wing"></div><div class="scene-horns"></div><div class="succubus-model"><div class="succubus-hair"></div><div class="succubus-body"><i class="succubus-neck"></i><i class="succubus-face"><b></b><em></em></i><i class="succubus-bodice"></i><i class="succubus-arm left"></i><i class="succubus-arm right"></i><i class="succubus-thigh left"></i><i class="succubus-thigh right"></i><i class="succubus-leg left"></i><i class="succubus-leg right"></i></div><div class="succubus-tail"></div><div class="succubus-aura"></div></div>';
+        } else if (key === "club") {
           objects += '<div class="scene-wing"></div><div class="scene-horns"></div>' + figure.replace('hooded','');
         } else if (["blueflame","redflame","darkflame","thunder","grave","abyss","tower"].includes(key)) {
           objects += figure;
