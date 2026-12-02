@@ -16,7 +16,7 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 3. **Explore the World:** transition to a second confident seated pose, then reveal her predatory nature: emerald eyes ignite, her smile sharpens, and supernatural shadow tendrils unfold behind the throne, emerald beams converge on the focal point, and luminous rings awaken beneath the throne. The room itself appears to answer her. The audience realizes the seductive invitation was a trap. Keep the beat atmospheric and non-explicit; no sexual-action animation.
 4. **Return/reset:** restore the initial composition without a hard flash or layout jump.
 
-## Character continuity
+## Character continuity\n- Costume material treatment: use translucent black mesh only over outer shoulder and side-panel areas; retain opaque lining across the bust, torso and all intimate areas. Mesh is a fashion texture, not see-through nudity.
 - This is a separate character design, not the ALT WORLD hooded protagonist.
 - No horns, no forced resemblance to the protagonist, and no identity crossover.
 - Keep adult facial proportions and a mature, self-possessed expression.\n- Hair direction: long, straight, glossy black hair with a clean centre part and controlled face-framing strands. Facial styling may use broad editorial glamour cues—soft oval proportions, refined brows, almond-shaped eyes and polished makeup—without reproducing any real person’s identifiable likeness.
