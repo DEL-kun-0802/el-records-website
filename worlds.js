@@ -52,10 +52,10 @@ function loadSceneAsset(url,onLoad,onError){
 }
 const environmentAssets={
   succubus:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  blueflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  redflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  darkflame:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  memory:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
+  blueflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  redflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  darkflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
+  memory:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
   abyss:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
   skulls:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
   mirror:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
@@ -110,7 +110,10 @@ if(env){
     loaderEl.classList.add("is-hidden");
   },()=>{if(activeKey!==key)return;scene.add(buildGeneric(key,th));loaderEl.classList.add("is-hidden")});
   if(["blueflame","redflame","darkflame","thunder","tower"].includes(key)){
-    loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{if(activeKey!==key)return;figure.position.set(0,0,-8);figure.scale.setScalar(1.1);scene.add(figure)});
+    loadSceneAsset("https://cdn.3dassets.dev/assets/22970/v1/model.glb",figure=>{if(activeKey!==key)return;figure.position.set(0,0,-8);figure.scale.setScalar(key==="tower"?2.2:1.45);scene.add(figure)});
+  }
+  if(["blueflame","redflame","darkflame"].includes(key)){
+    for(const x of [-7,7])for(const z of [-5,-12,-19])addFlame(scene,x,z,th.light,1.5);
   }
   if(key==="succubus"){
     const emerald=new THREE.PointLight(0x26e88a,65,32);emerald.position.set(0,5,-8);scene.add(emerald);
