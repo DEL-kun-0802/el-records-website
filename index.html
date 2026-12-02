@@ -965,7 +965,7 @@
           tower: '<div class="tower-cathedral"></div><div class="tower-rooftop-figure"></div><div class="tower-storm"></div>'
         };
         objects += cinematic[key] || '';
-        return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '" style="--scene-key:' + key + '"><div class="scene-portal-ring"></div>' + sceneIllustration(key) + '<div class="scene-vignette"></div><span class="scene-caption">' + label + '</span></div>';
+        return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '" style="--scene-key:' + key + '"><div class="scene-portal-ring"></div>' + sceneIllustration(key) + objects + '<div class="scene-vignette"></div><span class="scene-caption">' + label + '</span></div>';
       };
       sceneSpecs.forEach((spec) => {
         const card = document.querySelector(".release-card[" + spec.match + "]");
