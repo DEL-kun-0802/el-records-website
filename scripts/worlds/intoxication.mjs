@@ -20,10 +20,6 @@ const sceneMarkup = `
 .intoxication-stage.is-exploring .throne-arms{transform:translateY(-4px) rotate(-.35deg)}
 .intoxication-art .waist-chain{opacity:.72;transition:opacity .8s ease,filter .8s ease}
 .intoxication-stage.is-exploring .waist-chain{opacity:1;filter:drop-shadow(0 0 5px #36d995)}
-.intoxication-art .throne-arms{transform-origin:600px 370px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.intoxication-stage.is-exploring .throne-arms{transform:translateY(-4px) rotate(-.35deg)}
-.intoxication-art .waist-chain{opacity:.72;transition:opacity .8s ease,filter .8s ease}
-.intoxication-stage.is-exploring .waist-chain{opacity:1;filter:drop-shadow(0 0 5px #36d995)}
 .intoxication-art .predator-reveal{opacity:0;transition:opacity 1s ease}
 .intoxication-stage.is-exploring .predator-reveal{opacity:1}
 .intoxication-art .predator-reveal path,.intoxication-art .predator-reveal circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .18s;filter:drop-shadow(0 0 8px #25d88c)}
@@ -169,14 +165,21 @@ const sceneMarkup = `
  <path d="M621 309Q637 294 652 305L655 320Q645 330 632 333Z" fill="url(#into-mesh)" stroke="#779b89" stroke-opacity=".48" stroke-width="2"/>
  <path d="M525 345Q540 365 533 410L520 423L511 416Q520 375 525 345Z" fill="url(#into-mesh)" stroke="#638b78" stroke-opacity=".38" stroke-width="2"/>
  <path d="M675 345Q660 365 667 410L680 423L689 416Q680 375 675 345Z" fill="url(#into-mesh)" stroke="#638b78" stroke-opacity=".38" stroke-width="2"/>
- <!-- Arms rest on the throne; relaxed shoulders, open chest posture, no sexual gesture. -->
+ <!-- Arms rest on the throne; Explore gives her a tiny, deliberate shift in posture. -->
+ <g class="throne-arms">
  <path d="M550 315Q525 335 500 380L470 407Q460 419 475 428Q490 435 505 416L570 365Z" fill="url(#into-skin)" stroke="#8d5e4d" stroke-width="3"/>
  <path d="M650 315Q675 335 700 380L730 407Q740 419 725 428Q710 435 695 416L630 365Z" fill="url(#into-skin)" stroke="#8d5e4d" stroke-width="3"/>
  <path d="M470 407L435 410Q425 412 428 425L475 431Q490 427 490 417Z" fill="url(#into-skin)"/>
  <path d="M730 407L765 410Q775 412 772 425L725 431Q710 427 710 417Z" fill="url(#into-skin)"/>
  </g>
+ </g>
  <path d="M510 425Q600 455 690 425L675 486H525Z" fill="#070b0c" stroke="#294c40" stroke-width="4"/>
  <path d="M530 443Q600 464 670 443" stroke="#a0b99e" stroke-width="2" opacity=".4" fill="none"/>
+ <g class="waist-chain" fill="none" stroke="#c8a86c" stroke-width="2">
+  <path d="M548 390Q575 410 600 402Q625 410 652 390"/>
+  <path d="M600 402L600 419"/>
+  <path d="M594 420L600 427L606 420L600 413Z" fill="#c8a86c"/>
+ </g>
 </g>
 <!-- Two seated-pose variants: bare legs visible through the high slit; opaque dark boots preserve the fashion silhouette. The coordinated briefs remain visible as part of the costume. -->
 <g class="idle-legs">
