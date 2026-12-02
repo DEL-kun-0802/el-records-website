@@ -33,7 +33,7 @@ The following 3DAssets.dev sources were identified as CC0 1.0 Universal on their
 - Procedural animation: subtle breathing, a staged head turn toward the viewer, eye contact, a gradual restrained smile, hair sway, and periodic eye blinks. The camera frames the throne and makes a slow approach.
 - This is a geometry-built stylized character, not a photorealistic sculpt or motion-capture rig. Browser rendering, proportions, lighting, and mobile performance still require visual QA.
 
-## INTOXICATION character — alternative source identified, integration pending
+## Unused alternative character asset (not integrated)
 
 - **Model:** [1930s Shanghai Lady Animated 3D Model](https://aizity.com/assets/free-3d-model-download/1930s-shanghai-lady-animated-3d-model)
 - **Original creator:** aribb (Sketchfab)
@@ -42,7 +42,7 @@ The following 3DAssets.dev sources were identified as CC0 1.0 Universal on their
 - **Required credit:** “Shang Hai Style Lady in glasses” by aribb, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Available formats:** GLB, FBX, OBJ, Blender, USDZ. AiZity lists the embedded-texture GLB at about 46 MB.
 
-The model is rigged and animated and is described as a seated woman in a thoughtful pose. This is a promising no-cost alternative to the previous Sketchfab candidate, but its current pose and 1930s outfit do not automatically meet the intended seductive, legs-apart throne pose. Do not claim that pose is achieved until the rig is inspected and adjusted appropriately. The authorized download still needs to be obtained, then optimized and tested in the browser. Add the creator credit to the website's credits area only if this model is ultimately used.
+The model is rigged and animated and is described as a seated woman in a thoughtful pose. This candidate was not downloaded or integrated. The custom procedural throne character described above is the active implementation. Keep this entry only as provenance for an explored alternative; no creator credit is required on the website unless the model is later adopted.
 
 Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/1930s-shanghai-lady-animated-3d-model). AiZity's terms state that the asset remains under the original creator's licence; do not redistribute the raw model as a standalone file.
 
@@ -53,6 +53,8 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 - Environment models are loaded lazily when a visitor enters a release world.
 - Scene-specific story elements are attached independently of external model loading, so they remain visible whether the environment asset loads or the fallback scene is used.
 - The INTOXICATION throne and SEVENTH EYE use slow cinematic camera push-ins; MOTH TO A FLAME has intermittent lightning illumination.
+- INTOXICATION's entrance now includes a staged hand/beckoning gesture, emerald spotlights that brighten as the reveal unfolds, moving green floor mist, breathing, head turn, eye contact, a restrained smile, hair sway, and blinking.
+- Additional story motion includes drifting/fracturing memory shards, rotating club and abyss rings, pulsing synth and dimensional-cut elements, a moving road vehicle, floating skulls, drifting lover's halo, a pulsing ray of hope, rotating tower arcs, and shadow figures walking away through Lost Grave.
 - The 18 catalogue releases each have a release-world entry mapping.
 - Existing cover art, catalogue search and filters, Spotify embeds/links, artist information, download vault, Turnstile check, and Supabase vault endpoint remain in place.
 - The ECHOLUMEN announcement has been held back from the website until after its release, as requested.
@@ -63,5 +65,5 @@ Source: [AiZity model listing](https://aizity.com/assets/free-3d-model-download/
 - Executable inline page JavaScript and `worlds.js` pass static syntax checks; the import map is correctly treated as configuration data rather than executable JavaScript.
 - All 18 current catalogue cards are matched by the release-world entry mapping.
 - The vault's existing `script.js` is unchanged.
-- No browser-based rendering test has been completed. The external GLB URLs, CORS behavior, model scale/orientation, scene composition, and mobile GPU performance still need visual testing before merge.
+- Static syntax checks have been run after the latest world animation changes. No browser-based rendering test has been completed. The external GLB URLs, CORS behavior, model scale/orientation, scene composition, character proportions, and mobile GPU performance still need visual testing before merge.
 - Several release worlds currently reuse a small number of environment models. Their lighting, props, camera paths, and scene-specific objects are differentiated in code, but they are not yet 18 individually authored, fully bespoke 3D environments.
