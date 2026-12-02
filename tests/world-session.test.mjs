@@ -7,7 +7,7 @@ const source = await readFile(new URL("../worlds.js", import.meta.url), "utf8");
 test("world sessions invalidate pending GLB callbacks", () => {
   assert.match(source, /worldSession\s*=\s*0/);
   assert.match(source, /function loadSceneAsset\(url,onLoad,onError\)\{\s*const session=worldSession;/);
-  assert.match(source, /if\(session!==worldSession\)return;onLoad\(model\.clone\(true\)\)/);
+  assert.match(source, /if\(session!==worldSession\)return;onLoad\(cloneSkeleton\(gltf\.scene\),gltf\.animations\s*\|\|\[\]\)\)/);
   assert.match(source, /if\(session===worldSession&&onError\)onError\(error\)/);
 });
 
