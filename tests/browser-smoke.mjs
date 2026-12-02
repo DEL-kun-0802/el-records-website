@@ -65,6 +65,7 @@ try {
     const mothFlameStage = page.locator("#viewerFrame .moth-flame-stage");
     const intoxicationSingleStage = page.locator("#viewerFrame .intox-single-stage");
     const impersonationStage = page.locator("#viewerFrame .impersonation-stage");
+    const finalMessageStage = page.locator("#viewerFrame .final-message-stage");
     if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
     if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     if (await blackStage.evaluate(el => el.hidden) !== (i !== 4)) throw new Error("In Darkness stage visibility mismatch");
@@ -75,6 +76,7 @@ try {
     if (await mothFlameStage.evaluate(el => el.hidden) !== (i !== 9)) throw new Error("Moth To A Flame stage visibility mismatch");
     if (await intoxicationSingleStage.evaluate(el => el.hidden) !== (i !== 10)) throw new Error("INTOXICATION single stage visibility mismatch");
     if (await impersonationStage.evaluate(el => el.hidden) !== (i !== 11)) throw new Error("Impersonation stage visibility mismatch");
+    if (await finalMessageStage.evaluate(el => el.hidden) !== (i !== 12)) throw new Error("Final Message stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
@@ -91,6 +93,7 @@ try {
     if (i === 9 && !(await mothFlameStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Moth To A Flame face-fire did not ignite on Explore");
     if (i === 10 && !(await intoxicationSingleStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION skulls did not glitch on Explore");
     if (i === 11 && !(await impersonationStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Impersonation reflection did not fracture on Explore");
+    if (i === 12 && !(await finalMessageStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Final Message dimensional slash did not activate on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");

@@ -59,6 +59,7 @@ import { createNightWavesAdapter } from "./scripts/worlds/night-waves.mjs";
 import { createMothFlameAdapter } from "./scripts/worlds/moth-to-a-flame.mjs";
 import { createIntoxicationSingleAdapter } from "./scripts/worlds/intoxication-single.mjs";
 import { createImpersonationAdapter } from "./scripts/worlds/impersonation.mjs";
+import { createFinalMessageAdapter } from "./scripts/worlds/final-message.mjs";
 const releases=[
 {id:"echolumen",name:"ECHOLUMEN",type:"Album",tag:"The watching Abyss",desc:"A hooded figure walks through the Abyss as millions of eyes open around him. On Explore, every eye bleeds into the dark.",scene:"eyes",action:"eyes"},
 {id:"intoxication-album",name:"INTOXICATION",type:"Album",tag:"Emerald temptation",desc:"An adult Asian succubus sits in an eerie emerald nightclub. On Explore, she shifts into a confident, provocative seated pose.",scene:"club",action:"seduce"},
@@ -249,7 +250,8 @@ const nightWavesAdapter=createNightWavesAdapter(frame);
 const mothFlameAdapter=createMothFlameAdapter(frame);
 const intoxicationSingleAdapter=createIntoxicationSingleAdapter(frame);
 const impersonationAdapter=createImpersonationAdapter(frame);
-const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter,"closed-dreams":closedDreamsAdapter,"lost-lovers":lostLoversAdapter,"fractured-memory":fracturedMemoryAdapter,"night-waves":nightWavesAdapter,"moth-cover":mothFlameAdapter,"intoxication-single":intoxicationSingleAdapter,"impersonation":impersonationAdapter};
+const finalMessageAdapter=createFinalMessageAdapter(frame);
+const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter,"closed-dreams":closedDreamsAdapter,"lost-lovers":lostLoversAdapter,"fractured-memory":fracturedMemoryAdapter,"night-waves":nightWavesAdapter,"moth-cover":mothFlameAdapter,"intoxication-single":intoxicationSingleAdapter,"impersonation":impersonationAdapter,"final-message":finalMessageAdapter};
 Object.values(specialAdapters).forEach(adapter=>adapter.setVisible(false));
 const sharedHeroAdapter={
  resize(size){const special=specialAdapters[selected.id];if(special)special.resize(size);else if(selected.id==="echolumen")echolumenAdapter.resize(size);},
