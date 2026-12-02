@@ -2,7 +2,9 @@ name: Browser smoke test
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
+  workflow_dispatch:
   push:
     branches: [cinematic-world-revamp]
 
