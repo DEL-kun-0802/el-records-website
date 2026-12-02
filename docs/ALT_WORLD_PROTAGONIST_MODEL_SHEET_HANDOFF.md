@@ -144,3 +144,8 @@ The protagonist's base model stays unchanged. Only pose, lighting, environment a
 ### ECHOLUMEN prototype refinement
 
 The interactive scene now uses separate eye-opening and blood-trail timelines. Activating Explore no longer resets the opening animation clock. The renderer stops requesting animation frames once the active transitions finish, redraws on resize, and switches to an immediate static state when reduced motion is requested. This is still a procedural study, not the final art pass.
+
+
+### ECHOLUMEN entry behaviour
+
+On entering the study, the eye field now begins opening automatically around the continuously walking figure. The “Replay awakening” control restarts that reveal; “Explore · Bleed the Abyss” triggers the crimson tear effect without restarting the eye-opening clock. Reduced-motion users receive the completed static reveal immediately.
