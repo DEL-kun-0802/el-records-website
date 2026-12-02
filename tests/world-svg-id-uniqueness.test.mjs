@@ -9,7 +9,7 @@ test("all inline SVG IDs are unique across every world adapter",async()=>{
  const duplicates=[];
  for(const file of files){
   const source=await readFile(new URL(file,directory),"utf8");
-  const ids=[...source.matchAll(/\\bid=["']([^"']+)["']/g)].map(match=>match[1]);
+  const ids=[...source.matchAll(/ id=["']([^"']+)["']/g)].map(match=>match[1]);
   for(const id of ids){
    if(seen.has(id))duplicates.push({id,first:seen.get(id),duplicate:file});
    else seen.set(id,file);
