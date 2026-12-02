@@ -45,5 +45,12 @@ Define the visual and interaction direction for the INTOXICATION album world bef
 - [ ] Scene tested on small phone, standard phone, tablet and desktop widths.
 - [ ] Final artwork and animation layers approved before portal integration.
 
-## Status
-This document is a production brief only. It does not claim that final character artwork, animation, or a live portal scene has been completed.
+## Current study status
+
+A first isolated vector scene study now exists:
+- `scripts/worlds/intoxication.mjs` — layered SVG adapter using the shared scene lifecycle.
+- `artwork/intoxication-world-study.html` — standalone interactive preview with Explore and Reset controls.
+
+The concept depicts a clearly adult fictional woman with long dark hair, no horns and fully opaque fashion styling. The Explore beat changes the seated leg pose and gaze without explicit movement. Green practical lighting, haze, throne details and reflective-floor accents are separate visual layers.
+
+This is still a concept study, not approved production character artwork. The required front, three-quarter, profile and costume-detail character sheet has not yet been approved. The scene is intentionally not integrated into the live portal. All production acceptance gates above remain open until the artwork and responsive crops are reviewed.
