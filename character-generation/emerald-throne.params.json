@@ -24,6 +24,5 @@
   "restPose": "A",
   "animations": true,
   "faceShapes": true,
-  "speechShapes": false,
-  "nameNote": "adult gothic throne character; dark hair, emerald eyes, black-green cocktail dress"
+  "speechShapes": false
 }
