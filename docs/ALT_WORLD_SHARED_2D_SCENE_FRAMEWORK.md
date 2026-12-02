@@ -103,5 +103,26 @@ Do not put secrets, signed URLs, Supabase credentials or vault logic in scene co
 - [ ] Existing navigation, release catalogue and Download Vault regression-tested.
 - [ ] Live-site deployment occurs only after explicit approval.
 
-## Current status
-This document defines the shared architecture and acceptance contract. Existing idle, walk and ECHOLUMEN files remain isolated prototypes. The shared runtime described here is not yet implemented or connected to the live portal.
+## Current implementation status
+
+- The shared lifecycle controller is implemented in `scripts/scene-runtime.mjs`.
+- The main homepage preview in `index.html` now delegates its animation lifecycle to the shared controller.
+- ECHOLUMEN has a dedicated world adapter in `scripts/worlds/echolumen.mjs`, with separate eye-awakening and crimson-tear timelines.
+- The ECHOLUMEN adapter layers the existing protagonist walk-cycle SVG study over the procedural eye field. This is still concept artwork, not final production character animation.
+- The other 16 worlds still use the existing shared preview renderer dispatch; they have not yet been migrated to individual world adapters.
+- Node lifecycle tests pass, including duplicate-loop prevention, hidden-tab pause/resume, resize fallback, reduced-motion changes, cleanup and Explore replay.
+- Playwright browser smoke tests pass for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, desktop/mobile layout, protagonist world-scoping and reduced-motion mode.
+- The work is on feature branch `feat/alt-world-protagonist-character-bible` in draft PR #11. It is not deployed to the live site. Live deployment remains gated on review and explicit approval.
+
+## QA gate status
+
+- [x] Controller play/pause/explore/reset/destroy lifecycle implemented.
+- [x] Duplicate animation loops prevented by controller scheduling and covered by tests.
+- [x] Observers, listeners and pending animation frames cleaned up on destroy.
+- [x] Container resize and window-resize fallback covered by tests.
+- [x] Reduced-motion static presentation and live preference changes covered by tests.
+- [ ] Keyboard operation and visible focus reviewed specifically inside every world interaction.
+- [ ] All six target widths (320, 360, 390, 768, 1024 and 1440) reviewed individually.
+- [ ] Low-end device performance measured and recorded.
+- [x] Existing navigation, all 17 release selections, track listing and Download Vault regression-tested in browser smoke tests.
+- [x] Live-site deployment remains gated on explicit approval.
