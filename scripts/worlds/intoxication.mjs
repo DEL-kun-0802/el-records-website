@@ -8,13 +8,17 @@ const sceneMarkup = `
 .intoxication-art .haze{animation:into-haze 12s ease-in-out infinite alternate}
 .intoxication-art .light-pulse{animation:into-pulse 7s ease-in-out infinite}
 .intoxication-art .hair-sway{transform-origin:600px 260px;animation:into-hair 8s ease-in-out infinite}
+.intoxication-art .hair-strands{transform-origin:600px 260px;animation:into-strands 6.5s ease-in-out infinite alternate}
+.intoxication-art .fabric-folds{transform-origin:600px 430px;animation:into-fabric 7s ease-in-out infinite alternate}
 .intoxication-art .breathing{transform-origin:600px 390px;animation:into-breathe 4.8s ease-in-out infinite}
 .intoxication-art .idle-legs,.intoxication-art .explore-legs{transition:opacity .75s ease,transform .75s ease;transform-origin:600px 450px}
 .intoxication-art .explore-legs{opacity:0;transform:translateY(8px) scale(.985)}
 .intoxication-art .idle-legs{opacity:1}
 .intoxication-stage.is-exploring .idle-legs{opacity:0;transform:translateY(8px) scale(.985)}
 .intoxication-stage.is-exploring .explore-legs{opacity:1;transform:translateY(0) scale(1)}
-.intoxication-stage.is-exploring .gaze{transform:rotate(2deg) translateY(-2px)}
+.intoxication-stage.is-exploring .gaze{transform:rotate(2deg) translateY(-2px) scaleY(.97)}
+.intoxication-stage.is-exploring .hair-strands{transform:translateX(1.5px)}
+.intoxication-stage.is-exploring .fabric-folds{opacity:.78;transform:translateY(1px)}
 .intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}
 .intoxication-art .throne-arms{transform-origin:600px 370px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .intoxication-stage.is-exploring .throne-arms{transform:translateY(-4px) rotate(-.35deg)}
@@ -59,6 +63,8 @@ const sceneMarkup = `
 @keyframes into-haze{from{transform:translateX(-16px);opacity:.42}to{transform:translateX(20px);opacity:.7}}
 @keyframes into-pulse{0%,100%{opacity:.45}50%{opacity:.82}}
 @keyframes into-hair{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+@keyframes into-strands{from{transform:translateX(-.5px)}to{transform:translateX(1px)}}
+@keyframes into-fabric{from{transform:translateY(0);opacity:.3}to{transform:translateY(1px);opacity:.52}}
 @keyframes into-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 </style>
 <svg class="intoxication-art" viewBox="0 0 1200 675" role="img" aria-labelledby="into-title into-desc" preserveAspectRatio="xMidYMid slice">
@@ -112,7 +118,9 @@ const sceneMarkup = `
 <path d="M0 490Q600 420 1200 490V675H0Z" fill="#020706"/>
 <path d="M0 550Q600 490 1200 550" stroke="#1c8a5e" stroke-width="2" opacity=".35" fill="none"/>
 <path d="M0 610Q600 545 1200 610" stroke="#0e573d" stroke-width="2" opacity=".3" fill="none"/>
-<g class="floor-reflection" fill="none" stroke-linecap="round">\n <path d="M410 535L330 650M470 525L425 650M790 535L870 650M730 525L775 650" stroke="#31b77a" stroke-width="5" opacity=".34"/>\n <path d="M550 520L520 665M650 520L680 665" stroke="#8be5b5" stroke-width="2" opacity=".22"/>\n</g>\n<g class="light-pulse" opacity=".3">
+<g class="floor-reflection" fill="none" stroke-linecap="round">
+ <path d="M410 535L330 650M470 525L425 650M790 535L870 650M730 525L775 650" stroke="#31b77a" stroke-width="5" opacity=".34"/>
+ <path d="M550 520L520 665M650 520L680 665" stroke="#8be5b5" stroke-width="2" opacity=".22"/>\n</g>\n<g class="light-pulse" opacity=".3">
  <path d="M600 490L340 675H470L600 490L730 675H860Z" fill="#0c8c5b"/>
 </g>
 <!-- The room answers her reveal: converging emerald beams and a waking floor sigil. -->
@@ -154,8 +162,10 @@ const sceneMarkup = `
 <g class="breathing">
  <g class="hair-sway">
   <path d="M520 255Q505 150 555 130Q600 108 645 130Q695 150 680 255L695 440Q680 470 657 440L646 270H554L543 440Q520 470 505 440Z" fill="url(#into-hair)" stroke="#25252c" stroke-width="5"/>
-  <path d="M600 128Q595 180 600 230M535 205L530 420M665 205L670 420" stroke="#625a65" stroke-width="3" opacity=".42" fill="none"/>
-  <path d="M535 210Q520 280 535 370M665 205Q690 285 670 390" stroke="#5a555d" stroke-width="5" opacity=".35" fill="none"/>
+  <g class="hair-strands">
+   <path d="M600 128Q595 180 600 230M535 205L530 420M665 205L670 420" stroke="#625a65" stroke-width="3" opacity=".42" fill="none"/>
+   <path d="M535 210Q520 280 535 370M665 205Q690 285 670 390" stroke="#5a555d" stroke-width="5" opacity=".35" fill="none"/>
+  </g>
  </g>
  <g class="gaze">
   <path d="M540 185Q600 145 660 185L650 275Q600 315 550 275Z" fill="url(#into-skin)"/>
@@ -193,6 +203,9 @@ const sceneMarkup = `
  </g>
  </g>
  <path d="M510 425Q600 455 690 425L675 486H525Z" fill="#070b0c" stroke="#294c40" stroke-width="4"/>
+ <g class="fabric-folds" fill="none" stroke="#91b9a1" stroke-width="2" opacity=".3">
+  <path d="M548 447Q558 462 568 480M652 447Q642 462 632 480M600 447V488"/>
+ </g>
  <path d="M530 443Q600 464 670 443" stroke="#a0b99e" stroke-width="2" opacity=".4" fill="none"/>
  <g class="waist-chain" fill="none" stroke="#c8a86c" stroke-width="2">
   <path d="M548 390Q575 410 600 402Q625 410 652 390"/>
