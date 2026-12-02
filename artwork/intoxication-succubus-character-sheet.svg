@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
 <title id="title">INTOXICATION — Succubus character design study</title>
-<desc id="desc">A clearly adult fictional Asian woman shown in front, three-quarter and profile views, with a face detail and opaque black and emerald corset costume callouts. No horns. Concept-stage vector design sheet.</desc>
+<desc id="desc">A clearly adult fictional Asian woman shown in front, three-quarter and profile views, with a face detail, fitted black-and-emerald corset gown and translucent mesh accents restricted to outer shoulder and side panels. The bust and torso lining remain opaque. No horns. Concept-stage vector design sheet.</desc>
 <defs>
  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101a17"/><stop offset="1" stop-color="#050908"/></linearGradient>
  <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#f0c5a4"/><stop offset="1" stop-color="#b87d62"/></linearGradient>
  <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#39313a"/><stop offset=".38" stop-color="#101015"/><stop offset="1" stop-color="#030406"/></linearGradient>
  <linearGradient id="dress" x2="1" y2="1"><stop stop-color="#243b34"/><stop offset=".5" stop-color="#0b1110"/><stop offset="1" stop-color="#020505"/></linearGradient>
  <linearGradient id="emerald" x2="1" y2="1"><stop stop-color="#7af0b5"/><stop offset="1" stop-color="#075c3d"/></linearGradient>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f0d79b"/><stop offset="1" stop-color="#8c6b35"/></linearGradient>\n <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#9ccbb2" stroke-opacity=".65" stroke-width=".8"/></pattern>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#f0d79b"/><stop offset="1" stop-color="#8c6b35"/></linearGradient>
+ <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#9ccbb2" stroke-opacity=".65" stroke-width=".8"/></pattern>
  </defs>
  <rect width="1600" height="1000" fill="url(#bg)"/>
  <g fill="none" stroke="#2a624a" opacity=".5"><path d="M0 140H1600M0 880H1600"/><path d="M400 150V880M800 150V880M1200 150V880"/></g>
@@ -24,7 +25,7 @@
   <!-- legs -->
   <path d="M112 420L108 565L95 625H128L145 485L160 625H194L175 565L180 420Z" fill="url(#skin)"/>
   <!-- dress body -->
-  <path d="M108 245Q125 260 145 258Q165 260 182 245L202 410Q180 438 145 438Q110 438 88 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>
+  <path d="M108 245Q125 260 145 258Q165 260 182 245L202 410Q180 438 145 438Q110 438 88 410Z" fill="url(#dress)" stroke="#47735d" stroke-width="4"/>\n  <path d="M96 290Q108 300 116 306L110 390L92 397Z M174 306Q182 300 194 290L198 397L180 390Z" fill="url(#mesh)" opacity=".82" stroke="#6da88b" stroke-opacity=".5" stroke-width="1.5"/>
   <path d="M108 246Q126 260 145 260Q164 260 182 246L173 286H117Z" fill="#111a17" stroke="#a8c5ae" stroke-width="2"/>
   <path d="M108 246L78 270L91 290L120 275M182 246L212 270L199 290L170 275" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
   <path d="M90 410Q145 435 200 410L190 448H100Z" fill="#050909" stroke="#377653" stroke-width="3"/>
@@ -96,7 +97,10 @@
   <rect x="38" y="345" width="214" height="118" rx="12" fill="url(#dress)" stroke="#3a7256" stroke-width="2"/>
   <path d="M65 370Q145 400 225 370L210 430Q145 455 80 430Z" fill="#080e0c" stroke="#43b981" stroke-width="4"/>
   <path d="M145 388L155 402L145 416L135 402Z" fill="url(#gold)"/>
-  <text x="145" y="490" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="15" letter-spacing="2">OPAQUE CORSET</text>\n  <rect x="55" y="505" width="180" height="42" rx="7" fill="#173329" fill-opacity=".42" stroke="#6da88b" stroke-opacity=".7"/>\n  <rect x="55" y="505" width="180" height="42" rx="7" fill="url(#mesh)" opacity=".72"/>\n  <text x="145" y="565" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="13" letter-spacing="1">SHEER MESH / OUTER PANELS</text>
+  <text x="145" y="490" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="15" letter-spacing="2">OPAQUE CORSET</text>
+  <rect x="55" y="505" width="180" height="42" rx="7" fill="#173329" fill-opacity=".42" stroke="#6da88b" stroke-opacity=".7"/>
+  <rect x="55" y="505" width="180" height="42" rx="7" fill="url(#mesh)" opacity=".72"/>
+  <text x="145" y="565" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="13" letter-spacing="1">SHEER MESH / OUTER PANELS</text>
   <rect x="55" y="525" width="180" height="48" rx="7" fill="#080d0c" stroke="#43b981" stroke-width="3"/>
   <path d="M70 535Q145 550 220 535" stroke="url(#gold)" stroke-width="3" fill="none"/>
   <text x="145" y="610" text-anchor="middle" fill="#d8e5dc" font-family="Arial" font-size="14" letter-spacing="1">BLACK / EMERALD TRIM</text>
