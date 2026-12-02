@@ -69,8 +69,25 @@ try {
   }
   console.log("MOBILE_ENTRY_VISIBLE");
 
+  const mobileButtons = page.locator(".world-open button");
+  const mobileWorldCount = await mobileButtons.count();
+  if (mobileWorldCount !== 18) throw new Error(`Expected 18 mobile world-entry controls; found ${mobileWorldCount}`);
+  for (let i = 0; i < mobileWorldCount; i++) {
+    await mobileButtons.nth(i).click();
+    await page.waitForFunction(() => document.querySelector("#worldExperience")?.classList.contains("is-open"), null, { timeout: 10000 });
+    await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
+    const mobileCanvas = await page.locator("#worldCanvas").boundingBox();
+    if (!mobileCanvas || mobileCanvas.width < 100 || mobileCanvas.height < 100) throw new Error(`Mobile world ${i + 1} did not create a visible 3D canvas`);
+    await page.locator("#worldExplore").click();
+    await page.waitForFunction(() => document.querySelector("#worldMediaPanel")?.classList.contains("is-visible"), null, { timeout: 3000 });
+    await page.locator("#worldMediaClose").click();
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector("#worldExperience")?.getAttribute("aria-hidden") === "true");
+  }
+  console.log("MOBILE_ALL_WORLDS_COMPLETE");
+
   if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
-  console.log(JSON.stringify({ ok: true, releaseCards: cards, worldButtons, allWorldsOpened: true, allWorldMediaRevealed: true, escapeClose: true, mobileEntryVisible: true }));
+  console.log(JSON.stringify({ ok: true, releaseCards: cards, worldButtons, allWorldsOpened: true, allWorldMediaRevealed: true, escapeClose: true, mobileEntryVisible: true, allMobileWorldsOpened: true }));
 } finally {
   await browser.close();
 }
