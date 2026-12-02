@@ -18,8 +18,8 @@ const sceneMarkup = `
 .intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}
 .intoxication-art .predator-reveal{opacity:0;transition:opacity 1s ease}
 .intoxication-stage.is-exploring .predator-reveal{opacity:1}
-.intoxication-art .predator-reveal path{stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .18s;filter:drop-shadow(0 0 8px #25d88c)}
-.intoxication-stage.is-exploring .predator-reveal path{stroke-dashoffset:0}
+.intoxication-art .predator-reveal path,.intoxication-art .predator-reveal circle{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .18s;filter:drop-shadow(0 0 8px #25d88c)}
+.intoxication-stage.is-exploring .predator-reveal path,.intoxication-stage.is-exploring .predator-reveal circle{stroke-dashoffset:0}
 .intoxication-art .predator-eyes{opacity:0;transition:opacity .55s ease .2s}
 .intoxication-stage.is-exploring .predator-eyes{opacity:1}
 .intoxication-art .predator-smile{opacity:0;transition:opacity .5s ease .35s}
@@ -120,11 +120,11 @@ const sceneMarkup = `
 </g>
 <!-- The reveal: emerald shadow tendrils bloom behind the throne only after Explore. -->
 <g class="predator-reveal" fill="none" stroke-linecap="round">
- <path d="M450 390Q340 300 390 190Q410 145 455 125" stroke="#087d55" stroke-width="20" opacity=".45"/>
- <path d="M750 390Q860 300 810 190Q790 145 745 125" stroke="#087d55" stroke-width="20" opacity=".45"/>
- <path d="M470 340Q360 270 420 210M730 340Q840 270 780 210" stroke="#42d99a" stroke-width="3" opacity=".8"/>
- <path d="M480 430Q380 455 350 530M720 430Q820 455 850 530" stroke="#0b9a65" stroke-width="9" opacity=".55"/>
- <circle cx="600" cy="245" r="175" stroke="#3adf9b" stroke-width="3" opacity=".22"/>
+ <path d="M450 390Q340 300 390 190Q410 145 455 125" pathLength="1" stroke="#087d55" stroke-width="20" opacity=".45"/>
+ <path d="M750 390Q860 300 810 190Q790 145 745 125" pathLength="1" stroke="#087d55" stroke-width="20" opacity=".45"/>
+ <path d="M470 340Q360 270 420 210M730 340Q840 270 780 210" pathLength="1" stroke="#42d99a" stroke-width="3" opacity=".8"/>
+ <path d="M480 430Q380 455 350 530M720 430Q820 455 850 530" pathLength="1" stroke="#0b9a65" stroke-width="9" opacity=".55"/>
+ <circle cx="600" cy="245" r="175" pathLength="1" stroke="#3adf9b" stroke-width="3" opacity=".22"/>
 </g>
 <!-- Adult woman: no horns, fully opaque high-fashion outfit, composed expression. -->
 <g class="breathing">

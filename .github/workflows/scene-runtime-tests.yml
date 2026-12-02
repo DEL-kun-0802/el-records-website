@@ -32,4 +32,4 @@ jobs:
           node --check scripts/worlds/echolumen.mjs
           node --check scripts/worlds/intoxication.mjs
       - name: Run lifecycle tests
-        run: node --test tests/scene-runtime.test.mjs
+        run: node --test tests/scene-runtime.test.mjs tests/intoxication-art.test.mjs
