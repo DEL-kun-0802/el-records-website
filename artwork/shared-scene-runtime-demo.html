@@ -38,14 +38,13 @@ const container=document.querySelector("#scene");
 const canvas=document.querySelector("#art");
 const ctx=canvas.getContext("2d");
 const status=document.querySelector("#status");
-let started=performance.now(),explored=false,paused=false;
+const origin=performance.now();let explored=false,paused=false;
 const eyes=Array.from({length:54},(_,i)=>({x:((i*37)%97+1)/100,y:((i*61)%89+5)/100,r:2+(i%4),phase:(i%9)/9}));
 const adapter={
  resize({width,height,pixelRatio}){canvas.width=Math.round(width*pixelRatio);canvas.height=Math.round(height*pixelRatio);},
- update({time}){started=time||started;},
  isActive(){return true;},
  explore(){explored=true;status.textContent="Explore transition: crimson tears descend through the Abyss.";},
- reset(){explored=false;started=performance.now();status.textContent="Scene reset to its initial state.";},
+ reset(){explored=false;status.textContent="Scene reset to its initial state.";},
  pause(){paused=true;},
  play(){paused=false;},
  render({time,width,height,pixelRatio,reducedMotion}){
@@ -54,7 +53,7 @@ const adapter={
   const bg=ctx.createRadialGradient(width*.5,height*.48,8,width*.5,height*.48,width*.72);
   bg.addColorStop(0,"#3a0717");bg.addColorStop(.48,"#150710");bg.addColorStop(1,"#030205");
   ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
-  const t=reducedMotion?0:(time-started)/1000;
+  const t=reducedMotion?0:(time-origin)/1000;
   eyes.forEach((e,i)=>{
    const open=reducedMotion?1:Math.max(0,Math.min(1,(t-e.phase*.8)/2.2));
    const x=e.x*width,y=e.y*height,rx=e.r*(width/700)*2.2;
