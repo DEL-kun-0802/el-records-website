@@ -62,6 +62,7 @@ try {
     const loversStage = page.locator("#viewerFrame .lost-lovers-stage");
     const memoryStage = page.locator("#viewerFrame .fractured-stage");
     const nightWavesStage = page.locator("#viewerFrame .night-waves-stage");
+    const mothFlameStage = page.locator("#viewerFrame .moth-flame-stage");
     if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
     if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     if (await blackStage.evaluate(el => el.hidden) !== (i !== 4)) throw new Error("In Darkness stage visibility mismatch");
@@ -69,6 +70,7 @@ try {
     if (await loversStage.evaluate(el => el.hidden) !== (i !== 6)) throw new Error("Lost Lovers stage visibility mismatch");
     if (await memoryStage.evaluate(el => el.hidden) !== (i !== 7)) throw new Error("Fractured Memory stage visibility mismatch");
     if (await nightWavesStage.evaluate(el => el.hidden) !== (i !== 8)) throw new Error("Night Waves stage visibility mismatch");
+    if (await mothFlameStage.evaluate(el => el.hidden) !== (i !== 9)) throw new Error("Moth To A Flame stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
@@ -82,6 +84,7 @@ try {
     if (i === 6 && !(await loversStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Lost Lovers shadow did not approach on Explore");
     if (i === 7 && !(await memoryStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Fractured Memory cross did not shine on Explore");
     if (i === 8 && !(await nightWavesStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Night Waves highway did not accelerate on Explore");
+    if (i === 9 && !(await mothFlameStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Moth To A Flame face-fire did not ignite on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");
