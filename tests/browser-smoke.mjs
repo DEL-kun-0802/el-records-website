@@ -212,7 +212,7 @@ try {
   if (!reducedMotion) throw new Error("Reduced-motion preference was not applied");
   await page.locator("#releaseGrid .release").first().click();
   await page.locator("#releaseGrid .release").nth(2).click();
-  await page.locator("#enterWorld").click();
+  await page.locator("#exploreWorld").click();
   const blueReducedFigure = await page.locator("#viewerFrame .blue-passage-stage .figure").getAttribute("src");
   if (!blueReducedFigure?.includes("protagonist-idle-study.svg")) throw new Error("Blue Passage did not switch to a static protagonist in reduced-motion mode");
   await page.locator("#exploreWorld").click();
@@ -225,12 +225,11 @@ try {
   ];
   for (let i = 1; i < cardCount; i++) {
     await page.locator("#releaseGrid .release").nth(i).click();
-    await page.locator("#enterWorld").click();
+    await page.locator("#exploreWorld").click();
     const stage = page.locator(`#viewerFrame ${reducedMotionStageSelectors[i]}`);
     if (!(await stage.evaluate(el => el.classList.contains("is-reduced-motion")))) {
       throw new Error(`World ${i + 1} did not receive reduced-motion preference`);
     }
-    await page.locator("#exploreWorld").click();
     if (!(await page.locator("#viewerHint").innerText()).includes("REDUCED-MOTION MODE")) {
       throw new Error(`World ${i + 1} did not preserve its static composition in reduced-motion mode`);
     }
@@ -274,11 +273,10 @@ try {
   await throttledSession.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   for (let i = 0; i < cardCount; i++) {
     await page.locator("#releaseGrid .release").nth(i).click();
-    await page.locator("#enterWorld").click();
     await page.locator("#exploreWorld").click();
     const hint = await page.locator("#viewerHint").innerText();
     if (!hint.includes("SIGNATURE EXPLORE SEQUENCE ACTIVATED")) {
-      throw new Error(`World ${i + 1} failed its Enter/Explore interaction under 4x CPU throttling`);
+      throw new Error(`World ${i + 1} failed its Explore interaction under 4x CPU throttling`);
     }
   }
   await throttledSession.detach();
