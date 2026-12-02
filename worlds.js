@@ -50,22 +50,11 @@ function loadSceneAsset(url,onLoad,onError){
   if(!task){task=new Promise((resolve,reject)=>loader.load(url,gltf=>resolve(gltf.scene),undefined,reject));assetCache.set(url,task)}
   task.then(model=>onLoad(model.clone(true))).catch(error=>{assetCache.delete(url);if(onError)onError(error)});
 }
+// Hybrid asset policy: imported GLBs only where the real environment fits the release.
 const environmentAssets={
   succubus:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  blueflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  redflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  darkflame:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  memory:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  abyss:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  skulls:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  mirror:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
-  eye:{url:"https://cdn.3dassets.dev/assets/23058/v1/model.glb",z:28,y:2.3},
   grave:{url:"https://cdn.3dassets.dev/assets/23059/v1/model.glb",z:25,y:3.3},
   club:{url:"https://cdn.3dassets.dev/assets/34142/v1/model.glb",z:23,y:2.1},
-  tower:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  thunder:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  hope:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
-  lover:{url:"https://cdn.3dassets.dev/assets/32798/v1/model.glb",z:49,y:8},
   collapse:{url:"https://cdn.3dassets.dev/assets/29075/v1/model.glb",z:36,y:3.5},
   road:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5},
   synth:{url:"https://cdn.3dassets.dev/assets/32487/v1/model.glb",z:19,y:1.5}
@@ -171,8 +160,66 @@ function addSceneStory(parent,key,t){
  if(key==="hope"){const figureMat=mat(0x25202a,.9,.05),figure=new THREE.Mesh(new THREE.CapsuleGeometry(.42,1.5,6,12),figureMat);figure.position.set(1.8,1.5,-12);parent.add(figure);const head=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),figureMat);head.position.set(1.8,2.85,-12);parent.add(head);const ray=new THREE.SpotLight(0xffedc4,160,60,Math.PI/10,.45,1);ray.position.set(-2,22,-8);ray.target.position.set(1.8,1,-12);ray.userData={lightPulse:true,baseIntensity:160,phase:.7};parent.add(ray,ray.target)}
  if(key==="tower"){for(let i=0;i<3;i++){const arc=new THREE.Mesh(new THREE.TorusGeometry(5+i*2,.045,6,64),new THREE.MeshBasicMaterial({color:0x8ca9e8,transparent:true,opacity:.25}));arc.position.set(0,9+i*1.3,-8);arc.rotation.x=Math.PI/2;arc.userData.spin=.035+i*.018;parent.add(arc)}}
 }
-function buildGeneric(key,t){const g=new THREE.Group();if(["blueflame","redflame","darkflame","thunder","club","memory","lover","hope","abyss"].includes(key)){g.add(buildHall(key,t))}else if(["synth","road"].includes(key)){g.add(buildRoad(key,t))}else if(key==="grave"){g.add(buildGrave(key,t))}else if(key==="eye"){g.add(buildEye(t))}else if(key==="mirror"){g.add(buildMirror(t))}else if(key==="tower"){g.add(buildTower(t))}else if(key==="skulls"){for(let i=0;i<2;i++){const skull=new THREE.Mesh(new THREE.SphereGeometry(1.35,24,18),mat(i?0x146c48:0x8b1730));skull.scale.set(1,.9,.85);skull.position.set(i?1.5:-1.5,3,-8);g.add(skull);const jaw=new THREE.Mesh(new THREE.BoxGeometry(1.25,.35,.75),mat(i?0x146c48:0x8b1730));jaw.position.set(i?1.5:-1.5,2.1,-8);g.add(jaw)}}else if(key==="collapse"){for(let i=0;i<30;i++){const shard=new THREE.Mesh(new THREE.BoxGeometry(.5+Math.random()*2,.4+Math.random()*2,.4),mat(i%2?0x253653:0x141e30));shard.position.set((Math.random()-.5)*18,Math.random()*8-2,-Math.random()*22);shard.rotation.set(Math.random(),Math.random(),Math.random());shard.userData={float:true,baseY:shard.position.y,speed:.18+Math.random()*.35,phase:Math.random()*6,spin:(Math.random()-.5)*.45};g.add(shard)}}else{g.add(buildHall(key,t))}
- if(key==="memory"||key==="abyss")g.add(buildCross(t));if(key==="tower")g.add(buildTower(t));if(key==="eye"){const ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.12,8,64),mat(t.accent));ring.position.set(0,4,-8);g.add(ring)}return g}
+function buildGeneric(key,t){
+ const g=new THREE.Group();
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),mat(t.ground,.95,.02));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.22,-12);g.add(ground);
+ const rock=(x,y,z,sx,sy,sz,c=0x303846)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1),mat(c,.9,.1));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(Math.random(),Math.random(),Math.random());g.add(m);return m};
+ const tree=(x,z,h,c=0x111720)=>{const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.1,.22,h*.48,7),mat(0x17171b));trunk.position.set(x,h*.24,z);g.add(trunk);for(let n=0;n<3;n++){const crown=new THREE.Mesh(new THREE.ConeGeometry(1.15-n*.2,h*.32,7),mat(c));crown.position.set(x,h*.42+n*h*.18,z);g.add(crown)}};
+ const glow=(x,y,z,r,c=t.light)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,14,10),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.72}));m.position.set(x,y,z);g.add(m);return m};
+ if(key==="blueflame"){
+  // Frozen alien wilderness: ice spires, glaciers and aurora ribbons.
+  for(let i=0;i<15;i++){const x=(i-7)*2,z=-7-(i%4)*5,h=4+Math.random()*5,m=new THREE.Mesh(new THREE.ConeGeometry(.7+Math.random()*.6,h,5),mat(i%2?0x17425b:0x9bcbdc,.22,.5));m.position.set(x,h/2,z);m.rotation.z=(Math.random()-.5)*.2;g.add(m)}
+  for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(7+i*1.2,.04,5,80),new THREE.MeshBasicMaterial({color:0x329fff,transparent:true,opacity:.4}));r.position.set(0,8+i*.4,-18);r.rotation.x=1.05;g.add(r)}
+ }else if(key==="redflame"){
+  // Performance theatre: stage, velvet drapes, lighting truss and theatrical spots.
+  const velvet=mat(0x65152c,.95,.02);addBox(g,0,.12,-9,18,.45,9,mat(0x241018,.5,.4));addBox(g,0,7,-14,22,.3,.35,mat(0x35313a));
+  for(let x=-9;x<=9;x+=3)addBox(g,x,3.8,-13,1.1,7.5,.4,velvet);
+  for(const x of [-6,0,6]){const l=new THREE.SpotLight(0xff3155,95,36,Math.PI/8,.5,1);l.position.set(x,10,-5);l.target.position.set(x*.3,0,-10);g.add(l,l.target)}
+ }else if(key==="darkflame"){
+  // Charred forest with ember ground and scattered flames.
+  for(let i=0;i<30;i++){const x=(Math.random()-.5)*34,z=-3-Math.random()*29,h=4+Math.random()*5;tree(x,z,h,0x100b12);if(i%2===0)addFlame(g,x,z,0xc12b43,.7+Math.random())}
+  for(let i=0;i<30;i++)glow((Math.random()-.5)*24,.1+Math.random(),-Math.random()*25,.035,0xff6035);
+ }else if(key==="lover"){
+  // Open-air rose garden with reflecting pool and sculptural garden arches.
+  const water=new THREE.Mesh(new THREE.PlaneGeometry(18,28),new THREE.MeshPhysicalMaterial({color:0x1b3543,metalness:.7,roughness:.12,clearcoat:1}));water.rotation.x=-Math.PI/2;water.position.set(0,-.12,-12);g.add(water);
+  for(const side of [-1,1])for(let i=0;i<9;i++){const x=side*5.4,z=-2-i*3,stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,1.5,6),mat(0x31533b));stem.position.set(x,.7,z);g.add(stem);const rose=new THREE.Mesh(new THREE.SphereGeometry(.28,12,10),mat(i%2?0xb51f51:0xd6a0ae));rose.position.set(x,1.5,z);g.add(rose)}
+  for(let i=0;i<5;i++){const arch=new THREE.Mesh(new THREE.TorusGeometry(3.1,.1,8,48,Math.PI),mat(0x92776e,.55,.4));arch.position.set((i-2)*4,3,-12-i*2);arch.rotation.z=Math.PI;g.add(arch)}glow(0,10,-26,2.5,0xffe7c4);
+ }else if(key==="memory"){
+  // Abandoned memory archive: vitrines, plinths and floating glass artefacts.
+  const wall=mat(0x202b3b,.5,.35);addBox(g,0,4,-23,34,9,.6,wall);addBox(g,-16,3,-12,.6,7,23,wall);addBox(g,16,3,-12,.6,7,23,wall);
+  for(let i=0;i<9;i++){const x=(i-4)*3.4,z=-7-(i%3)*5;addBox(g,x,.65,z,1.4,1.3,1.4,mat(0x65798c,.3,.6));const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.55),new THREE.MeshPhysicalMaterial({color:0xb7d5e7,metalness:.65,roughness:.08,transparent:true,opacity:.7}));crystal.position.set(x,2,z);crystal.userData={float:true,baseY:2,speed:.35,phase:i};g.add(crystal)}
+  for(let i=0;i<14;i++)rock((Math.random()-.5)*20,2+Math.random()*5,-5-Math.random()*20,.08,.7,.08,0x91a9c1);
+ }else if(key==="thunder"){
+  // Exposed mountain ridge under a violent storm; no buildings or arches.
+  for(let i=0;i<13;i++){const x=(i-6)*3.6,h=6+Math.random()*10,m=new THREE.Mesh(new THREE.ConeGeometry(2.5,h,5),mat(i%2?0x182033:0x30394c));m.position.set(x,h*.38,-18-Math.random()*10);g.add(m)}
+  const cloud=new THREE.Mesh(new THREE.SphereGeometry(11,24,14),new THREE.MeshBasicMaterial({color:0x111a2d,transparent:true,opacity:.55}));cloud.scale.set(1.8,.35,1);cloud.position.set(0,12,-20);g.add(cloud);
+ }else if(key==="abyss"){
+  // Vertical void with descending rings and drifting rock shelves.
+  for(let i=0;i<20;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(3+i*.48,.035,5,64),new THREE.MeshBasicMaterial({color:i%3?0x625b51:0xf4dfb6,transparent:true,opacity:.38}));ring.position.set(0,7-i*.65,-10-i*.4);ring.rotation.x=Math.PI/2;ring.userData.spin=.012+i*.002;g.add(ring)}
+  for(let i=0;i<20;i++){const a=i*2.4,r=5+Math.random()*7;rock(Math.cos(a)*r,Math.sin(a)*r*.55,-8-Math.random()*20,.6+Math.random(),.4+Math.random(),.7+Math.random(),0x292a35)}
+ }else if(key==="hope"){
+  // Dawn landscape with rolling hills, waterline and a warm horizon.
+  for(let i=0;i<9;i++){const hill=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),mat(i%2?0x384238:0x514b42));hill.scale.set(7,1.8,4);hill.position.set((i-4)*5,-.6,-18-(i%3)*5);g.add(hill)}
+  glow(0,12,-28,4,0xffe4a8);for(let i=0;i<45;i++){const p=glow((Math.random()-.5)*24,Math.random()*9,-Math.random()*27,.035,0xffe7b5);p.userData={float:true,baseY:p.position.y,speed:.2+Math.random()*.2,phase:i}}
+ }else if(key==="tower"){
+  // Modern skyline rooftop: illuminated high-rises, antenna and open roof deck.
+  for(let i=0;i<17;i++){const x=(i-8)*2.3,w=1.2+Math.random()*1.4,h=5+Math.random()*13;const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,2+Math.random()*3),mat(i%2?0x171e2a:0x222b3a,.7,.25));b.position.set(x,h/2,-21-Math.random()*7);g.add(b);for(let y=2;y<h-1;y+=2){const win=new THREE.Mesh(new THREE.BoxGeometry(w*.65,.06,.04),new THREE.MeshBasicMaterial({color:0x8aa6ca,transparent:true,opacity:.45}));win.position.set(x,y,-19);g.add(win)}}
+  addBox(g,0,.05,-7,28,.25,22,mat(0x171a22,.65,.35));const antenna=new THREE.Mesh(new THREE.CylinderGeometry(.035,.12,11,8),mat(t.accent));antenna.position.set(0,5,-12);g.add(antenna);glow(0,10,-12,.22,0x8ab9ff);
+ }else if(key==="skulls"){
+  for(let i=0;i<2;i++){const skull=new THREE.Mesh(new THREE.SphereGeometry(1.35,24,18),mat(i?0x146c48:0x8b1730));skull.scale.set(1,.9,.85);skull.position.set(i?1.5:-1.5,3,-8);g.add(skull);const jaw=new THREE.Mesh(new THREE.BoxGeometry(1.25,.35,.75),mat(i?0x146c48:0x8b1730));jaw.position.set(i?1.5:-1.5,2.1,-8);g.add(jaw)}
+ }else if(key==="collapse"){
+  for(let i=0;i<42;i++){const shard=new THREE.Mesh(new THREE.BoxGeometry(.5+Math.random()*2,.4+Math.random()*2,.4),mat(i%2?0x253653:0x141e30));shard.position.set((Math.random()-.5)*18,Math.random()*8-2,-Math.random()*22);shard.rotation.set(Math.random(),Math.random(),Math.random());shard.userData={float:true,baseY:shard.position.y,speed:.18+Math.random()*.35,phase:Math.random()*6,spin:(Math.random()-.5)*.45};g.add(shard)}
+ }else if(key==="grave"){g.add(buildGrave(key,t))}
+ else if(key==="club"||key==="succubus"){g.add(buildHall(key,t))}
+ else if(key==="synth"||key==="road"){g.add(buildRoad(key,t))}
+ else if(key==="mirror"){g.add(buildMirror(t))}
+ else if(key==="eye"){g.add(buildEye(t))}
+ else{for(let i=0;i<12;i++)rock((Math.random()-.5)*24,Math.random()*2-1,-4-Math.random()*25,1+Math.random()*2,.5+Math.random(),1+Math.random()*2,0x222633)}
+ if(key==="memory"||key==="abyss")g.add(buildCross(t));
+ if(key==="tower"){for(let i=0;i<3;i++){const arc=new THREE.Mesh(new THREE.TorusGeometry(5+i*2,.045,6,64),new THREE.MeshBasicMaterial({color:0x8ca9e8,transparent:true,opacity:.25}));arc.position.set(0,9+i*1.3,-8);arc.rotation.x=Math.PI/2;arc.userData.spin=.035+i*.018;g.add(arc)}}
+ if(key==="eye"){const ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.12,8,64),mat(t.accent));ring.position.set(0,4,-8);g.add(ring)}
+ return g;
+}
 function init(){const mobile=matchMedia("(max-width: 720px)").matches;try{renderer=new THREE.WebGLRenderer({canvas,antialias:!mobile,alpha:false,powerPreference:"high-performance"})}catch(error){console.warn("WebGL is unavailable for this release world.",error);renderer=null;return false}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.15:1.6));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=!mobile;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,150);camera.position.set(0,3.4,15);clock=new THREE.Clock();scene.add(new THREE.HemisphereLight(0xb7c4d8,0x09070a,1.1));return true}
 function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(scene){scene.traverse(o=>{if(o.userData.float)o.position.y=o.userData.baseY+Math.sin(t*o.userData.speed+o.userData.phase)*.14;if(o.userData.flamePulse){const pulse=1+Math.sin(t*7+o.userData.flamePhase)*.11;o.scale.set(pulse,1+Math.sin(t*9+o.userData.flamePhase)*.16,pulse)}if(o.userData.clubLight){o.position.x=o.userData.baseX+Math.sin(t*o.userData.clubSpeed+o.userData.clubPhase)*o.userData.clubRange;o.position.z=o.userData.baseZ+Math.cos(t*o.userData.clubSpeed+o.userData.clubPhase)*o.userData.clubRange*.55;const reveal=Math.min(1,t/3.8),ease=reveal*reveal*(3-2*reveal);o.intensity=o.userData.clubPower*(.12+.88*ease)*(.72+.28*Math.sin(t*2.1+o.userData.clubPhase))}if(o.userData.lightning){o.intensity=o.userData.baseIntensity*(Math.sin(t*13+o.userData.phase)>.88?1:.08)}if(o.userData.walkAway){o.position.z=o.userData.baseZ-((t*o.userData.speed)%18)}if(o.userData.succubusBreath){o.position.y=2.15+Math.sin(t*1.6)*.018}if(o.userData.succubusGesture){const reveal=Math.min(1,t/3.5),ease=reveal*reveal*(3-2*reveal);o.rotation.z=-.08-ease*.18+Math.sin(t*.85)*.045;o.rotation.x=Math.sin(t*.7)*.035}if(o.userData.succubusMist){o.position.x=o.userData.baseX+Math.sin(t*.22+o.userData.mistPhase)*.65;o.material.opacity=.035+.025*(.5+.5*Math.sin(t*.65+o.userData.mistPhase))}if(o.userData.spin){o.rotation.y+=o.userData.spin*.016}if(o.userData.pulse){const p=.94+.06*Math.sin(t*1.7+o.userData.phase);o.scale.x=p;o.scale.y=p}if(o.userData.lightPulse){o.intensity=o.userData.baseIntensity*(.84+.16*Math.sin(t*1.25+o.userData.phase))}if(o.userData.succubusHead){const reveal=Math.min(1,t/3.2),ease=reveal*reveal*(3-2*reveal);o.rotation.y=-.32*(1-ease)+Math.sin(t*.42)*.035;o.rotation.x=-.035*ease+Math.sin(t*.7)*.012;o.rotation.z=Math.sin(t*.7)*.018}if(o.userData.succubusSmile){const reveal=Math.min(1,Math.max(0,(t-2.1)/2.4));const ease=reveal*reveal*(3-2*reveal);o.scale.set(1+ease*.2,1+ease*.12,1)}if(o.userData.succubusHair){o.rotation.z=o.userData.hairSide*(.025+Math.sin(t*1.15+o.userData.hairSide)*.035)}if(o.userData.succubusBlink){const blink=Math.pow(Math.max(0,Math.sin(t*.8+o.userData.blinkPhase)),32);o.scale.y=1-blink*.88}});const orbit=yaw*.004,cinematicPush=activeKey==="succubus"?-Math.min(5,t*.55):activeKey==="eye"?-Math.min(11,t*1.1):0,radius=cameraHomeZ+zoom+cinematicPush;camera.position.x+=(Math.sin(orbit)*radius*.12+Math.sin(t*.12)*.22-camera.position.x)*.035;camera.position.y+=(cameraHomeY+pitch*.045-camera.position.y)*.025;camera.position.z+=(radius-(1-Math.cos(orbit))*radius*.12-camera.position.z)*.035;const vehicle=scene.getObjectByName("portal-vehicle");if(vehicle)vehicle.position.z=4-((t*1.25)%28);camera.lookAt(0,cameraTargetY,activeKey==="succubus"?-9:-4);renderer.render(scene,camera)}}
 function openWorld(key,card){activeKey=key;activeCharacter=null;const d=descriptions[key]||["ALT WORLD","Unknown World","A new world is waiting."];document.getElementById("worldEyebrow").textContent=d[0];document.getElementById("worldHeading").textContent=d[1];document.getElementById("worldDescription").textContent=d[2];const spotify=card?.querySelector('.card-links a[href*="open.spotify.com/"]');document.getElementById("worldListen").href=spotify?.href||"https://open.spotify.com/artist/5to7";modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";loaderEl.classList.remove("is-hidden");loaderEl.textContent="ENTERING THE WORLD…";if(!renderer&&!init()){loaderEl.textContent="3D preview is unavailable in this browser. Please try a browser with WebGL support.";loaderEl.classList.remove("is-hidden");return}if(raf)cancelAnimationFrame(raf);scene=new THREE.Scene();const th=themes[key]||themes.succubus;scene.background=new THREE.Color(0x030405);scene.fog=new THREE.FogExp2(th.fog,.026);scene.add(new THREE.HemisphereLight(0xbac6dc,th.ground,1.15));const keyLight=new THREE.DirectionalLight(th.light,3.2);keyLight.position.set(-7,12,6);keyLight.castShadow=true;scene.add(keyLight);const glow=new THREE.PointLight(th.light,32,38);glow.position.set(0,6,-9);scene.add(glow);const fill=new THREE.PointLight(th.accent,18,30);fill.position.set(8,3,-4);scene.add(fill);
