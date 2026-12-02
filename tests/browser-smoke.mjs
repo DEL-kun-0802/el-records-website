@@ -80,6 +80,21 @@ try {
   await page.locator("#enterWorld").click();
   await page.locator("#exploreWorld").click();
   await page.screenshot({ path: "artifacts/portal-mobile.png", fullPage: true });
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const metrics = await page.evaluate(() => {
+      const frame = document.querySelector("#viewerFrame").getBoundingClientRect();
+      const figure = document.querySelector("#viewerFrame .echolumen-figure").getBoundingClientRect();
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        figureInsideFrame: figure.left >= frame.left - 1 && figure.right <= frame.right + 1
+      };
+    });
+    if (metrics.document > metrics.viewport + 1) throw new Error(`Homepage overflow at ${width}px: ${JSON.stringify(metrics)}`);
+    if (!metrics.figureInsideFrame) throw new Error(`ECHOLUMEN protagonist crops outside the frame at ${width}px`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   console.log("MOBILE_LAYOUT_AND_INTERACTION_COMPLETE");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -99,8 +114,19 @@ try {
   if (!(await intoxicationStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION Explore pose did not activate");
   await page.locator("#reset").click();
   if (await intoxicationStage.evaluate(el => el.classList.contains("is-exploring"))) throw new Error("INTOXICATION reset did not restore the initial pose");
-  const intoxicationDimensions = await page.locator("#intoxicationScene").evaluate(el => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
-  if (intoxicationDimensions.scrollWidth > intoxicationDimensions.width + 1) throw new Error("INTOXICATION scene overflows its container");
+  for (const width of [320, 360, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.locator("#intoxicationScene").evaluate(el => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
+    if (dimensions.scrollWidth > dimensions.width + 1) throw new Error(`INTOXICATION scene overflows at ${width}px`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.keyboard.press("Tab");
+  if (await page.evaluate(() => document.activeElement?.id) !== "explore") throw new Error("INTOXICATION Explore control is not first in keyboard order");
+  const focusOutline = await page.locator("#explore").evaluate(el => getComputedStyle(el).outlineWidth);
+  if (focusOutline === "0px") throw new Error("INTOXICATION keyboard focus indicator is missing");
+  await page.keyboard.press("Enter");
+  if (!(await intoxicationStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION Explore did not activate from the keyboard");
+  await page.locator("#reset").click();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector("#intoxicationScene .intoxication-stage", { timeout: 10000 });
