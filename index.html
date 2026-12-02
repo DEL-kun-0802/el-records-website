@@ -52,6 +52,7 @@ import { createEcholumenAdapter } from "./scripts/worlds/echolumen.mjs";
 import { createBluePassageAdapter } from "./scripts/worlds/licht-n-schatten.mjs";
 import { createVocalRealmsAdapter } from "./scripts/worlds/licht-n-schatten-vocal-realms.mjs";
 import { createBlackfireAdapter } from "./scripts/worlds/in-darkness.mjs";
+import { createClosedDreamsAdapter } from "./scripts/worlds/closed-dreams.mjs";
 const releases=[
 {id:"echolumen",name:"ECHOLUMEN",type:"Album",tag:"The watching Abyss",desc:"A hooded figure walks through the Abyss as millions of eyes open around him. On Explore, every eye bleeds into the dark.",scene:"eyes",action:"eyes"},
 {id:"intoxication-album",name:"INTOXICATION",type:"Album",tag:"Emerald temptation",desc:"An adult Asian succubus sits in an eerie emerald nightclub. On Explore, she shifts into a confident, provocative seated pose.",scene:"club",action:"seduce"},
@@ -235,7 +236,8 @@ const echolumenAdapter=createEcholumenAdapter(hero,{container:frame});
 const bluePassageAdapter=createBluePassageAdapter(frame);
 const vocalRealmsAdapter=createVocalRealmsAdapter(frame);
 const blackfireAdapter=createBlackfireAdapter(frame);
-const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter};
+const closedDreamsAdapter=createClosedDreamsAdapter(frame);
+const specialAdapters={"alt-world":bluePassageAdapter,"vocals-realms":vocalRealmsAdapter,"in-darkness":blackfireAdapter,"closed-dreams":closedDreamsAdapter};
 Object.values(specialAdapters).forEach(adapter=>adapter.setVisible(false));
 const sharedHeroAdapter={
  resize(size){const special=specialAdapters[selected.id];if(special)special.resize(size);else if(selected.id==="echolumen")echolumenAdapter.resize(size);},

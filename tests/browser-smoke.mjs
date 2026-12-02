@@ -58,9 +58,11 @@ try {
     const blueStage = page.locator("#viewerFrame .blue-passage-stage");
     const redStage = page.locator("#viewerFrame .vocal-fire-stage");
     const blackStage = page.locator("#viewerFrame .blackfire-stage");
+    const glitchStage = page.locator("#viewerFrame .glitch-stage");
     if (await blueStage.evaluate(el => el.hidden) !== (i !== 2)) throw new Error("Blue Passage stage visibility mismatch");
     if (await redStage.evaluate(el => el.hidden) !== (i !== 3)) throw new Error("Vocals Realms stage visibility mismatch");
     if (await blackStage.evaluate(el => el.hidden) !== (i !== 4)) throw new Error("In Darkness stage visibility mismatch");
+    if (await glitchStage.evaluate(el => el.hidden) !== (i !== 5)) throw new Error("Closed Dreams stage visibility mismatch");
     await enter.click();
     if (!(await frame.evaluate(el => el.classList.contains("revealed")))) throw new Error(`World ${i + 1} did not reveal`);
     if (await explore.isDisabled()) throw new Error(`Explore remained locked after entering world ${i + 1}`);
@@ -70,6 +72,7 @@ try {
     if (i === 2 && !(await blueStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Blue Passage fire did not awaken on Explore");
     if (i === 3 && !(await redStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Vocals Realms spiral did not awaken on Explore");
     if (i === 4 && !(await blackStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("In Darkness blackfire did not awaken on Explore");
+    if (i === 5 && !(await glitchStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("Closed Dreams glitch cuts did not activate on Explore");
     if (i === 0) await page.screenshot({ path: "artifacts/echolumen-desktop-revealed.png" });
   }
   console.log("DESKTOP_ALL_17_WORLDS_COMPLETE");

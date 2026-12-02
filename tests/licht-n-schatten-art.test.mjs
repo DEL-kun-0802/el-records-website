@@ -58,3 +58,13 @@ test("In Darkness uses environmental blackfire and a reduced-motion-safe protago
   assert.match(source, /setVisible\(value\)/);
   assert.match(source, /destroy\(\)/);
 });
+
+test("Closed Dreams keeps the protagonist still and intensifies glitch cuts on Explore", async () => {
+  const source = await readFile(new URL("../scripts/worlds/closed-dreams.mjs", import.meta.url), "utf8");
+  assert.match(source, /protagonist-idle-study\.svg/);
+  assert.match(source, /class="tear"/);
+  assert.match(source, /is-exploring \.tear/);
+  assert.match(source, /class="ghost"/);
+  assert.match(source, /setReducedMotion\(value\)/);
+  assert.match(source, /setVisible\(value\)/);
+});
