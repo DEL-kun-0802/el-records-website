@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
 
 const browser = await chromium.launch({
   headless: true,
@@ -6,6 +7,7 @@ const browser = await chromium.launch({
 });
 
 const errors = [];
+await mkdir("artifacts", { recursive: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnstile] Error: 110200.")) errors.push(error.message); });
 // Force the authored fallback scenes so the smoke test also covers the no-asset-network path.
@@ -37,6 +39,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.classList.contains("is-open"), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
     if (i === 0) {
+      await page.screenshot({ path: "artifacts/succubus-desktop.png" });
       await page.waitForFunction(() => document.querySelector("#worldCanvas")?.dataset.characterAsset === "succubus", null, { timeout: 20000 });
       const clips = await page.locator("#worldCanvas").evaluate(el => ({ idle: el.dataset.characterIdleClip, greeting: el.dataset.characterGreetingClip }));
       if (clips.idle !== "Sit idle (chair)" || clips.greeting !== "Wave") throw new Error(`Unexpected Succubus clips: ${JSON.stringify(clips)}`);
@@ -77,6 +80,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#worldExperience")?.classList.contains("is-open"), null, { timeout: 10000 });
     await page.waitForFunction(() => document.querySelector("#worldLoader")?.classList.contains("is-hidden"), null, { timeout: 15000 });
     const mobileCanvas = await page.locator("#worldCanvas").boundingBox();
+    if (i === 0) await page.screenshot({ path: "artifacts/succubus-mobile.png" });
     if (!mobileCanvas || mobileCanvas.width < 100 || mobileCanvas.height < 100) throw new Error(`Mobile world ${i + 1} did not create a visible 3D canvas`);
     await page.locator("#worldExplore").click();
     await page.waitForFunction(() => document.querySelector("#worldMediaPanel")?.classList.contains("is-visible"), null, { timeout: 3000 });
