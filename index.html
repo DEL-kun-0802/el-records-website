@@ -998,14 +998,8 @@
         objects += cinematic[key] || '';
         return '<div class="scene-art scene-' + key + '" role="img" aria-label="' + label + '" style="--scene-key:' + key + '"><div class="scene-portal-ring"></div>' + sceneIllustration(key) + objects + '<div class="scene-vignette"></div><span class="scene-caption">' + label + '</span></div>';
       };
-      sceneSpecs.forEach((spec) => {
-        const card = document.querySelector(".release-card[" + spec.match + "]");
-        if (!card) return;
-        const cover = card.querySelector(".cover-wrap");
-        if (!cover || cover.querySelector(".scene-art")) return;
-        cover.classList.add("has-scene");
-        cover.insertAdjacentHTML("afterbegin", sceneMarkup(spec.key, spec.label));
-      });
+      // Legacy abstract SVG scenes are intentionally not rendered on release covers.
+      // The original cover artwork remains visible; the interactive 3D world opens separately.
 
       // The Spotify album player contains the release's individual selectable tracks.
         let details = card.querySelector(".track-details");
