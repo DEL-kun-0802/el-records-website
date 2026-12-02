@@ -139,3 +139,8 @@ The protagonist's base model stays unchanged. Only pose, lighting, environment a
 - Keep all essential scene meaning available without motion; respect reduced-motion settings.
 - Never use the protagonist model as a substitute for the separate succubus, female shadow or holy-light figure.
 
+
+
+### ECHOLUMEN prototype refinement
+
+The interactive scene now uses separate eye-opening and blood-trail timelines. Activating Explore no longer resets the opening animation clock. The renderer stops requesting animation frames once the active transitions finish, redraws on resize, and switches to an immediate static state when reduced motion is requested. This is still a procedural study, not the final art pass.
