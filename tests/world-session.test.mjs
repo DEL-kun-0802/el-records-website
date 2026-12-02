@@ -27,13 +27,13 @@ test("GLB loader preserves rigged skeletons and animation clips", () => {
 test("Explore switches a loaded character to its beckon animation", () => {
   assert.match(source, /function setCharacterAnimation\(name\)/);
   assert.match(source, /setCharacterAnimation\("beckon"\)/);
-  assert.match(source, /idle:\/\^Sit idle\$\/i/);
+  assert.match(source, /idle:\/\^Sit idle\/i/);
   assert.match(source, /beckon:\/\^Wave\$\/i/);
 });
 
 test("INTOXICATION prefers the seated rigged character and maps its greeting clip", () => {
   assert.match(source, /assets\/characters\/succubus\.glb/);
-  assert.match(source, /clips:\{idle:\/\^Sit idle\$\/i,beckon:\/\^Wave\$\/i\}/);
+  assert.match(source, /clips:\{idle:\/\^Sit idle\/i,beckon:\/\^Wave\$\/i\}/);
   assert.match(source, /activeCharacter\.parent\.remove\(activeCharacter\)/);
   assert.match(source, /next\.setLoop\(THREE\.LoopOnce,1\)/);
 });
