@@ -63,11 +63,11 @@ function loadRiggedCharacter(url,parent,{position=[0,0,0],scale=1,clips={idle:/^
     const idle=actions.idle||null;
     if(idle)idle.reset().fadeIn(.25).play();
     const entry={mixer,actions,idle,active:"idle"};
-    mixer.addEventListener("finished",event=>{if(event.action===actions.beckon&&idle){actions.beckon.fadeOut(.18);idle.reset().fadeIn(.18).play();entry.active="idle"}});
-    characterMixers.push(entry);if(onReady)onReady(model,animations,actions);
+    mixer.addEventListener("finished",event=>{if(event.action===actions.beckon&&idle){actions.beckon.fadeOut(.18);idle.reset().fadeIn(.18).play();entry.active="idle";canvas.dataset.characterActiveClip=idle.getClip().name}});
+    characterMixers.push(entry);canvas.dataset.characterActiveClip=idle?.getClip().name||"";if(onReady)onReady(model,animations,actions);
   },()=>{});
 }
-function setCharacterAnimation(name){for(const entry of characterMixers){const next=entry.actions[name];if(!next||entry.active===name)continue;const previous=entry.actions[entry.active]||entry.idle;if(previous&&previous!==next)previous.fadeOut(.2);if(name==="beckon"){next.setLoop(THREE.LoopOnce,1);next.clampWhenFinished=true}next.reset().fadeIn(.2).play();entry.active=name}}
+function setCharacterAnimation(name){for(const entry of characterMixers){const next=entry.actions[name];if(!next||entry.active===name)continue;const previous=entry.actions[entry.active]||entry.idle;if(previous&&previous!==next)previous.fadeOut(.2);if(name==="beckon"){next.setLoop(THREE.LoopOnce,1);next.clampWhenFinished=true}next.reset().fadeIn(.2).play();entry.active=name;canvas.dataset.characterActiveClip=next.getClip().name}}
 
 // Hybrid asset policy: imported GLBs only where the real environment fits the release.
 const environmentAssets={
