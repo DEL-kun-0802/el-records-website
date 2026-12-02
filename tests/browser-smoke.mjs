@@ -19,6 +19,12 @@ try {
   const cardCount = await cards.count();
   if (cardCount !== 17) throw new Error(`Expected 17 cinematic worlds; found ${cardCount}`);
 
+  const vaultForm = page.locator("#vaultForm");
+  if (await vaultForm.count() !== 1 || !(await vaultForm.isVisible())) throw new Error("Promotional Download Vault form is missing");
+  if (await page.locator("#vaultEmail").getAttribute("type") !== "email") throw new Error("Vault email field must use email validation");
+  if (await page.locator("#vaultMarketing").isChecked()) throw new Error("Optional marketing consent must be unchecked by default");
+  if (await page.locator(".cf-turnstile").count() !== 1) throw new Error("Vault Turnstile challenge is missing");
+
   const trackCount = await page.locator("#tracklist li").count();
   if (trackCount !== 30) throw new Error(`Expected 30 ECHOLUMEN tracks; found ${trackCount}`);
 
