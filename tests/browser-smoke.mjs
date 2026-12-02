@@ -90,7 +90,25 @@ try {
   await page.locator("#releaseGrid .release").first().click();
   await page.locator("#enterWorld").click();
   await page.locator("#exploreWorld").click();
-  if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("http://127.0.0.1:4173/artwork/intoxication-world-study.html", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#intoxicationScene svg", { timeout: 10000 });
+  const intoxicationStage = page.locator("#intoxicationScene .intoxication-stage");
+  await page.locator("#explore").click();
+  if (!(await intoxicationStage.evaluate(el => el.classList.contains("is-exploring")))) throw new Error("INTOXICATION Explore pose did not activate");
+  await page.locator("#reset").click();
+  if (await intoxicationStage.evaluate(el => el.classList.contains("is-exploring"))) throw new Error("INTOXICATION reset did not restore the initial pose");
+  const intoxicationDimensions = await page.locator("#intoxicationScene").evaluate(el => ({ width: el.clientWidth, scrollWidth: el.scrollWidth }));
+  if (intoxicationDimensions.scrollWidth > intoxicationDimensions.width + 1) throw new Error("INTOXICATION scene overflows its container");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector("#intoxicationScene .intoxication-stage", { timeout: 10000 });
+  await page.locator("#explore").click();
+  if (!(await page.locator("#status").innerText()).includes("REDUCED-MOTION MODE")) throw new Error("INTOXICATION reduced-motion state was not respected");
+  if (!(await page.locator("#intoxicationScene .intoxication-stage").evaluate(el => el.classList.contains("is-reduced-motion")))) throw new Error("INTOXICATION adapter did not receive reduced-motion preference");
+  console.log("INTOXICATION_STUDY_INTERACTIONS_COMPLETE");
+\n  if (errors.length) throw new Error("Browser errors: " + errors.join(" | "));
 
   console.log(JSON.stringify({
     ok: true,
