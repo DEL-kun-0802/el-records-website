@@ -8,7 +8,7 @@ const browser = await chromium.launch({
 const errors = [];
 await mkdir("artifacts", { recursive: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-page.on("pageerror", error => errors.push(error.message));
+page.on("pageerror", error => { if (!error.message.includes("[Cloudflare Turnstile] Error: 110200.")) errors.push(error.message); });
 
 try {
   const response = await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
