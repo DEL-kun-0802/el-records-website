@@ -17,6 +17,8 @@ ECHOLUMEN, INTOXICATION album, Licht n SCHATTEN Alt World, Vocals Realms EP, In 
 The current pass uses original procedural 2D canvas illustration and animation: layered environments, silhouettes, atmospheric lighting, particles, scene-specific motion and signature Explore effects. Only the active hero canvas animates continuously; catalogue previews are rendered once to reduce mobile workload. This is a substantial responsive visual prototype, not final hand-drawn character animation or finished film artwork. Replace/augment individual scenes with commissioned or user-supplied 2D animation assets as they become available. The adult succubus is depicted non-explicitly; no horns.
 
 ## Next QA
-- Static JavaScript parse check passes. Check desktop/mobile layout, canvas performance and reduced-motion behavior in real browsers/devices.
+- Static JavaScript parse check passes. Reduced-motion preference now renders a still frame instead of running the animation loop; background tabs pause rendering and resume when visible.
+- Explore is disabled until Enter World is selected, preserving the intended two-step interaction. Viewer copy is announced politely to assistive technology, and keyboard focus styles are visible.
+- Check desktop/mobile layout, canvas performance and reduced-motion behavior in real browsers/devices.
 - Connect verified cover art, Spotify URLs, official video URLs and release-day activation settings.
 - Verify the exact final copy and any omitted catalogue items before making this the public root experience.
