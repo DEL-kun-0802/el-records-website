@@ -18,6 +18,8 @@ const sceneMarkup = `
 .intoxication-art .gaze{transform-origin:600px 245px;transition:transform .75s ease}
 .intoxication-art .predator-reveal{opacity:0;transition:opacity 1s ease}
 .intoxication-stage.is-exploring .predator-reveal{opacity:1}
+.intoxication-art .predator-reveal path{stroke-dasharray:280;stroke-dashoffset:280;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1) .18s;filter:drop-shadow(0 0 8px #25d88c)}
+.intoxication-stage.is-exploring .predator-reveal path{stroke-dashoffset:0}
 .intoxication-art .predator-eyes{opacity:0;transition:opacity .55s ease .2s}
 .intoxication-stage.is-exploring .predator-eyes{opacity:1}
 .intoxication-art .predator-smile{opacity:0;transition:opacity .5s ease .35s}
