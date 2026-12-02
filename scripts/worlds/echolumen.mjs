@@ -150,6 +150,7 @@ export function createEcholumenAdapter(canvas, { container = canvas?.parentEleme
   return Object.freeze({
     resize,
     render,
+    setVisible(value) { figure.hidden = !value; },
     play() {
       if (destroyed || reducedMotion) return;
       if (openStarted === null) openStarted = performance.now();
