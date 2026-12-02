@@ -190,6 +190,16 @@ if(env){
     const crest=new THREE.Mesh(new THREE.TorusGeometry(.72,.09,10,32),jade);crest.position.set(0,4.25,-11.05);throne.add(crest);
     scene.add(throne);
     const throneGlow=new THREE.PointLight(th.light,24,12);throneGlow.position.set(0,3.4,-10);scene.add(throneGlow);
+    // Slow emerald and crimson club heads sweep across the throne.
+    for(let i=0;i<6;i++){
+      const color=i%3===0?0xff285f:(i%2?0x22e69b:0x087a55);
+      const head=new THREE.SpotLight(color,i%3===0?95:125,38,Math.PI/8,.7,1.1);
+      head.position.set(i%2?-9:9,7+(i%3),-3-i*1.4);
+      head.target.position.set(0,2.2,-11);
+      head.userData={clubLight:true,baseX:head.position.x,baseZ:head.position.z,clubSpeed:.28+i*.035,clubPhase:i*1.047,clubRange:4.2,clubPower:i%3===0?95:125};
+      scene.add(head,head.target);
+    }
+    const floorGlow=new THREE.PointLight(0x14b879,52,24);floorGlow.position.set(0,.5,-7);scene.add(floorGlow);
   }
   if(key==="memory"||key==="abyss")scene.add(buildCross(th));
   if(key==="mirror")scene.add(buildMirror(th));
