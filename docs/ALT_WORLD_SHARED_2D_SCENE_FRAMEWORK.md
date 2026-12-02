@@ -2,7 +2,7 @@
 Version 1.0 · 2 December 2026
 
 ## Objective
-Create one lightweight scene runtime for the 17 portal worlds while allowing each world to retain its own art direction, focal subject, lighting and interaction sequence. This is an implementation contract for the next engineering pass, not a claim that the runtime has already been integrated.
+Create one lightweight scene runtime for the 17 portal worlds while allowing each world to retain its own art direction, focal subject, lighting and interaction sequence. The shared controller is now used by the homepage preview, with a growing set of dedicated world adapters.
 
 ## Runtime boundaries
 - Keep the existing portal navigation, release catalogue, Download Vault and Supabase flow unchanged.
@@ -110,9 +110,11 @@ Do not put secrets, signed URLs, Supabase credentials or vault logic in scene co
 - ECHOLUMEN has a dedicated world adapter in `scripts/worlds/echolumen.mjs`, with separate eye-awakening and crimson-tear timelines.
 - The ECHOLUMEN adapter layers the existing protagonist walk-cycle SVG study over the procedural eye field. This is still concept artwork, not final production character animation.
 - INTOXICATION now has a second, isolated layered-SVG adapter and standalone concept study at `scripts/worlds/intoxication.mjs` and `artwork/intoxication-world-study.html`. It is not integrated into the homepage; its character sheet and production art still require approval.
-- The other 16 worlds still use the existing shared preview renderer dispatch; they have not yet been migrated to individual world adapters.
+- Dedicated homepage adapters are now integrated for Licht n SCHATTEN (blue-fire alley), Vocals Realms (crimson spiral), In Darkness (blackfire environment) and Closed Dreams (still glitched husk). Each is scoped to its catalogue selection, supports Explore/reset and pause/resume, and switches to a static protagonist asset or composition under reduced motion.
+- INTOXICATION remains a separate isolated layered-SVG adapter and standalone concept study at `scripts/worlds/intoxication.mjs` and `artwork/intoxication-world-study.html`; it is not integrated into the homepage yet. Its character sheet and production art still require approval.
+- The remaining 12 worlds continue to use the shared procedural preview renderer; they have not yet been migrated to dedicated adapters.
 - Node lifecycle tests pass, including duplicate-loop prevention, hidden-tab pause/resume, resize fallback, reduced-motion changes, cleanup and Explore replay.
-- Playwright browser smoke tests pass for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, six viewport widths (320, 360, 390, 768, 1024 and 1440), protagonist safe-area/world-scoping, keyboard Enter/Explore controls and reduced-motion mode. The INTOXICATION study also passes six-width overflow, pose reset and keyboard-focus checks.
+- Playwright browser smoke tests passed on the integration commit for all 17 world selections, the 30-track ECHOLUMEN listing, Download Vault presence, six viewport widths (320, 360, 390, 768, 1024 and 1440), protagonist safe-area/world-scoping, keyboard Enter/Explore controls and reduced-motion mode. Additional Closed Dreams checks are running on the current branch head. The INTOXICATION study also passes six-width overflow, pose reset and keyboard-focus checks.
 - The work is on feature branch `feat/alt-world-protagonist-character-bible` in draft PR #11. It is not deployed to the live site. Live deployment remains gated on review and explicit approval.
 
 ## QA gate status
