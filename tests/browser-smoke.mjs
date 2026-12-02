@@ -58,6 +58,12 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.waitForSelector(".release-card", { timeout: 15000 });
+  const mobileSkipIntro = page.locator("#skipIntro");
+  if (await mobileSkipIntro.isVisible()) {
+    await mobileSkipIntro.click();
+    await page.waitForFunction(() => !document.querySelector("#portalIntro"), null, { timeout: 5000 });
+  }
+  await page.waitForSelector(".world-open button", { timeout: 15000 });
   if (!(await page.locator(".world-open button").first().isVisible())) {
     throw new Error("World-entry control is not visible on mobile viewport");
   }
