@@ -8,12 +8,12 @@ export function createEcholumenAdapter(canvas, { container = canvas?.parentEleme
   if (!context) throw new Error("A 2D canvas context is unavailable.");
 
   const figure = document.createElement("img");
-  figure.src = "./artwork/protagonist-walk-cycle.svg";
+  figure.src = "./artwork/protagonist-walk-cycle.svg";\n  figure.className = "echolumen-figure";
   figure.alt = "";
   figure.setAttribute("aria-hidden", "true");
   Object.assign(figure.style, {
     position: "absolute",
-    zIndex: "1",
+    zIndex: "0",
     height: "88%",
     width: "auto",
     maxWidth: "65%",
