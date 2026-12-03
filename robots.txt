@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://del-kun-0802.github.io/el-records-website/sitemap.xml
